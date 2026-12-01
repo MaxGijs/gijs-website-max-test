@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
 import { NettariefGrafiek } from "@/components/kennis/NettariefGrafiek";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
@@ -256,6 +256,8 @@ export function DynamischeNettarieven2029({ slug }: { slug: string }) {
         aanstuurt, is het daarom verstandig om rekening te houden met beide tarieven.
       </p>
 
+      <ArtikelCtaTussen slug={slug} titel="Benieuwd wat dynamische nettarieven voor jouw woning betekenen?" />
+
       <ArtikelH2 id="welke-apparaten">Welke apparaten moet je straks op andere momenten gebruiken?</ArtikelH2>
       <p>
         Je hoeft straks niet voortdurend op de klok te kijken voordat je een elektrisch apparaat aanzet. Ook hoef je
@@ -269,7 +271,11 @@ export function DynamischeNettarieven2029({ slug }: { slug: string }) {
         of deze apparaten beschikken over een timer, uitgestelde startfunctie of slimme aansturing en gebruik die alleen
         wanneer dat veilig kan.
       </p>
-      <p>Begin dus bij de grootste stroomverbruikers in jouw woning, in plaats van je volledige dagelijkse routine aan te passen.</p>
+      <p>
+        Begin dus bij de grootste stroomverbruikers in jouw woning, in plaats van je volledige dagelijkse routine aan te
+        passen. Hoe je dat met timers en slimme aansturing aanpakt, lees je in ons artikel over{" "}
+        <Link href="/kennis/slimme-apparaten-na-salderen" className={TEKSTLINK}>slimme apparaten na het einde van salderen</Link>.
+      </p>
 
       <ArtikelH2 id="warmtepomp">Wat betekenen dynamische nettarieven voor jouw warmtepomp?</ArtikelH2>
       <p>

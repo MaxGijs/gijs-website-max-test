@@ -396,7 +396,7 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
                 helpen met de subsidieaanvraag.
               </p>
               <p className="text-sm">
-                Meer weten over de landelijke ISDE-regeling? Bekijk de{" "}
+                In 2027 verandert de subsidie voor isolatieglas: lees <Link href="/kennis/isde-subsidie-2027-wijzigingen" className={TEKSTLINK}>wat er verandert</Link>. Meer weten over de landelijke ISDE-regeling? Bekijk de{" "}
                 <a href="https://www.rvo.nl/subsidies-financiering/isde" target="_blank" rel="noopener noreferrer" className={TEKSTLINK}>
                   officiële ISDE-pagina van RVO<span className="sr-only"> (opent in nieuw tabblad)</span>
                 </a>{" "}

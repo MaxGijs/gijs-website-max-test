@@ -17,6 +17,11 @@ import { VochtigeKruipruimteIsoleren, VochtigeKruipruimteInleiding } from "@/com
 import { WaaromBlijftJeHuisKoud, WaaromBlijftJeHuisKoudInleiding } from "@/components/kennis/WaaromBlijftJeHuisKoud";
 import { WarmtepompRijtjeshuis, WarmtepompRijtjeshuisInleiding } from "@/components/kennis/WarmtepompRijtjeshuis";
 import { DynamischeNettarieven2029, DynamischeNettarievenInleiding } from "@/components/kennis/DynamischeNettarieven2029";
+import { SlimmeApparatenNaSalderen, SlimmeApparatenInleiding } from "@/components/kennis/SlimmeApparatenNaSalderen";
+import { IsdeSubsidie2027, IsdeSubsidie2027Inleiding } from "@/components/kennis/IsdeSubsidie2027";
+import { EnergiemanagementsysteemEms, EmsInleiding } from "@/components/kennis/EnergiemanagementsysteemEms";
+import { HybrideOfVolledigElektrisch, HybrideOfVolledigElektrischInleiding } from "@/components/kennis/HybrideOfVolledigElektrisch";
+import { ThuisbatterijOfStekkerbatterij, ThuisbatterijOfStekkerbatterijInleiding } from "@/components/kennis/ThuisbatterijOfStekkerbatterij";
 import { KENNIS_ARTIKELEN, kennisArtikelPad, artikelOvergangId, formatteerDatum } from "@/lib/content/kennis-artikelen";
 import { createMetadata, SITE_URL } from "@/lib/seo";
 import { titelOvergang } from "@/lib/overgang";
@@ -24,6 +29,11 @@ import { titelOvergang } from "@/lib/overgang";
 // Artikeltekst per slug. Nieuw artikel: gegevens in lib/content/kennis-artikelen.ts, tekst als
 // component in components/kennis/, en hier koppelen.
 const INHOUD: Record<string, { inleiding: ComponentType<{ className?: string }>; tekst: ComponentType<{ slug: string }> }> = {
+  "hybride-of-volledig-elektrische-warmtepomp": { inleiding: HybrideOfVolledigElektrischInleiding, tekst: HybrideOfVolledigElektrisch },
+  "thuisbatterij-of-stekkerbatterij": { inleiding: ThuisbatterijOfStekkerbatterijInleiding, tekst: ThuisbatterijOfStekkerbatterij },
+  "energiemanagementsysteem-ems": { inleiding: EmsInleiding, tekst: EnergiemanagementsysteemEms },
+  "isde-subsidie-2027-wijzigingen": { inleiding: IsdeSubsidie2027Inleiding, tekst: IsdeSubsidie2027 },
+  "slimme-apparaten-na-salderen": { inleiding: SlimmeApparatenInleiding, tekst: SlimmeApparatenNaSalderen },
   "dynamische-nettarieven-2029": { inleiding: DynamischeNettarievenInleiding, tekst: DynamischeNettarieven2029 },
   "warmtepomp-rijtjeshuis-weinig-ruimte": { inleiding: WarmtepompRijtjeshuisInleiding, tekst: WarmtepompRijtjeshuis },
   "waarom-blijft-mijn-huis-koud": { inleiding: WaaromBlijftJeHuisKoudInleiding, tekst: WaaromBlijftJeHuisKoud },
@@ -78,7 +88,7 @@ export default async function KennisArtikelPagina({ params }: Props) {
           "@type": "Article",
           headline: a.titel,
           description: a.beschrijving,
-          image: [SITE_URL + a.afbeelding.path],
+          ...(a.afbeelding && { image: [SITE_URL + a.afbeelding.path] }),
           datePublished: a.gepubliceerd,
           dateModified: a.gewijzigd ?? a.gepubliceerd,
           inLanguage: "nl-NL",
@@ -102,7 +112,9 @@ export default async function KennisArtikelPagina({ params }: Props) {
             </p>
             <Inleiding className={HERO_INTRO + " mt-6"} />
           </header>
-          <ArtikelFoto src={a.afbeelding.path} alt={a.afbeelding.alt} priority overgang={artikelOvergangId(a.slug)} onderschrift={a.afbeelding.onderschrift} />
+          {a.afbeelding ? (
+            <ArtikelFoto src={a.afbeelding.path} alt={a.afbeelding.alt} priority overgang={artikelOvergangId(a.slug)} onderschrift={a.afbeelding.onderschrift} formaat={a.afbeelding.formaat} />
+          ) : <div className="mt-10" aria-hidden />}
           <div className={ARTIKEL_TEKST}>
             <Tekst slug={a.slug} />
           </div>

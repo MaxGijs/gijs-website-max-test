@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -121,6 +121,8 @@ export function UfSchuimSpouwmuur({ slug }: { slug: string }) {
         beschikbaar waarmee je warmteverlies kunt beperken. De waarschuwing van de GGD heeft betrekking op een specifiek
         isolatiemateriaal, niet op spouwmuurisolatie als geheel.
       </p>
+
+      <ArtikelCtaTussen slug={slug} titel="Wil je weten welke spouwmuurisolatie bij jouw woning past?" />
 
       <ArtikelH2 id="alternatieven">Welke spouwmuurisolatie kies je als alternatief voor UF-schuim?</ArtikelH2>
       <p>

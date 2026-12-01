@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ArtikelFoto } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -88,6 +88,12 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
         uiteindelijk bespaart, hangt af van je woning, de isolatiemaatregelen die je laat uitvoeren, je stookgedrag
         en de energieprijzen.
       </p>
+
+      <ArtikelCta
+        slug={slug}
+        titel="Benieuwd waar jouw woning warmte verliest?"
+        regel="Tijdens een gratis energiescan aan huis kijken we samen waar de kou vandaan komt en welke maatregelen het meeste opleveren."
+      />
 
       <ArtikelH2 id="waar-komt-de-kou-vandaan">Waar komt de kou in jouw woning vandaan?</ArtikelH2>
       <p>
@@ -187,6 +193,12 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
         alleen wat verduurzamen vandaag kost, maar vooral hoeveel geld je op lange termijn blijft uitgeven als je
         niets doet.
       </p>
+
+      <ArtikelCtaTussen
+        slug={slug}
+        titel="Wil je weten wat isoleren in jouw woning oplevert?"
+        regel="Tijdens de gratis energiescan aan huis kijken we naar de investering, beschikbare subsidies en verwachte besparing voor jouw woning."
+      />
 
       <ArtikelH2 id="woningwaarde">Je woning wordt niet alleen comfortabeler, maar ook meer waard</ArtikelH2>
       <p>

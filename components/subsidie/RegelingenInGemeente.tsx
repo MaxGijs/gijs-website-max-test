@@ -70,7 +70,7 @@ export async function RegelingenInGemeente({
         <div className="flex-1 flex flex-col gap-1">
           <p className="font-semibold text-[var(--gijs-donkergroen)]">Wat betekent dit voor jouw woning?</p>
           <p className="text-zinc-700">
-            Doe de gratis woningscan. Tijdens de energiescan aan huis zoekt Gijs uit welke subsidies je kunt krijgen en helpt bij de aanvraag. Gijs kan
+            Plan een gratis energiescan aan huis. Tijdens de energiescan zoekt Gijs uit welke subsidies je kunt krijgen en helpt bij de aanvraag. Gijs kan
             toekenning niet garanderen.
           </p>
         </div>

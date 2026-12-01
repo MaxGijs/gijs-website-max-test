@@ -34,7 +34,7 @@ function Seizoen({ titel, waarden, omschrijving }: { titel: string; waarden: num
                 <div
                   key={uur}
                   title={`${String(uur).padStart(2, "0")}:00–${String(uur + 1).padStart(2, "0")}:00 · ${w} ct/kWh`}
-                  className="flex-1 rounded-t-[3px]"
+                  className="flex-1"
                   style={{ height: w === 0 ? "3px" : `${(w / MAX) * 100}%`, background: KLEUR[w] }}
                 />
               ))}

@@ -215,7 +215,7 @@ export default function Contact() {
             <div className="flex flex-col gap-4">
               <h3 className={H3_GROOT}>Liever eerst zelf rondkijken?</h3>
               <p className={LEAD}>
-                In de digitale woningscan bekijk je op een voorbeeldwoning welke maatregelen er zijn en wat ze doen. Het
+                Via de tool op de website zie je welke maatregelen er zijn en wat ze doen. Het
                 is geen verplichte voorbereiding: je kunt ook direct contact opnemen.
               </p>
               <div>

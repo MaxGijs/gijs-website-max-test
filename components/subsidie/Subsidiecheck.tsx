@@ -134,8 +134,7 @@ export function Subsidiecheck() {
             <div className="flex-1 flex flex-col gap-2">
               <p className="text-xl font-semibold text-white">Wat betekent dit voor jouw woning?</p>
               <p className="text-[var(--text-on-dark)] opacity-90">
-                Doe de gratis woningscan voor dit adres. In een paar minuten zie je welke maatregelen bij je woning passen. Tijdens de gratis
-                energiescan aan huis zoekt Gijs uit welke subsidies je kunt krijgen en helpt bij de aanvraag.
+                Plan een gratis energiescan aan huis voor dit adres. Gijs zoekt uit welke maatregelen bij je woning passen en welke subsidies je kunt krijgen.
               </p>
             </div>
             <Button variant="inverse" size="lg" iconRight="arrow-right" onClick={() => naarScan("start_woningscan_subsidiecheck_boven")}>

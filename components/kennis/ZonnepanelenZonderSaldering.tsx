@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, Bron, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -131,12 +131,14 @@ export function ZonnepanelenZonderSaldering({ slug }: { slug: string }) {
         <ExterneLink href={MILIEU_CENTRAAL}>Milieu Centraal – Kosten en opbrengst zonnepanelen</ExterneLink>.
       </Bron>
 
+      <ArtikelCtaTussen slug={slug} titel="Twijfel je of zonnepanelen voor jouw woning nog verstandig zijn?" />
+
       <ArtikelH2 id="meer-zelf-gebruiken">Zo gebruik je meer zonnestroom zelf</ArtikelH2>
       <p>
         Hoe meer van je eigen stroom je direct gebruikt, hoe korter de terugverdientijd. De RVO schrijft dat een hoger
         eigengebruik de terugverdientijd sterk kan verlagen, bijvoorbeeld met opslag, een elektrische auto of een{" "}
         <Link href="/maatregelen/warmtepomp" className={TEKSTLINK}>warmtepomp</Link>. Dat kan eenvoudig beginnen met je
-        wasmachine overdag laten draaien of je elektrische auto opladen wanneer de zon schijnt. Met slimme aansturing,
+        wasmachine overdag laten draaien of je elektrische auto opladen wanneer de zon schijnt. Met <Link href="/kennis/slimme-apparaten-na-salderen" className={TEKSTLINK}>slimme aansturing</Link>,
         bijvoorbeeld via een energiemanagementsysteem, kunnen geschikte apparaten ook automatisch reageren op de
         hoeveelheid opgewekte stroom. Denk aan een laadpaal die het opladen afstemt op je zonnepanelen of een warmtepomp
         die op zonnige momenten warm water maakt.

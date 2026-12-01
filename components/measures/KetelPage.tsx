@@ -496,7 +496,7 @@ export function KetelPage({ item }: { item: MeasurePageItem }) {
       {/* Kennisartikel over de 2029-regels voor cv-ketels, als dezelfde kaart als op /kennis. */}
       <section id="kennis" className={SECTIE}>
         <Kop eyebrow="Kennis" titel="Cv-ketel vervangen: gas of warmtepomp?" />
-        <ArtikelKaarten slugs={["cv-ketel-vervangen-2029-gas-of-warmtepomp"]} />
+        <ArtikelKaarten slugs={["cv-ketel-vervangen-2029-gas-of-warmtepomp", "isde-subsidie-2027-wijzigingen"]} />
       </section>
 
       <section id="veelgestelde-vragen" className={SECTIE}>

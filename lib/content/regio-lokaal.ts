@@ -83,7 +83,7 @@ const ZWOLLE: Record<string, LokaleInhoud> = {
       titel: "Verder lezen",
       links: [
         { naam: "Verduurzamen in Berkum", href: "/regio/overijssel/zwolle/berkum", tekst: "Hoe Gijs en BEN bewoners van Berkum op weg helpen." },
-        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van woningscan naar persoonlijk advies, stap voor stap." },
+        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van gratis energiescan naar persoonlijk advies, stap voor stap." },
       ],
     },
     werkgebied: [["De samenwerking met BEN geldt voor de wijk Berkum, niet voor heel Zwolle."]],
@@ -149,7 +149,7 @@ const ZWOLLE: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je verder",
       alineas: [
-        ["Je kunt beginnen met de digitale woningscan. Daarin vul je in wat je over je huis weet en zie je welke maatregelen bij je woningtype passen. Dat is een goede voorbereiding, maar het hoeft niet."],
+        ["Je kunt direct een gratis energiescan aan huis aanvragen. Een adviseur bekijkt welke maatregelen bij je woning passen. Een voorbereiding hoeft niet."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen bekijk je wat er al is gedaan, wat technisch kan en wat voor jou belangrijk is. Daarna weet je welke stappen logisch zijn. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -167,7 +167,7 @@ const ZWOLLE: Record<string, LokaleInhoud> = {
     verwant: {
       titel: "Verder lezen",
       links: [
-        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van woningscan naar persoonlijk advies, stap voor stap." },
+        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van gratis energiescan naar persoonlijk advies, stap voor stap." },
         { naam: "Gijs in Zwolle", href: "/regio/overijssel/zwolle", tekst: "Waar Gijs in de gemeente Zwolle actief is." },
       ],
     },
@@ -243,7 +243,7 @@ const TWENTE: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Borne",
       alineas: [
-        ["In de digitale woningscan vul je in een paar minuten in wat je over je huis weet. Je ziet dan welke maatregelen bij je woningtype passen en wat je zelf belangrijk vindt."],
+        ["Vraag een gratis energiescan aan huis aan. Je bespreekt dan met een adviseur welke maatregelen bij jouw woning passen en wat je zelf belangrijk vindt."],
         ["Wil je zekerheid over jouw eigen huis? Dan komt een adviseur van Gijs langs voor de gratis energiescan. Samen kijk je wat er al is gedaan en wat een logische volgende stap is. Wat je daarmee doet, en met wie, bepaal je zelf."],
       ],
     },
@@ -339,7 +339,7 @@ const TWENTE: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Hengelo",
       alineas: [
-        ["Begin met de digitale woningscan: daarin kies je je woningtype, vul je in wat je al weet en zie je welke maatregelen erbij passen. Dat is een handige voorbereiding, maar geen verplichting."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen. Dat gaat zonder verplichte voorbereiding."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Hij of zij kijkt naar het bouwjaar, naar wat er al is gedaan en naar wat jij belangrijk vindt. Daarna weet je welke stappen logisch zijn. Jij beslist wat je ermee doet."],
       ],
     },
@@ -438,7 +438,7 @@ const TWENTE: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Enschede",
       alineas: [
-        ["Twijfel je waar je moet beginnen? In de digitale woningscan zie je in een paar minuten welke maatregelen bij jouw type woning passen."],
+        ["Twijfel je waar je moet beginnen? Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Je krijgt een helder beeld van wat er kan en in welke volgorde. Je zit nergens aan vast en kiest zelf met wie je verdergaat."],
       ],
     },
@@ -456,7 +456,7 @@ const TWENTE: Record<string, LokaleInhoud> = {
       titel: "Ook interessant",
       links: [
         { naam: "Isoleren in Hengelo", href: "/regio/overijssel/hengelo", tekst: "Veel woningen uit 1961 tot 2000: wat betekent dat voor isolatie?" },
-        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van woningscan naar persoonlijk advies, stap voor stap." },
+        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van gratis energiescan naar persoonlijk advies, stap voor stap." },
       ],
     },
     werkgebied: [
@@ -532,7 +532,7 @@ const TWENTE_RONDE_2: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Hof van Twente",
       alineas: [
-        ["Met de digitale woningscan zie je snel welke maatregelen bij een vrijstaande woning, een twee-onder-een-kapper of een ander type passen. Handig als voorbereiding, maar niet nodig."],
+        ["Vraag een gratis energiescan aan huis aan. Een adviseur bekijkt welke maatregelen bij jouw woning passen, of het nu een vrijstaande woning, een twee-onder-een-kapper of een ander type is."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs bij je langs, ook in de dorpen en het buitengebied. Samen kijk je wat er al is gedaan en wat een verstandige volgende stap is. Wat je daarna doet en met wie, kies je zelf."],
       ],
     },
@@ -622,7 +622,7 @@ const TWENTE_RONDE_2: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Almelo",
       alineas: [
-        ["In de digitale woningscan zie je in een paar minuten welke maatregelen bij jouw type woning horen. Zo weet je al wat meer voordat je met iemand praat."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning horen. Zo weet je precies waar je aan toe bent."],
         ["Bij de gratis energiescan bekijkt een adviseur van Gijs je huis ter plekke. Je krijgt een duidelijk beeld van wat er kan en in welke volgorde. Er zit geen verplichting aan vast: je kiest zelf of en met wie je verdergaat."],
       ],
     },
@@ -708,7 +708,7 @@ const TWENTE_RONDE_2: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Oldenzaal",
       alineas: [
-        ["Kies in de digitale woningscan voor een tussenwoning of een ander type, en zie welke maatregelen erbij passen. Zo ben je goed voorbereid."],
+        ["Vraag een gratis energiescan aan huis aan. Een adviseur bekijkt voor een tussenwoning of ander type welke maatregelen erbij passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen kijk je naar het dak, de gevels, de vloer en het glas, en naar wat er al is gedaan. Daarna weet je wat een logische volgende stap is. Wat je ermee doet, beslis je zelf."],
       ],
     },
@@ -786,7 +786,7 @@ const HENGELO_BECKUM: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Beckum",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -850,7 +850,7 @@ const ENSCHEDE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Boekelo",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -912,7 +912,7 @@ const ENSCHEDE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Glanerbrug",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -974,7 +974,7 @@ const ENSCHEDE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Lonneker",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1037,7 +1037,7 @@ const ENSCHEDE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Usselo",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1101,7 +1101,7 @@ const ENSCHEDE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Twekkelo",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1165,7 +1165,7 @@ const BORNE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Hertme",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1230,7 +1230,7 @@ const BORNE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Zenderen",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1302,7 +1302,7 @@ const HOF_VAN_TWENTE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Goor",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1353,7 +1353,7 @@ const HOF_VAN_TWENTE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Delden",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1405,7 +1405,7 @@ const HOF_VAN_TWENTE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Diepenheim",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan, ook in het buitengebied rond Diepenheim."],
       ],
     },
@@ -1458,7 +1458,7 @@ const HOF_VAN_TWENTE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Bentelo",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1511,7 +1511,7 @@ const HOF_VAN_TWENTE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Hengevelde",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1563,7 +1563,7 @@ const HOF_VAN_TWENTE_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Markelo",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen huis komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1625,7 +1625,7 @@ const ALMELO_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Aadorp",
       alineas: [
-        ["In de digitale woningscan zie je welke maatregelen bij jouw type woning horen."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning horen."],
         ["Bij de gratis energiescan bekijkt een adviseur van Gijs je huis ter plekke. Je kiest zelf of en met wie je verdergaat."],
       ],
     },
@@ -1688,7 +1688,7 @@ const ALMELO_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Bornerbroek",
       alineas: [
-        ["In de digitale woningscan zie je welke maatregelen bij jouw type woning horen."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning horen."],
         ["Bij de gratis energiescan bekijkt een adviseur van Gijs je huis ter plekke. Je kiest zelf of en met wie je verdergaat."],
       ],
     },
@@ -1751,7 +1751,7 @@ const ALMELO_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Harbrinkhoek-Mariaparochie",
       alineas: [
-        ["In de digitale woningscan zie je welke maatregelen bij jouw type woning horen."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning horen."],
         ["Bij de gratis energiescan bekijkt een adviseur van Gijs je huis ter plekke. Je kiest zelf of en met wie je verdergaat."],
       ],
     },
@@ -1833,7 +1833,7 @@ const RIJSSEN_HOLTEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Rijssen-Holten",
       alineas: [
-        ["In de digitale woningscan zie je in een paar minuten welke maatregelen bij jouw type woning passen. Dat is een handige voorbereiding, maar geen verplichting."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning passen. Dat is een handige voorbereiding, maar geen verplichting."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen bekijk je wat er al is gedaan en wat een logische volgende stap is. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -1845,7 +1845,7 @@ const RIJSSEN_HOLTEN: Record<string, LokaleInhoud> = {
       { question: "Is Rijssen-Holten één plaats of twee?", answer: "Het is één gemeente met twee duidelijk eigen plaatsen: Rijssen en Holten. Daaromheen liggen kleinere buurtschappen zoals Dijkerhoek en Espelo." },
       { question: "Geldt de gemeentelijke subsidie voor zowel Rijssen als Holten?", answer: "Ja. De regeling van de gemeente Rijssen-Holten geldt voor de hele gemeente, dus voor zowel Rijssen als Holten." },
       { question: "Komt Gijs ook in de kleinere buurtschappen?", answer: "Ja. Gijs helpt bewoners in de hele gemeente Rijssen-Holten, dus ook in Dijkerhoek, Espelo, Beuseberg, Ligtenberg en Neerdorp." },
-      { question: "Moet ik eerst de digitale woningscan doen?", answer: "Nee. Je kunt ook direct contact opnemen voor de gratis energiescan. De woningscan is een optionele voorbereiding." },
+      { question: "Hoe vraag ik een gratis adviesgesprek aan?", answer: "Je kunt direct contact opnemen voor een gratis energiescan aan huis. Dat gaat zonder verplichte voorbereiding, gratis en vrijblijvend, ter waarde van €349." },
     ],
     verwant: {
       titel: "Verder lezen",
@@ -1908,7 +1908,7 @@ const RIJSSEN_HOLTEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Rijssen",
       alineas: [
-        ["Begin met de digitale woningscan: daarin kies je je woningtype en zie je welke maatregelen erbij passen. Dat is een handige voorbereiding, maar geen verplichting."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen. Dat is een handige voorbereiding, maar geen verplichting."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen kijk je wat er al is gedaan en wat een logische volgende stap is. Jij beslist wat je ermee doet."],
       ],
     },
@@ -1981,7 +1981,7 @@ const RIJSSEN_HOLTEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Holten",
       alineas: [
-        ["Begin met de digitale woningscan: daarin zie je welke maatregelen bij jouw type woning passen. Dat is een handige voorbereiding, maar geen verplichting."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij jouw woning passen. Dat gaat zonder verplichte voorbereiding."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis, ook in de buurtschappen rond Holten. Samen kijk je wat er al is gedaan en wat een logische volgende stap is."],
       ],
     },
@@ -2058,7 +2058,7 @@ const HELLENDOORN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Hellendoorn",
       alineas: [
-        ["In de digitale woningscan zie je in een paar minuten welke maatregelen bij jouw type woning passen."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis, in Nijverdal en in de kleinere kernen. Samen kijk je wat er al is gedaan en wat een logische volgende stap is."],
       ],
     },
@@ -2132,7 +2132,7 @@ const HELLENDOORN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Nijverdal",
       alineas: [
-        ["Begin met de digitale woningscan: daarin kies je je woningtype en zie je welke maatregelen erbij passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen kijk je wat er al is gedaan en wat een logische volgende stap is. Jij beslist wat je ermee doet."],
       ],
     },
@@ -2198,7 +2198,7 @@ const HELLENDOORN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Daarle",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis, ook in Daarle. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2261,7 +2261,7 @@ const HELLENDOORN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Daarlerveen",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis, ook in Daarlerveen. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2324,7 +2324,7 @@ const HELLENDOORN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Haarle",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis, ook in Haarle. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2397,7 +2397,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Twenterand",
       alineas: [
-        ["In de digitale woningscan zie je in een paar minuten welke maatregelen bij jouw type woning passen."],
+        ["Bij een gratis energiescan aan huis bekijkt een adviseur welke maatregelen bij jouw woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis, in Vriezenveen, Vroomshoop en de kleinere kernen. Samen kijk je wat er al is gedaan en wat een logische volgende stap is."],
       ],
     },
@@ -2471,7 +2471,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Vriezenveen",
       alineas: [
-        ["Begin met de digitale woningscan: daarin kies je je woningtype en zie je welke maatregelen erbij passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen kijk je wat er al is gedaan en wat een logische volgende stap is."],
       ],
     },
@@ -2545,7 +2545,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Vroomshoop",
       alineas: [
-        ["Begin met de digitale woningscan: daarin kies je je woningtype en zie je welke maatregelen erbij passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Samen kijk je wat er al is gedaan en wat een logische volgende stap is."],
       ],
     },
@@ -2611,7 +2611,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Den Ham",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2674,7 +2674,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in De Pollen",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2737,7 +2737,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Geerdijk",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2800,7 +2800,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Westerhaar-Vriezenveensewijk",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Bij de gratis energiescan komt een adviseur van Gijs bij je thuis. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2867,7 +2867,7 @@ const GELDERLAND_DORPEN: Record<string, LokaleInhoud> = {
       id: "zo-helpt-gijs",
       titel: "Zo helpt Gijs je in Beekbergen",
       alineas: [
-        ["Begin met de digitale woningscan en zie welke maatregelen bij je woningtype passen."],
+        ["Vraag een gratis energiescan aan huis aan om te zien welke maatregelen bij je woning passen."],
         ["Voor advies over je eigen woning komt een adviseur van Gijs langs voor de gratis energiescan. Wat je daarmee doet, bepaal je zelf."],
       ],
     },
@@ -2884,7 +2884,7 @@ const GELDERLAND_DORPEN: Record<string, LokaleInhoud> = {
       titel: "Ook interessant",
       links: [
         { naam: "Isoleren in Apeldoorn", href: "/regio/gelderland/apeldoorn", tekst: "Overzicht van isoleren in de gemeente Apeldoorn." },
-        { naam: "Zo werkt de woningscan", href: "/woning", tekst: "Ontdek welke maatregelen bij jouw woningtype passen." },
+        { naam: "Zo werkt Gijs", href: "/zo-werkt-gijs", tekst: "Van gratis energiescan naar persoonlijk advies, stap voor stap." },
       ],
     },
     werkgebied: [["Gijs helpt bewoners in heel Beekbergen en de rest van de gemeente Apeldoorn."]],

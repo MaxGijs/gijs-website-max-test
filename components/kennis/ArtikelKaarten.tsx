@@ -11,17 +11,18 @@ import { KAARTKOP, KAARTTEKST, RASTER, RASTER_CEL } from "@/components/regio/reg
 // artikel wordt het één brede kaart met de foto links.
 const KAART = "h-full flex overflow-hidden rounded-[var(--radius-lg)] bg-[var(--grey-050)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]";
 
-export function Kaart({ a, breed, compact = false }: { a: KennisArtikel; breed: boolean; compact?: boolean }) {
+/** `breedLg`: alleen vanaf lg horizontaal (foto links), bijvoorbeeld de losse laatste kaart in een rij van vier. */
+export function Kaart({ a, breed, compact = false, breedLg = false }: { a: KennisArtikel; breed: boolean; compact?: boolean; breedLg?: boolean }) {
   return (
     <Link href={kennisArtikelPad(a.slug)} transitionTypes={OVERGANG_TYPES} className="group no-underline block h-full">
-      <div className={KAART + (breed ? " flex-col md:flex-row" : " flex-col")}>
+      <div className={KAART + (breed ? " flex-col md:flex-row" : breedLg ? " flex-col lg:flex-row" : " flex-col")}>
         {/* Foto en titel delen hun overgangsnaam met het artikel (lib/overgang.ts). */}
-        <FotoOvergang id={artikelOvergangId(a.slug)}>
-          <div className={"relative w-full overflow-hidden " + (breed ? (compact ? "aspect-[16/9] md:aspect-auto md:w-[32%] md:min-h-[190px]" : "aspect-[4/3] md:aspect-auto md:w-[45%] md:min-h-[300px]") : (compact ? "aspect-[16/9]" : "aspect-[4/3]"))}>
+        {a.afbeelding && <FotoOvergang id={artikelOvergangId(a.slug)}>
+          <div className={"relative w-full overflow-hidden " + (breed ? (compact ? "aspect-[16/9] md:aspect-auto md:w-[32%] md:min-h-[190px]" : "aspect-[4/3] md:aspect-auto md:w-[45%] md:min-h-[300px]") : breedLg ? "aspect-[16/9] lg:aspect-auto lg:w-[32%] lg:min-h-[200px]" : (compact ? "aspect-[16/9]" : "aspect-[4/3]"))}>
             <Image src={a.afbeelding.path} alt={a.afbeelding.alt} fill sizes={breed ? "(max-width: 768px) 100vw, 45vw" : "(max-width: 768px) 100vw, 33vw"} className="object-cover" />
           </div>
-        </FotoOvergang>
-        <div className={"flex flex-1 flex-col gap-2 p-6" + (breed ? (compact ? " md:p-7 md:justify-center" : " md:p-10 md:justify-center") : "")}>
+        </FotoOvergang>}
+        <div className={"flex flex-1 flex-col gap-2 p-6" + (breed ? (compact ? " md:p-7 md:justify-center" : " md:p-10 md:justify-center") : breedLg ? " lg:p-7 lg:justify-center" : "")}>
           <time dateTime={a.gepubliceerd} className="text-[14px] font-semibold text-[var(--accent-700)]">{formatteerDatum(a.gepubliceerd)}</time>
           {/* Zelfde overgangsnaam als de H1 van het artikel: de titel groeit mee naar de pagina. */}
           <span className={"block " + KAARTKOP + (breed && !compact ? " md:text-[24px]" : "")} style={titelOvergang(artikelOvergangId(a.slug))}>{a.titel}</span>

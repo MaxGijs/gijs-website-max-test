@@ -427,7 +427,7 @@ export function SpouwmuurisolatiePage({ item }: { item: MeasurePageItem }) {
       {/* Kennisartikel over UF-schuim, als dezelfde kaart als op /kennis. */}
       <section id="kennis" className={SECTIE}>
         <Kop eyebrow="Kennis" titel="UF-schuim en spouwmuurisolatie" />
-        <ArtikelKaarten slugs={["uf-schuim-spouwmuurisolatie-risicos-alternatieven"]} />
+        <ArtikelKaarten slugs={["uf-schuim-spouwmuurisolatie-risicos-alternatieven", "isde-subsidie-2027-wijzigingen"]} />
       </section>
 
       <section id="veelgestelde-vragen" className={SECTIE}>

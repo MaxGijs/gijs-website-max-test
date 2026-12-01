@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ArtikelFoto } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -101,6 +101,8 @@ export function VochtigeKruipruimteIsoleren({ slug }: { slug: string }) {
         zijn dat er een aantal ventilatieopeningen zijn afgesloten. Controleer daarom of de gleufjes nog vrij zijn en
         maak deze indien nodig schoon. Ook bij het aanbrengen van vloerisolatie moeten deze openingen vrij blijven.
       </p>
+
+      <ArtikelCtaTussen slug={slug} titel="Twijfel je of jouw kruipruimte geschikt is om te isoleren?" />
 
       <ArtikelH2 id="stap-4-bodemfolie">Stap 4: Beperk het vocht dat uit de bodem komt</ArtikelH2>
       <p>

@@ -297,7 +297,7 @@ export function VloerisolatiePage({ item }: { item: MeasurePageItem }) {
       <SubsidieSectie titel="Subsidie bij vloerisolatie" />
 
       <section id="kennis" className={`${HOOFDSTUK_MB} ${HOOFDSTUK_DIVIDER}`}>
-        <ArtikelKaarten slugs={["vochtige-kruipruimte-isoleren"]} />
+        <ArtikelKaarten slugs={["vochtige-kruipruimte-isoleren", "isde-subsidie-2027-wijzigingen"]} />
       </section>
 
       <section id="veelgestelde-vragen" className={`scroll-mt-40 mb-10 sm:mb-14 lg:mb-16 ${HOOFDSTUK_DIVIDER}`}>
