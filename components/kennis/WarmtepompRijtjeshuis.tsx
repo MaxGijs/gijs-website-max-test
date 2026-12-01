@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ArtikelFoto } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -103,6 +103,8 @@ export function WarmtepompRijtjeshuis({ slug }: { slug: string }) {
         het warme water verzorgen, terwijl je bij volledig elektrisch verwarmen doorgaans ruimte nodig hebt voor een
         warmwatervat. Ook hiervoor bestaan compacte oplossingen.
       </p>
+
+      <ArtikelCtaTussen slug={slug} titel="Wil je weten waar een warmtepomp bij jouw rijtjeshuis kan staan?" />
 
       <ArtikelH2 id="geluidsoverlast">Hoe voorkom je geluidsoverlast bij je buren?</ArtikelH2>
       <p>

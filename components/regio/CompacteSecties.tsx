@@ -50,7 +50,7 @@ export function WoningKeuzeSectie({ k, naam, scanKnop, className }: { k: Compact
           <p className={EYEBROW}>Verduurzamen in {naam}</p>
           <h2 className={H2}>{k.h2}</h2>
           <p className={LEAD}>{k.intro}</p>
-          <p className="text-[15px] leading-relaxed text-zinc-700">De woningscan zet voor jouw adres op een rij welke maatregelen passen.</p>
+          <p className="text-[15px] leading-relaxed text-zinc-700">Een adviseur van Gijs bekijkt bij een gratis energiescan aan huis welke maatregelen bij jouw woning passen.</p>
           <div>{scanKnop}</div>
         </div>
         <ul className="border-t border-[var(--border-default)]">

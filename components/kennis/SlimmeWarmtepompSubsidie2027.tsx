@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ArtikelFoto } from "@/components/kennis/ArtikelOpmaak";
 
 // Tekst letterlijk uit "slimme warmtepomp 2027 v1.1" (PDF van Max), alinea-indeling en koppen
@@ -130,6 +130,34 @@ export function SlimmeWarmtepompSubsidie2027({ slug }: { slug: string }) {
         voor de nieuwe bonus in aanmerking komt. Via de{" "}
         <Link href="/subsidiecheck" className={TEKSTLINK}>subsidiecheck van Gijs</Link> kun je je verder oriënteren op
         de subsidiemogelijkheden voor jouw woning.
+      </p>
+
+      {/* Overgangsregeling (tekst van Max, 30-11-2026), gecontroleerd op RVO_ISDE_2027_URL. */}
+      <ArtikelCtaTussen slug={slug} titel="Benieuwd of een slimme warmtepomp bij jouw woning past?" />
+
+      <ArtikelH2 id="kopen-2026-installeren-2027">Warmtepomp kopen in 2026 en installeren in 2027?</ArtikelH2>
+      <p>
+        Wil je nog in 2026 een warmtepomp aanschaffen, maar wordt deze pas in 2027 geïnstalleerd? Dan kun je onder
+        voorwaarden nog gebruikmaken van de subsidiebedragen van 2026. De overheid heeft hiervoor een overgangsregeling
+        vastgesteld. Voor de betreffende lucht-waterwarmtepompen betekent dit dat de vermogensvergoeding van €225 per
+        kilowatt kan blijven gelden, in plaats van de €120 per kilowatt vanaf 2027.
+      </p>
+      <p>
+        Om hiervoor in aanmerking te komen, moet je kunnen aantonen dat de warmtepomp uiterlijk 31 december 2026 is
+        aangeschaft. Dat kan bijvoorbeeld met een ondertekende offerte of opdrachtbevestiging. Je krijgt bij toepassing
+        van de overgangsregeling niet tegelijkertijd de nieuwe subsidiebonus van €200 voor slimme aansturing of de
+        verhoogde A+++-bonus van 2027.
+      </p>
+      <p>
+        Of het verstandig is om nog dit jaar een warmtepomp aan te schaffen, hangt uiteindelijk af van je woning en het
+        gekozen systeem. Een hogere subsidie is namelijk niet automatisch voordeliger wanneer de warmtepomp niet goed bij
+        jouw woning past.
+      </p>
+      <p className="text-[15px] italic text-zinc-600">
+        Bron:{" "}
+        <a href={RVO_ISDE_2027_URL} target="_blank" rel="noopener noreferrer" className={TEKSTLINK}>
+          RVO – ISDE: wat wijzigt er vanaf 2027?<span className="sr-only"> (opent in nieuw tabblad)</span>
+        </a>. Lees ook: <Link href="/kennis/isde-subsidie-2027-wijzigingen" className={TEKSTLINK}>Meer of minder subsidie voor jouw woning in 2027?</Link>
       </p>
 
       <ArtikelH2 id="bestaande-warmtepomp-slimmer-maken">Kun je een bestaande warmtepomp slimmer maken?</ArtikelH2>

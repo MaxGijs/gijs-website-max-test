@@ -4,7 +4,7 @@ import { EYEBROW } from "./regio-template-styles";
 // Pagina's (gemeente, of gemeente/plaats) waar kennisartikelen als kaarten worden getoond, met de
 // slugs die daar horen. Algemene artikelen staan op alle genoemde pagina's; een lokaal artikel
 // (Apeldoorn) alleen op zijn eigen pagina.
-export const ALGEMENE_ARTIKELEN = ["salderen-stopt-2027-thuisbatterij", "slimme-warmtepomp-subsidie-2027"];
+export const ALGEMENE_ARTIKELEN = ["isde-subsidie-2027-wijzigingen", "salderen-stopt-2027-thuisbatterij", "slimme-warmtepomp-subsidie-2027"];
 const ARTIKELEN_PER_PAGINA: Record<string, string[]> = {
   hardenberg: ALGEMENE_ARTIKELEN,
   nijkerk: ALGEMENE_ARTIKELEN,

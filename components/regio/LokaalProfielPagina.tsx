@@ -371,7 +371,7 @@ export function LokaalProfielPagina({
 
       <section id="maatregelen" className={SECTIE}>
         <Kop eyebrow="Van lokale kennis naar actie" titel="Welke maatregelen passen bij jouw woning?"
-          lead="Klik op een maatregel en zie waar die in de woning zit. Benieuwd wat er bij jouw eigen huis past? De woningscan zet het voor je op een rij." />
+          lead="Klik op een maatregel en zie waar die in de woning zit. Benieuwd wat er bij jouw eigen huis past? Vraag een gratis energiescan aan huis aan." />
         <IsolatieInstallatiesSectie cta={
           <div className="flex flex-col gap-4">
             <p className="text-[15px] leading-relaxed text-zinc-700">

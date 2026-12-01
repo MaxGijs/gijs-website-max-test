@@ -2,17 +2,53 @@
 
 import { useId, useState } from "react";
 import { Kaart, zichtbareArtikelen } from "@/components/kennis/ArtikelKaarten";
+import { KENNIS_ONDERWERPEN, type KennisArtikel } from "@/lib/content/kennis-artikelen";
 import { RASTER, RASTER_CEL } from "@/components/regio/regio-template-styles";
 
 const ARTIKELEN = zichtbareArtikelen();
 
+// Vanaf lg rijen van vier. Blijven er onderaan 1, 2 of 3 over, dan vullen die samen de volle
+// breedte. Staan er 1 of 2 in een rij, dan worden het horizontale kaarten (foto links) in plaats van
+// grote staande kaarten, zodat er geen halve rij of reuzenkaart ontstaat. Daaronder geldt het gewone RASTER_CEL (6 kolommen).
+const RASTER_4 = RASTER + " lg:grid-cols-12";
+const SPAN_LG: Record<number, string> = { 1: "lg:col-span-12", 2: "lg:col-span-6", 3: "lg:col-span-4", 4: "lg:col-span-3" };
+function rijLengte(n: number, i: number) {
+  const vol = n - (n % 4);
+  return i < vol ? 4 : n % 4;
+}
+function rasterCel4(n: number, i: number): string {
+  return RASTER_CEL(n, i) + " " + SPAN_LG[rijLengte(n, i)];
+}
+
 // Hoofdletters en accenten negeren: "isolatie" vindt ook "Isolatie", "geïsoleerd" ook "geisoleerd".
+// Artikelen per onderwerp, in de vaste volgorde van KENNIS_ONDERWERPEN; lege groepen (bij zoeken) vallen weg.
+function groepen(artikelen: KennisArtikel[]) {
+  const lijst = KENNIS_ONDERWERPEN.map(o => ({ ...o, artikelen: artikelen.filter(a => a.onderwerp === o.id) as KennisArtikel[] }));
+  const zonder = artikelen.filter(a => !a.onderwerp);
+  if (zonder.length) lijst.push({ id: "overig" as never, label: "Overig", artikelen: zonder });
+  return lijst.filter(g => g.artikelen.length > 0);
+}
+
+function ArtikelRaster({ artikelen, compact }: { artikelen: KennisArtikel[]; compact?: boolean }) {
+  const n = artikelen.length;
+  return (
+    <ul className={RASTER_4 + " gap-4 lg:gap-5 list-none p-0 m-0"}>
+      {artikelen.map((a, i) => (
+        <li key={a.slug} className={rasterCel4(n, i)}>
+          <Kaart a={a} breed={n === 1} breedLg={n > 1 && rijLengte(n, i) <= 2} compact={compact} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const normaliseer = (s: string) => s.toLocaleLowerCase("nl").normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 const INDEX = ARTIKELEN.map(a => ({ a, tekst: normaliseer([a.titel, a.intro, a.beschrijving].join(" ")) }));
 
 export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
   const [zoek, setZoek] = useState("");
+  const [sortering, setSortering] = useState<"onderwerp" | "datum">("onderwerp");
   const id = useId();
   const termen = normaliseer(zoek).split(/\s+/).filter(Boolean);
   const gevonden = termen.length ? INDEX.filter(x => termen.every(t => x.tekst.includes(t))).map(x => x.a) : ARTIKELEN;
@@ -20,7 +56,8 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
 
   return (
     <>
-      <div className="relative mb-6 max-w-xl">
+      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="relative w-full max-w-xl">
         <label htmlFor={id} className="sr-only">Zoek in artikelen</label>
         <svg className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-zinc-400" viewBox="0 0 20 20" fill="none" aria-hidden>
           <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" strokeWidth="1.75" />
@@ -47,19 +84,37 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
           </button>
         )}
       </div>
+      <div role="group" aria-label="Sorteer artikelen" className="flex shrink-0 items-center gap-1 self-start rounded-full bg-[var(--grey-050)] p-1 md:self-auto">
+        <span className="pl-3 pr-1 text-[14px] text-zinc-600" aria-hidden>Sorteer op</span>
+        {([["onderwerp", "Onderwerp"], ["datum", "Datum"]] as const).map(([waarde, label]) => (
+          <button
+            key={waarde}
+            type="button"
+            aria-pressed={sortering === waarde}
+            onClick={() => setSortering(waarde)}
+            className={"h-9 rounded-full px-4 text-[14px] font-semibold transition-colors " + (sortering === waarde ? "bg-white text-[var(--gijs-donkergroen)] shadow-[0_1px_3px_rgba(0,0,0,0.12)]" : "text-zinc-600 hover:text-[var(--gijs-donkergroen)]")}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      </div>
 
       <p className="sr-only" aria-live="polite">
         {termen.length ? `${n} ${n === 1 ? "artikel" : "artikelen"} gevonden` : ""}
       </p>
 
-      {n > 0 ? (
-        <ul className={RASTER + " gap-4 lg:gap-5 list-none p-0 m-0"}>
-          {gevonden.map((a, i) => (
-            <li key={a.slug} className={RASTER_CEL(n, i)}>
-              <Kaart a={a} breed={n === 1} compact={compact} />
-            </li>
+      {n > 0 && sortering === "datum" ? (
+        <ArtikelRaster artikelen={gevonden} compact={compact} />
+      ) : n > 0 ? (
+        <div className="space-y-10">
+          {groepen(gevonden).map(g => (
+            <section key={g.id} aria-labelledby={`${id}-${g.id}`}>
+              <h3 id={`${id}-${g.id}`} className="mb-3 mt-0 text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">{g.label}</h3>
+              <ArtikelRaster artikelen={g.artikelen} compact={compact} />
+            </section>
           ))}
-        </ul>
+        </div>
       ) : (
         <div className="rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-8 text-center">
           <p className="m-0 text-[17px] font-semibold text-[var(--gijs-donkergroen)]">Geen artikelen gevonden voor &ldquo;{zoek.trim()}&rdquo;</p>

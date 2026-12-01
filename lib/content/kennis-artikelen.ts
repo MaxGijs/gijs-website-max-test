@@ -4,8 +4,20 @@
 // Datums: uitsluitend echte datums (JJJJ-MM-DD). `gepubliceerd` = de dag dat het artikel live
 // gaat; `gewijzigd` alleen invullen bij een inhoudelijke wijziging ná publicatie, nooit
 // automatisch of "voor de zekerheid".
+/** Onderwerp waaronder het artikel op /kennis gegroepeerd wordt (volgorde en labels: KENNIS_ONDERWERPEN). */
+export type KennisOnderwerp = "energie" | "isolatie" | "verwarming" | "subsidie";
+
+export const KENNIS_ONDERWERPEN: { id: KennisOnderwerp; label: string }[] = [
+  { id: "energie", label: "Zonnepanelen, batterij en slim energiegebruik" },
+  { id: "isolatie", label: "Isolatie en comfort" },
+  { id: "verwarming", label: "Warmtepomp en verwarming" },
+  { id: "subsidie", label: "Subsidies" },
+];
+
 export type KennisArtikel = {
   slug: string;
+  /** Verplicht voor artikelen op /kennis; lokale artikelen (alleenRegio) staan daar niet. */
+  onderwerp?: KennisOnderwerp;
   titel: string;          // H1, letterlijk zoals de auteur hem schreef
   seoTitel: string;
   beschrijving: string;   // metabeschrijving
@@ -14,12 +26,80 @@ export type KennisArtikel = {
   gewijzigd?: string;
   /** Lokaal artikel: alleen als kaart op de eigen regiopagina, niet op /kennis. */
   alleenRegio?: boolean;
-  afbeelding: { path: string; alt: string; onderschrift?: string };
+  /** Optioneel: zonder foto toont het artikel geen hero en de kaart geen fotovlak. */
+  /** `formaat` alleen bij een beeld dat niet bijgesneden mag worden (infographic): artikel toont het volledig. */
+  afbeelding?: { path: string; alt: string; onderschrift?: string; formaat?: { breedte: number; hoogte: number } };
 };
 
 export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   {
+    slug: "hybride-of-volledig-elektrische-warmtepomp",
+    onderwerp: "verwarming",
+    titel: "Hybride of volledig elektrische warmtepomp?",
+    seoTitel: "Hybride of volledig elektrische warmtepomp: wat past bij jou? | Gijs",
+    beschrijving: "Hybride, all-electric-ready of volledig elektrisch? Ontdek de verschillen en wanneer welke warmtepomp het beste bij jouw woning past.",
+    intro: "Minder gas gebruiken, maar je goed werkende cv-ketel niet zomaar weggooien? Ontdek wanneer hybride, all-electric-ready of volledig elektrisch het beste past.",
+    gepubliceerd: "2026-12-01",
+    afbeelding: { path: "/images/kennis/warmtepomp/buitenunits-gevel.jpg", alt: "Buitenunits van warmtepompen op beugels tegen de gevel van een gebouw" },
+  },
+  {
+    slug: "thuisbatterij-of-stekkerbatterij",
+    onderwerp: "energie",
+    titel: "Thuisbatterij of stekkerbatterij: is het de investering waard?",
+    seoTitel: "Thuisbatterij of stekkerbatterij: is het de investering waard?",
+    beschrijving: "Vergelijk totaalprijzen, besparing, vermogen en noodstroom en ontdek of een batterij bij jouw woning past.",
+    intro: "Stekkerbatterij, vaste thuisbatterij of geen batterij? We vergelijken totaalprijzen, besparing, vermogen en noodstroom.",
+    gepubliceerd: "2026-12-01",
+    afbeelding: {
+      path: "/images/maatregelen/thuisbatterij/thuisbatterij-hero-v2.png",
+      alt: "Een monteur van Gijs installeert een thuisbatterij in een garage",
+    },
+  },
+  {
+    slug: "energiemanagementsysteem-ems",
+    onderwerp: "energie",
+    titel: "Wat is een EMS en wanneer heb je het thuis nodig?",
+    seoTitel: "Wat is een EMS en wanneer heb je het nodig? | Gijs",
+    beschrijving: "Ontdek wat een energiemanagementsysteem (EMS) voor jouw woning kan betekenen, hoe je meer zonnestroom gebruikt en wanneer een EMS het geld waard is.",
+    intro: "Een EMS stemt je zonnepanelen, warmtepomp, laadpaal en thuisbatterij op elkaar af. Wanneer heb je het nodig en wanneer is het het geld waard?",
+    gepubliceerd: "2026-11-30",
+    afbeelding: {
+      path: "/images/kennis/ems/zo-werkt-een-ems.webp",
+      alt: "Schema: zonnepanelen, slimme meter, energieprijzen en weersverwachting gaan naar het EMS, dat de laadpaal, warmtepomp, thuisbatterij en slimme apparaten aanstuurt",
+      formaat: { breedte: 1672, hoogte: 941 },
+    },
+  },
+  {
+    slug: "isde-subsidie-2027-wijzigingen",
+    onderwerp: "subsidie",
+    titel: "Meer of minder subsidie voor jouw woning in 2027?",
+    seoTitel: "ISDE-subsidie 2027 | Meer of minder subsidie voor jouw woning?",
+    beschrijving: "Ontdek wat er in 2027 verandert aan de ISDE-subsidie voor isolatie, glas en warmtepompen en wat dit betekent voor jouw investering.",
+    intro: "In 2027 stijgt de ISDE voor onder meer HR++ glas en spouwmuurisolatie, terwijl andere bedragen dalen. Wat betekent dat voor jouw woning?",
+    gepubliceerd: "2026-11-27",
+    afbeelding: {
+      path: "/images/maatregelen/glas/isolatieglas.png",
+      alt: "Een vakman van Gijs plaatst isolatieglas in een woning",
+      onderschrift: "De subsidie voor HR++ glas stijgt in 2027, terwijl het bedrag voor triple glas met nieuwe kozijnen daalt.",
+    },
+  },
+  {
+    slug: "slimme-apparaten-na-salderen",
+    onderwerp: "energie",
+    titel: "Wat betekenen slimme apparaten voor jou als het salderen stopt?",
+    seoTitel: "Slimme apparaten na salderen: wat bespaar je in 2027? | Gijs",
+    beschrijving: "Salderen stopt in 2027. Ontdek hoe slimme apparaten je helpen meer eigen zonnestroom te gebruiken, wat je bespaart en wanneer investeren loont.",
+    intro: "Salderen stopt in 2027. Met timers en slimme aansturing kun je meer eigen zonnestroom gebruiken, maar wanneer is extra investeren echt zinvol?",
+    gepubliceerd: "2026-11-27",
+    afbeelding: {
+      path: "/images/kennis/slimme-apparaten/slimme-bediening.png",
+      alt: "Een smartphone bedient slimme schakelaars aan de muur",
+      onderschrift: "Een apparaat met een app is niet automatisch zuiniger; de manier waarop het reageert op jouw energiesituatie maakt het verschil.",
+    },
+  },
+  {
     slug: "dynamische-nettarieven-2029",
+    onderwerp: "energie",
     titel: "Wat betekenen dynamische nettarieven vanaf 2029 voor jou?",
     seoTitel: "Wat betekenen dynamische nettarieven vanaf 2029 voor jou?",
     beschrijving: "Wat veranderen dynamische nettarieven vanaf 2029 aan jouw energierekening? Ontdek wat je kunt verwachten en hoe je hierop kunt inspelen.",
@@ -33,6 +113,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "warmtepomp-rijtjeshuis-weinig-ruimte",
+    onderwerp: "verwarming",
     titel: "Warmtepomp in een rijtjeshuis: kan dat als je weinig ruimte hebt?",
     seoTitel: "Warmtepomp rijtjeshuis: mogelijkheden bij weinig ruimte | Gijs",
     beschrijving: "Weinig ruimte voor een warmtepomp in een rijtjeshuis? Ontdek welke plaatsingsmogelijkheden er zijn en hoe je geluidsoverlast voorkomt.",
@@ -46,6 +127,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "waarom-blijft-mijn-huis-koud",
+    onderwerp: "isolatie",
     titel: "Waarom blijft je huis koud en wat kun je eraan doen?",
     seoTitel: "Waarom blijft mijn huis koud? Dit kun je doen | Gijs",
     beschrijving: "Blijft je huis koud ondanks de verwarming? Ontdek hoe je comfortabeler kunt wonen en tegelijkertijd kunt besparen op je energierekening.",
@@ -59,6 +141,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "vochtige-kruipruimte-isoleren",
+    onderwerp: "isolatie",
     titel: "Kun je een vochtige kruipruimte zomaar isoleren?",
     seoTitel: "Vochtige kruipruimte isoleren: waar je op moet letten | Gijs",
     beschrijving: "Een vochtige kruipruimte is vaak geen belemmering voor vloerisolatie. Ontdek aan de hand van 6 stappen waar je op moet letten voordat je begint.",
@@ -72,6 +155,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "uf-schuim-spouwmuurisolatie-risicos-alternatieven",
+    onderwerp: "isolatie",
     titel: "UF-schuim bij spouwmuurisolatie: wat zijn de risico's en alternatieven?",
     seoTitel: "UF-schuim in de spouwmuur: risico's en alternatieven | Gijs",
     beschrijving: "De GGD raadt UF-schuim af en de subsidie is gestopt. Lees wat de risico's zijn, welke alternatieven er zijn en wat je met bestaande isolatie doet.",
@@ -81,6 +165,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "zonnepanelen-rendabel-zonder-salderen",
+    onderwerp: "energie",
     titel: "Is zonnepanelen kopen nog wel rendabel zonder salderingsregeling?",
     seoTitel: "Zonnepanelen zonder salderen: nog rendabel? | Gijs",
     beschrijving: "Salderen stopt op 1 januari 2027. Verdien je zonnepanelen dan nog terug? Lees wat ze kosten, wat ze opleveren en wanneer ze bij je woning passen.",
@@ -90,6 +175,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "cv-ketel-vervangen-2029-gas-of-warmtepomp",
+    onderwerp: "verwarming",
     titel: "Cv-ketel vervangen vóór 2029: kies je nog voor gas of een warmtepomp?",
     seoTitel: "Cv-ketel vervangen vóór 2029: gas of warmtepomp? | Gijs",
     beschrijving: "Vanaf 2029 wil het kabinet bij vervanging van de cv-ketel een slimme hybride warmtepomp als standaard. Lees wat er verandert en wat je nu kunt doen.",
@@ -109,6 +195,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "salderen-stopt-2027-thuisbatterij",
+    onderwerp: "energie",
     titel: "Salderen stopt in 2027, dus een thuisbatterij kopen? Of toch niet?",
     seoTitel: "Salderen stopt in 2027: thuisbatterij kopen? | Gijs",
     beschrijving: "Salderen stopt op 1 januari 2027. Is een thuisbatterij dan slim, of bespaar je meer met een andere maatregel? Lees waar je op let.",
@@ -119,6 +206,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "slimme-warmtepomp-subsidie-2027",
+    onderwerp: "verwarming",
     titel: "Slimme warmtepomp subsidie vanaf 2027: wat verandert er?",
     seoTitel: "Slimme warmtepomp subsidie 2027: wat verandert er? | Gijs",
     beschrijving: "Vanaf 2027 mogelijk €200 extra subsidie voor slimme warmtepompen. Ontdek wat er verandert en welke warmtepomp bij jouw woning past.",

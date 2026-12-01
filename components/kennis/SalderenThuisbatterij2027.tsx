@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, Bron, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -133,13 +133,15 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         <ExterneLink href={MC_ZELF_VERBRUIKEN}>Milieu Centraal – Meer zonnestroom zelf verbruiken</ExterneLink>.
       </Bron>
 
+      <ArtikelCtaTussen slug={slug} titel="Wil je weten of een thuisbatterij bij jouw woning past?" />
+
       <ArtikelH2 id="direct-gebruiken">Waarom zou je stroom opslaan als je die ook direct kunt gebruiken?</ArtikelH2>
       <p>
         Misschien hoef je helemaal niet direct een batterij aan te schaffen om meer uit je zonnepanelen te halen. Kijk
         bijvoorbeeld eens naar wat er overdag gebeurt wanneer de zon schijnt. Je levert elektriciteit terug, terwijl je
         wasmachine, vaatwasser of elektrische auto misschien pas &apos;s avonds stroom gebruikt. Door apparaten overdag te
         laten draaien of je auto op zonnige momenten op te laden, kun je direct meer van je eigen elektriciteit benutten.
-        Met geschikte timers, slimme apparaten en laadpalen kan dat zelfs automatisch. Zo lever je minder stroom terug,
+        Met geschikte timers, <Link href="/kennis/slimme-apparaten-na-salderen" className={TEKSTLINK}>slimme apparaten</Link> en laadpalen kan dat zelfs automatisch. Zo lever je minder stroom terug,
         zonder eerst duizenden euro&apos;s in opslag te investeren.
       </p>
       <p>

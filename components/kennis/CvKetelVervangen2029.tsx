@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
-import { ArtikelCta } from "@/components/kennis/ArtikelCta";
+import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
 import { ArtikelH2, ArtikelFoto, Bron, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -80,7 +80,7 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
       <p>
         Steeds meer huishoudens gebruiken elektriciteit om de woning te verwarmen, vooral op de koude winterdagen, wanneer mensen thuiskomen en tegelijkertijd elektrische apparaten gaan gebruiken, wordt het druk op het elektriciteitsnet. Daarom wil het kabinet dat nieuwe warmtepompen slim regelbaar zijn. Een geschikte slimme
         warmtepomp kan bijvoorbeeld rekening houden met een dynamisch energiecontract: wanneer stroom goedkoper is,
-        verwarmt hij je woning eerder wat extra, en wanneer stroom duurder wordt, gebruikt hij tijdelijk minder energie,
+        verwarmt hij je woning eerder wat extra. Wordt stroom duurder, dan gebruikt hij tijdelijk minder energie,
         zolang het binnen comfortabel blijft.
       </p>
       <p>
@@ -132,6 +132,8 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
         De goedkoopste aanschaf is dus niet automatisch de goedkoopste oplossing. Het gaat om wat je nu investeert,
         welke subsidies je ontvangt en wat je daarna jaarlijks aan energie en onderhoud blijft betalen.
       </p>
+
+      <ArtikelCtaTussen slug={slug} titel="Twijfel je tussen een nieuwe cv-ketel en een (hybride) warmtepomp?" />
 
       <ArtikelH2 id="besparing-hybride">Hoeveel bespaar je met een hybride warmtepomp?</ArtikelH2>
       <p>
@@ -204,7 +206,8 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
         Via de Investeringssubsidie duurzame energie en energiebesparing (ISDE) kun je onder voorwaarden subsidie
         ontvangen voor een warmtepomp. Daarnaast wil de overheid vanaf 2027 slimme warmtepompen extra stimuleren. Wat dat
         betekent voor jouw investering, lees je in ons artikel over{" "}
-        <Link href="/kennis/slimme-warmtepomp-subsidie-2027" className={TEKSTLINK}>slimme warmtepomp subsidie vanaf 2027</Link>.
+        <Link href="/kennis/slimme-warmtepomp-subsidie-2027" className={TEKSTLINK}>slimme warmtepomp subsidie vanaf 2027</Link>. Wat er in
+        2027 verder aan de ISDE verandert, lees je in <Link href="/kennis/isde-subsidie-2027-wijzigingen" className={TEKSTLINK}>ons artikel over de ISDE-subsidie in 2027</Link>.
       </p>
       <p>
         Ook zijn er mogelijk aanvullende lokale regelingen beschikbaar. Met de{" "}
@@ -261,7 +264,7 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
 
       <Bron>
         Bronnen: Ministerie van Volkshuisvesting en Ruimtelijke Ordening (7 oktober 2026), Voorgenomen normering slimme,
-        hybride warmtepompen, en <ExterneLink href={RIJKSOVERHEID_2029}>Rijksoverheid (7 oktober 2026), Slimme en hybride warmtepompen vanaf 2029 de nieuwe standaard</ExterneLink>.
+        hybride warmtepompen; <ExterneLink href={RIJKSOVERHEID_2029}>Rijksoverheid (7 oktober 2026), Slimme en hybride warmtepompen vanaf 2029 de nieuwe standaard</ExterneLink>.
       </Bron>
     </>
   );

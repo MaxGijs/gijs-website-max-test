@@ -465,7 +465,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
 
       <section id="kennis" className={`scroll-mt-40 ${HOOFDSTUK_MB}`}>
         <h2 className="text-[var(--fs-display-3)] font-bold text-[var(--gijs-donkergroen)] mb-6">Meer weten? Lees meer!</h2>
-        <ArtikelKaarten slugs={["waarom-blijft-mijn-huis-koud", "vochtige-kruipruimte-isoleren", "uf-schuim-spouwmuurisolatie-risicos-alternatieven"]} compact />
+        <ArtikelKaarten slugs={["waarom-blijft-mijn-huis-koud", "vochtige-kruipruimte-isoleren", "uf-schuim-spouwmuurisolatie-risicos-alternatieven", "isde-subsidie-2027-wijzigingen"]} rij />
       </section>
 
       <section id="veelgestelde-vragen" className={`scroll-mt-40 mb-10 sm:mb-14 lg:mb-16 ${HOOFDSTUK_DIVIDER}`}>

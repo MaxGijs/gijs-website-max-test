@@ -4,8 +4,13 @@ import { FotoOvergang } from "@/components/FotoOvergang";
 
 // Foto binnen de artikeltekst: bestaande, goedgekeurde Gijs-beelden, vaste 3:2-uitsnede, afgeronde
 // hoeken zoals op de maatregelpagina's. `priority` alleen voor de bovenste foto.
-export function ArtikelFoto({ src, alt, priority = false, overgang, onderschrift }: { src: string; alt: string; priority?: boolean; overgang?: string; onderschrift?: string }) {
-  const foto = (
+// `formaat`: toon het beeld in zijn eigen verhouding zonder uitsnede, bijvoorbeeld een infographic.
+export function ArtikelFoto({ src, alt, priority = false, overgang, onderschrift, formaat }: { src: string; alt: string; priority?: boolean; overgang?: string; onderschrift?: string; formaat?: { breedte: number; hoogte: number } }) {
+  const foto = formaat ? (
+    <div className="overflow-hidden rounded-[var(--radius-xl)] bg-[var(--grey-050)]">
+      <Image src={src} alt={alt} width={formaat.breedte} height={formaat.hoogte} priority={priority} sizes="(max-width: 768px) 100vw, 720px" className="block h-auto w-full" />
+    </div>
+  ) : (
     <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-xl)] bg-[var(--grey-050)]">
       <Image src={src} alt={alt} fill priority={priority} sizes="(max-width: 768px) 100vw, 720px" className="object-cover" />
     </div>
@@ -21,7 +26,7 @@ export function ArtikelFoto({ src, alt, priority = false, overgang, onderschrift
 // Gedeelde opmaak voor kennisartikelen: leesbare kolombreedte, Gijs-typografie, ruimte tussen
 // alinea's. Koppen krijgen een id zodat ze direct te linken zijn.
 export const ARTIKEL_TEKST =
-  "max-w-[68ch] text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.7] text-zinc-700 [text-wrap:pretty] [&>p]:mb-5";
+  "max-w-[68ch] text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.7] text-zinc-700 [text-wrap:pretty] [&>p]:mb-4 [&>figure+.artikel-bron]:-mt-4 [&>div+.artikel-bron]:-mt-3";
 
 export function ArtikelH2({ id, children }: { id: string; children: ReactNode }) {
   return (
@@ -48,5 +53,21 @@ export function ExterneLink({ href, children }: { href: string; children: ReactN
 
 /** Bronregel onder een sectie, zoals in de PDF: cursief, kleiner. */
 export function Bron({ children }: { children: ReactNode }) {
-  return <p className="text-[15px] italic text-zinc-600">{children}</p>;
+  return <p className="artikel-bron text-[15px] leading-[1.6] italic text-zinc-600">{children}</p>;
+}
+
+/** Tabel in dezelfde opmaak als de overige kennisartikelen, met kolomkoppen voor schermlezers. */
+export function Tabel({ bijschrift, kop, rijen, rechts = [], minBreedte = 360 }: { bijschrift: string; kop: string[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number }) {
+  const uitlijning = (i: number) => rechts.includes(i) ? "text-right tabular-nums" : "text-left";
+  return (
+    <div className="-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06]">
+      <table className="w-full border-collapse text-[15px] leading-[1.55]" style={{ minWidth: minBreedte }}>
+        <caption className="sr-only">{bijschrift}</caption>
+        <thead><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} scope="col" className={`px-4 py-3 font-semibold ${uitlijning(i)}`}>{k}</th>)}</tr></thead>
+        <tbody>{rijen.map((rij, r) => <tr key={r} className={r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"}>{rij.map((cel, i) => i === 0
+          ? <th key={i} scope="row" className={`border-t border-black/[0.06] px-4 py-3 align-top font-normal ${uitlijning(i)}`}>{cel}</th>
+          : <td key={i} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)}`}>{cel}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
 }
