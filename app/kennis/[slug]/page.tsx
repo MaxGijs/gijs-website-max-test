@@ -21,6 +21,8 @@ import { SlimmeApparatenNaSalderen, SlimmeApparatenInleiding } from "@/component
 import { IsdeSubsidie2027, IsdeSubsidie2027Inleiding } from "@/components/kennis/IsdeSubsidie2027";
 import { EnergiemanagementsysteemEms, EmsInleiding } from "@/components/kennis/EnergiemanagementsysteemEms";
 import { HybrideOfVolledigElektrisch, HybrideOfVolledigElektrischInleiding } from "@/components/kennis/HybrideOfVolledigElektrisch";
+import { ZonnepanelenOpbrengstPerJaar, ZonnepanelenOpbrengstInleiding } from "@/components/kennis/ZonnepanelenOpbrengstPerJaar";
+import { ZonnepanelenUitvalBijZon, ZonnepanelenUitvalInleiding } from "@/components/kennis/ZonnepanelenUitvalBijZon";
 import { ThuisbatterijOfStekkerbatterij, ThuisbatterijOfStekkerbatterijInleiding } from "@/components/kennis/ThuisbatterijOfStekkerbatterij";
 import { KENNIS_ARTIKELEN, kennisArtikelPad, artikelOvergangId, formatteerDatum } from "@/lib/content/kennis-artikelen";
 import { createMetadata, SITE_URL } from "@/lib/seo";
@@ -29,6 +31,8 @@ import { titelOvergang } from "@/lib/overgang";
 // Artikeltekst per slug. Nieuw artikel: gegevens in lib/content/kennis-artikelen.ts, tekst als
 // component in components/kennis/, en hier koppelen.
 const INHOUD: Record<string, { inleiding: ComponentType<{ className?: string }>; tekst: ComponentType<{ slug: string }> }> = {
+  "hoeveel-stroom-leveren-zonnepanelen-op": { inleiding: ZonnepanelenOpbrengstInleiding, tekst: ZonnepanelenOpbrengstPerJaar },
+  "zonnepanelen-vallen-uit-als-de-zon-schijnt": { inleiding: ZonnepanelenUitvalInleiding, tekst: ZonnepanelenUitvalBijZon },
   "hybride-of-volledig-elektrische-warmtepomp": { inleiding: HybrideOfVolledigElektrischInleiding, tekst: HybrideOfVolledigElektrisch },
   "thuisbatterij-of-stekkerbatterij": { inleiding: ThuisbatterijOfStekkerbatterijInleiding, tekst: ThuisbatterijOfStekkerbatterij },
   "energiemanagementsysteem-ems": { inleiding: EmsInleiding, tekst: EnergiemanagementsysteemEms },

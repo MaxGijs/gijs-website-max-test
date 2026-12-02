@@ -57,13 +57,14 @@ export function Bron({ children }: { children: ReactNode }) {
 }
 
 /** Tabel in dezelfde opmaak als de overige kennisartikelen, met kolomkoppen voor schermlezers. */
-export function Tabel({ bijschrift, kop, rijen, rechts = [], minBreedte = 360 }: { bijschrift: string; kop: string[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number }) {
+export function Tabel({ bijschrift, kop, rijen, rechts = [], minBreedte = 360, breedtes }: { bijschrift: string; kop: string[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number; /** Optionele kolombreedtes, bijvoorbeeld ["34%", "30%", "36%"]. */ breedtes?: string[] }) {
   const uitlijning = (i: number) => rechts.includes(i) ? "text-right tabular-nums" : "text-left";
   return (
     <div className="-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06]">
       <table className="w-full border-collapse text-[15px] leading-[1.55]" style={{ minWidth: minBreedte }}>
         <caption className="sr-only">{bijschrift}</caption>
-        <thead><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} scope="col" className={`px-4 py-3 font-semibold ${uitlijning(i)}`}>{k}</th>)}</tr></thead>
+        {breedtes && <colgroup>{breedtes.map((b, i) => <col key={i} style={{ width: b }} />)}</colgroup>}
+        <thead><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} scope="col" className={`px-4 py-3 font-semibold [text-wrap:balance] ${uitlijning(i)}`}>{k}</th>)}</tr></thead>
         <tbody>{rijen.map((rij, r) => <tr key={r} className={r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"}>{rij.map((cel, i) => i === 0
           ? <th key={i} scope="row" className={`border-t border-black/[0.06] px-4 py-3 align-top font-normal ${uitlijning(i)}`}>{cel}</th>
           : <td key={i} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)}`}>{cel}</td>)}</tr>)}</tbody>

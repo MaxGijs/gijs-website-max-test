@@ -72,6 +72,7 @@ export type AnalyticsEvent =
   // EMS-rekentool in het kennisartikel over energiemanagementsystemen: één keer per weergave, bij
   // de eerste echte interactie (slider, invoerveld of herstelknop). Geen ingevulde waarden.
   | { name: "ems_calculator_used"; artikel: string }
+  | { name: "zonnepanelen_rekenhulp_used"; artikel: string }
   | { name: "cta_clicked"; cta: string };
 
 export type AnalyticsErrorContext =

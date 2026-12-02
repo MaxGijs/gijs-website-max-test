@@ -33,6 +33,26 @@ export type KennisArtikel = {
 
 export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   {
+    slug: "hoeveel-stroom-leveren-zonnepanelen-op",
+    onderwerp: "energie",
+    titel: "Hoeveel stroom leveren zonnepanelen per jaar op?",
+    seoTitel: "Hoeveel stroom leveren zonnepanelen per jaar op? | Gijs",
+    beschrijving: "Hoeveel kWh levert een zonnepaneel op en hoeveel panelen heb je nodig? Bekijk de invloed van vermogen, dakrichting, schaduw en weer en reken het zelf uit.",
+    intro: "Hoeveel kWh levert een zonnepaneel op en hoeveel heb je er nodig? Vergelijk vermogen, dakrichting en schaduw en reken je eigen situatie door.",
+    gepubliceerd: "2026-12-02",
+    afbeelding: { path: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Close-up van blauwe zonnepanelen met wolken die weerspiegelen in het glas" },
+  },
+  {
+    slug: "zonnepanelen-vallen-uit-als-de-zon-schijnt",
+    onderwerp: "energie",
+    titel: "Waarom vallen zonnepanelen uit als de zon schijnt?",
+    seoTitel: "Waarom vallen zonnepanelen uit als de zon schijnt? | Gijs",
+    beschrijving: "Valt je omvormer uit op zonnige dagen? Lees waarom de netspanning oploopt, hoeveel opbrengst je misloopt en wat je eraan kunt doen.",
+    intro: "Volop zon, maar je zonnepanelen leveren ineens niets? Lees waarom je omvormer uitschakelt, hoeveel je misloopt en wat je eraan kunt doen.",
+    gepubliceerd: "2026-12-02",
+    afbeelding: { path: "/images/kennis/zonnepanelen/panelen-tegenlicht.jpg", alt: "Zwarte zonnepanelen op een dak met de zon fel in de lucht erachter" },
+  },
+  {
     slug: "hybride-of-volledig-elektrische-warmtepomp",
     onderwerp: "verwarming",
     titel: "Hybride of volledig elektrische warmtepomp?",
