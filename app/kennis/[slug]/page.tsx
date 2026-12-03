@@ -22,6 +22,9 @@ import { IsdeSubsidie2027, IsdeSubsidie2027Inleiding } from "@/components/kennis
 import { EnergiemanagementsysteemEms, EmsInleiding } from "@/components/kennis/EnergiemanagementsysteemEms";
 import { HybrideOfVolledigElektrisch, HybrideOfVolledigElektrischInleiding } from "@/components/kennis/HybrideOfVolledigElektrisch";
 import { ZonnepanelenOpbrengstPerJaar, ZonnepanelenOpbrengstInleiding } from "@/components/kennis/ZonnepanelenOpbrengstPerJaar";
+import { WarmtepompOpZonnepanelen, WarmtepompZonnepanelenInleiding } from "@/components/kennis/WarmtepompOpZonnepanelen";
+import { OmvormerInleiding, OmvormerOfMicroOmvormers } from "@/components/kennis/OmvormerOfMicroOmvormers";
+import { BewolktWeerInleiding, ZonnepanelenBewolktWeer } from "@/components/kennis/ZonnepanelenBewolktWeer";
 import { ZonnepanelenUitvalBijZon, ZonnepanelenUitvalInleiding } from "@/components/kennis/ZonnepanelenUitvalBijZon";
 import { ThuisbatterijOfStekkerbatterij, ThuisbatterijOfStekkerbatterijInleiding } from "@/components/kennis/ThuisbatterijOfStekkerbatterij";
 import { KENNIS_ARTIKELEN, kennisArtikelPad, artikelOvergangId, formatteerDatum } from "@/lib/content/kennis-artikelen";
@@ -31,6 +34,9 @@ import { titelOvergang } from "@/lib/overgang";
 // Artikeltekst per slug. Nieuw artikel: gegevens in lib/content/kennis-artikelen.ts, tekst als
 // component in components/kennis/, en hier koppelen.
 const INHOUD: Record<string, { inleiding: ComponentType<{ className?: string }>; tekst: ComponentType<{ slug: string }> }> = {
+  "zonnepanelen-bij-bewolkt-weer": { inleiding: BewolktWeerInleiding, tekst: ZonnepanelenBewolktWeer },
+  "verschil-omvormer-en-micro-omvormers": { inleiding: OmvormerInleiding, tekst: OmvormerOfMicroOmvormers },
+  "warmtepomp-op-zonnepanelen": { inleiding: WarmtepompZonnepanelenInleiding, tekst: WarmtepompOpZonnepanelen },
   "hoeveel-stroom-leveren-zonnepanelen-op": { inleiding: ZonnepanelenOpbrengstInleiding, tekst: ZonnepanelenOpbrengstPerJaar },
   "zonnepanelen-vallen-uit-als-de-zon-schijnt": { inleiding: ZonnepanelenUitvalInleiding, tekst: ZonnepanelenUitvalBijZon },
   "hybride-of-volledig-elektrische-warmtepomp": { inleiding: HybrideOfVolledigElektrischInleiding, tekst: HybrideOfVolledigElektrisch },
@@ -118,7 +124,7 @@ export default async function KennisArtikelPagina({ params }: Props) {
           </header>
           {a.afbeelding ? (
             <ArtikelFoto src={a.afbeelding.path} alt={a.afbeelding.alt} priority overgang={artikelOvergangId(a.slug)} onderschrift={a.afbeelding.onderschrift} formaat={a.afbeelding.formaat} />
-          ) : <div className="mt-10" aria-hidden />}
+          ) : <div className="mt-3" aria-hidden />}
           <div className={ARTIKEL_TEKST}>
             <Tekst slug={a.slug} />
           </div>

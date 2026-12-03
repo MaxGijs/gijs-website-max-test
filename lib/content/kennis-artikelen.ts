@@ -5,13 +5,16 @@
 // gaat; `gewijzigd` alleen invullen bij een inhoudelijke wijziging ná publicatie, nooit
 // automatisch of "voor de zekerheid".
 /** Onderwerp waaronder het artikel op /kennis gegroepeerd wordt (volgorde en labels: KENNIS_ONDERWERPEN). */
-export type KennisOnderwerp = "energie" | "isolatie" | "verwarming" | "subsidie";
+export type KennisOnderwerp = "zonnepanelen" | "energie" | "verwarming" | "isolatie" | "subsidie";
 
+// /kennis toont per onderwerp maximaal 8 artikelen; meer staat achter de knop "Meer artikelen" (ArtikelZoeker).
+// Groeit een onderwerp duidelijk boven 8, overweeg dan ook een nieuwe indeling (Max, december 2026).
 export const KENNIS_ONDERWERPEN: { id: KennisOnderwerp; label: string }[] = [
-  { id: "energie", label: "Zonnepanelen, batterij en slim energiegebruik" },
-  { id: "isolatie", label: "Isolatie en comfort" },
+  { id: "zonnepanelen", label: "Zonnepanelen" },
+  { id: "energie", label: "Thuisbatterij en slim energiegebruik" },
   { id: "verwarming", label: "Warmtepomp en verwarming" },
-  { id: "subsidie", label: "Subsidies" },
+  { id: "isolatie", label: "Isolatie en comfort" },
+  { id: "subsidie", label: "Subsidies en nieuwe regels" },
 ];
 
 export type KennisArtikel = {
@@ -33,8 +36,37 @@ export type KennisArtikel = {
 
 export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   {
+    slug: "zonnepanelen-bij-bewolkt-weer",
+    onderwerp: "zonnepanelen",
+    titel: "Wat leveren zonnepanelen op bij bewolkt weer?",
+    seoTitel: "Wat leveren zonnepanelen op bij bewolkt weer? | Gijs",
+    beschrijving: "Werken zonnepanelen ook bij bewolkt weer? Ontdek wat bewolking en de seizoenen betekenen voor de opbrengst van jouw zonnepanelen.",
+    intro: "Heeft zonnepanelen zin als de zon vaak achter de wolken zit? Lees hoe panelen daglicht omzetten en wat ze in de zomer en winter opleveren.",
+    gepubliceerd: "2026-12-03",
+    afbeelding: { path: "/images/kennis/zonnepanelen/panelen-bewolkte-lucht.jpg", alt: "Rijen zonnepanelen op een dak onder een bewolkte lucht" },
+  },
+  {
+    slug: "verschil-omvormer-en-micro-omvormers",
+    onderwerp: "zonnepanelen",
+    titel: "Wat is het verschil tussen een omvormer en micro-omvormers?",
+    seoTitel: "Wat is het verschil tussen een omvormer en micro-omvormers? | Gijs",
+    beschrijving: "Wat is het verschil tussen een centrale omvormer en micro-omvormers? Ontdek de voordelen van beide systemen en welke bij jouw woning past.",
+    intro: "Centrale omvormer, micro-omvormers of optimizers? Lees hoe ze werken, wanneer schaduw op je dak het verschil maakt en welke bij jouw woning past.",
+    gepubliceerd: "2026-12-03",
+  },
+  {
+    slug: "warmtepomp-op-zonnepanelen",
+    onderwerp: "verwarming",
+    titel: "Kun je met zonnepanelen je warmtepomp laten draaien?",
+    seoTitel: "Kun je met zonnepanelen je warmtepomp laten draaien? | Gijs",
+    beschrijving: "Kun je met zonnepanelen je warmtepomp laten draaien? Ontdek hoe beide installaties samenwerken, hoeveel panelen je nodig hebt en wat je kunt besparen.",
+    intro: "Je wekt zelf stroom op, dus waarom niet je woning ermee verwarmen? Lees hoe zonnepanelen en een warmtepomp samenwerken en hoeveel panelen je nodig hebt.",
+    gepubliceerd: "2026-12-03",
+    afbeelding: { path: "/images/kennis/zonnepanelen/panelen-vooraanzicht.jpg", alt: "Vooraanzicht van zonnepanelen in drie rijen" },
+  },
+  {
     slug: "hoeveel-stroom-leveren-zonnepanelen-op",
-    onderwerp: "energie",
+    onderwerp: "zonnepanelen",
     titel: "Hoeveel stroom leveren zonnepanelen per jaar op?",
     seoTitel: "Hoeveel stroom leveren zonnepanelen per jaar op? | Gijs",
     beschrijving: "Hoeveel kWh levert een zonnepaneel op en hoeveel panelen heb je nodig? Bekijk de invloed van vermogen, dakrichting, schaduw en weer en reken het zelf uit.",
@@ -44,7 +76,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "zonnepanelen-vallen-uit-als-de-zon-schijnt",
-    onderwerp: "energie",
+    onderwerp: "zonnepanelen",
     titel: "Waarom vallen zonnepanelen uit als de zon schijnt?",
     seoTitel: "Waarom vallen zonnepanelen uit als de zon schijnt? | Gijs",
     beschrijving: "Valt je omvormer uit op zonnige dagen? Lees waarom de netspanning oploopt, hoeveel opbrengst je misloopt en wat je eraan kunt doen.",
@@ -119,7 +151,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "dynamische-nettarieven-2029",
-    onderwerp: "energie",
+    onderwerp: "subsidie",
     titel: "Wat betekenen dynamische nettarieven vanaf 2029 voor jou?",
     seoTitel: "Wat betekenen dynamische nettarieven vanaf 2029 voor jou?",
     beschrijving: "Wat veranderen dynamische nettarieven vanaf 2029 aan jouw energierekening? Ontdek wat je kunt verwachten en hoe je hierop kunt inspelen.",
@@ -185,7 +217,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "zonnepanelen-rendabel-zonder-salderen",
-    onderwerp: "energie",
+    onderwerp: "zonnepanelen",
     titel: "Is zonnepanelen kopen nog wel rendabel zonder salderingsregeling?",
     seoTitel: "Zonnepanelen zonder salderen: nog rendabel? | Gijs",
     beschrijving: "Salderen stopt op 1 januari 2027. Verdien je zonnepanelen dan nog terug? Lees wat ze kosten, wat ze opleveren en wanneer ze bij je woning passen.",
@@ -226,7 +258,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   },
   {
     slug: "slimme-warmtepomp-subsidie-2027",
-    onderwerp: "verwarming",
+    onderwerp: "subsidie",
     titel: "Slimme warmtepomp subsidie vanaf 2027: wat verandert er?",
     seoTitel: "Slimme warmtepomp subsidie 2027: wat verandert er? | Gijs",
     beschrijving: "Vanaf 2027 mogelijk €200 extra subsidie voor slimme warmtepompen. Ontdek wat er verandert en welke warmtepomp bij jouw woning past.",

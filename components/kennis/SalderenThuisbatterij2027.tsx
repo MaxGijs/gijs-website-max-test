@@ -151,7 +151,7 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         elektriciteit om warmte uit de buitenlucht te halen en kan daarmee een groot deel van je gasverbruik vervangen.
         Met een geschikt systeem kun je bijvoorbeeld op zonnige momenten warm water maken voor later gebruik. Daarbij moet
         je wel rekening houden met het verschil tussen zomer en winter, want je zonnepanelen leveren de meeste stroom op
-        wanneer je relatief weinig verwarming nodig hebt. Toch kan een warmtepomp over het hele jaar helpen om je
+        wanneer je relatief weinig verwarming nodig hebt. Toch kan een <Link href="/kennis/warmtepomp-op-zonnepanelen" className={TEKSTLINK}>warmtepomp op zonnestroom</Link> over het hele jaar helpen om je
         gasrekening te verlagen.{" "}
         <strong>
           Misschien bespaar je met dezelfde investering dus wel meer door minder gas te gebruiken dan door extra
@@ -193,7 +193,7 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         <strong>Het gaat er niet om welke maatregel het populairst is, maar welke investering voor jouw woning het meeste voordeel oplevert.</strong>
       </p>
       <p>
-        Gijs helpt je om daarachter te komen. Tijdens een gratis en vrijblijvende energiescan aan huis kijken we naar je
+        Gijs helpt je om daarachter te komen. Tijdens een gratis en vrijblijvende energiescan kijken we naar je
         zonnepanelen, energieverbruik en de mogelijkheden om je woning verder te verduurzamen. We onderzoeken welke
         maatregelen interessant zijn en in welke volgorde je deze het beste kunt uitvoeren. Blijkt een thuisbatterij de
         juiste oplossing, dan helpen we je bij het kiezen van een passend systeem en verzorgen we ook de levering en

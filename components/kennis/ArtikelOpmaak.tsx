@@ -26,7 +26,7 @@ export function ArtikelFoto({ src, alt, priority = false, overgang, onderschrift
 // Gedeelde opmaak voor kennisartikelen: leesbare kolombreedte, Gijs-typografie, ruimte tussen
 // alinea's. Koppen krijgen een id zodat ze direct te linken zijn.
 export const ARTIKEL_TEKST =
-  "max-w-[68ch] text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.7] text-zinc-700 [text-wrap:pretty] [&>p]:mb-4 [&>figure+.artikel-bron]:-mt-4 [&>div+.artikel-bron]:-mt-3";
+  "max-w-[68ch] text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.7] text-zinc-700 [text-wrap:pretty] [&>p]:mb-2 [&>figure+.artikel-bron]:-mt-4 [&>div+.artikel-bron]:-mt-3";
 
 export function ArtikelH2({ id, children }: { id: string; children: ReactNode }) {
   return (

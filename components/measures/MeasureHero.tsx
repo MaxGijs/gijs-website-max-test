@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
-import { WhatsAppTrackedButton } from "@/components/regio/WhatsAppTrackedButton";
+import { MeasureContactKnoppen } from "@/components/measures/MeasureContact";
 import MeasureImage from "@/components/MeasureImage";
 import { EYEBROW, HERO_H1, HERO_INTRO } from "@/components/regio/regio-template-styles";
 import { titelOvergang } from "@/lib/overgang";
 import { FotoOvergang } from "@/components/FotoOvergang";
 
-type CTA = { label: string; href: string };
-
 // Herbruikbare hero voor een maatregelpagina: label + titel + korte intro
-// + primaire/secundaire CTA, met een
+// + woningscan, "Ik heb een vraag" en de directe WhatsApp-knop (MeasureContactKnoppen), met een
 // afbeelding ernaast. Geen eigen claims — alle tekst komt van de pagina
 // die deze component aanroept.
 //
@@ -27,8 +25,7 @@ export function MeasureHero({
   imageAlt,
   imageCaption,
   overlayCard,
-  primaryCta,
-  secondaryCta,
+  woningscanHref,
   overgang,
 }: {
   label: string;
@@ -39,8 +36,8 @@ export function MeasureHero({
   imageAlt: string;
   imageCaption?: string;
   overlayCard?: ReactNode;
-  primaryCta?: CTA;
-  secondaryCta?: CTA;
+  /** "/woning?maatregel=" + id: met deze prop toont de hero de contactknoppen. */
+  woningscanHref?: string;
   /** Maatregel-slug: foto en titel krijgen de overgangsnaam van de kaart op /maatregelen. */
   overgang?: string;
 }) {
@@ -63,18 +60,8 @@ export function MeasureHero({
         <h1 className={HERO_H1} style={overgang ? titelOvergang("maatregel-" + overgang) : undefined}>{title}</h1>
         {subtitle && <p className="text-[var(--fs-500)] font-semibold text-[var(--accent-700)]">{subtitle}</p>}
         {intro && <p className={`${HERO_INTRO} mt-1`}>{intro}</p>}
-        {primaryCta && (
-          <div className="flex flex-wrap gap-3 mt-2">
-            <WhatsAppTrackedButton plaats="maatregelpagina_hero" href={primaryCta.href} variant="accent" size="lg" iconRight="arrow-right">
-              {primaryCta.label}
-            </WhatsAppTrackedButton>
-            {secondaryCta && (
-              <WhatsAppTrackedButton plaats="maatregelpagina_hero" href={secondaryCta.href} variant="secondary" size="lg">
-                {secondaryCta.label}
-              </WhatsAppTrackedButton>
-            )}
-          </div>
-        )}
+        {woningscanHref && <MeasureContactKnoppen woningscanHref={woningscanHref} className="mt-2" />}
+        {woningscanHref && <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">Gratis en vrijblijvend.</p>}
       </div>
       <div className={`relative group/hero ${overlayCard ? "pb-10 md:pb-14" : ""}`}>
         {/* Met `overgang` schuift de kaartfoto van /maatregelen hierheen (components/FotoOvergang). */}

@@ -21,8 +21,6 @@ import {
   VOORDELEN,
 } from "@/lib/content/vloerverwarming-data";
 import { Card } from "@/components/ds/core/Card";
-import { Button } from "@/components/ds/core/Button";
-import { WhatsAppTrackedButton } from "@/components/regio/WhatsAppTrackedButton";
 import { MeasureCta } from "@/components/measures/MeasureCta";
 import { Icon } from "@/components/ds/core/Icon";
 import { MeasureHero } from "@/components/measures/MeasureHero";
@@ -32,6 +30,7 @@ import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 import { TechnicalDetails } from "@/components/measures/TechnicalDetails";
 import { FeatureList } from "@/components/measures/FeatureList";
 import type { MEASURE_PAGES } from "@/lib/content/measure-pages";
+import { VRAAG_TEKST, VerduurzaamKnop, WhatsAppKnop } from "@/components/measures/MeasureContact";
 
 type MeasurePageItem = (typeof MEASURE_PAGES)[number];
 
@@ -74,8 +73,8 @@ type MeasurePageItem = (typeof MEASURE_PAGES)[number];
 // een uit een eerdere bron geëxtraheerde eco2floor-foto) onder dezelfde
 // bestandsnaam (vloerverwarming-hero.png).
 export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
-  const title = "Vloerverwarming";
   const startScanHref = "/woning?maatregel=" + item.id;
+  const title = "Vloerverwarming";
 
   const sections = [
     { id: "wat-is-het", label: "Wat is het?" },
@@ -135,8 +134,7 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
         title="Vloerverwarming voor jouw woning"
         subtitle="Comfortabele warmte vanuit de vloer, zonder radiatoren"
         intro="Vloerverwarming verdeelt warmte vanuit je vloer, via leidingen die zijn ingefreesd in een geschikte bestaande vloer of ingebouwd in een nieuwe vloeropbouw. Voor de dekvloer boven de leidingen werkt Gijs onder meer met een gietdekvloer die snel droogt en goed geschikt is voor vloerverwarming."
-        primaryCta={{ label: "Ik wil mijn woning verduurzamen", href: startScanHref }}
-        secondaryCta={{ label: "Vraag een gratis energiescan aan", href: "https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" }}
+        woningscanHref={startScanHref}
         image="/images/maatregelen/vloerverwarming/vloerverwarming-hero.png"
         imageAlt="Een Gijs-installateur giet de dekvloer over de vloerverwarmingsleidingen"
       />
@@ -157,7 +155,7 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
             </p>
             <p className="text-lg text-zinc-600 leading-relaxed">
               De bestaande vloer en je verbouwplannen bepalen welke uitvoering mogelijk is. Daar hoef je zelf niet
-              technisch uit te komen: tijdens een energiescan aan huis bekijkt een expert van Gijs de vloeropbouw en
+              technisch uit te komen: tijdens een energiescan bekijkt een expert van Gijs de vloeropbouw en
               je bestaande warmtebron, en bespreekt welke oplossing past.
             </p>
           </div>
@@ -199,7 +197,7 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
                 <span>De gewenste vloerafwerking</span>
               </li>
             </ul>
-            <Button href={startScanHref} variant="accent" className="shrink-0">Ik wil mijn woning verduurzamen</Button>
+            <VerduurzaamKnop href={startScanHref} className="shrink-0" />
           </Card>
         </section>
 
@@ -421,7 +419,7 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
               <p className="text-sm text-zinc-600">
                 Kom je er niet helemaal uit? Bespreek het tijdens een gratis energiescan of neem direct contact op.
               </p>
-              <WhatsAppTrackedButton plaats="maatregelpagina_faq_kaart" href="https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" variant="secondary">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
+              <WhatsAppKnop plaats="maatregelpagina_faq_kaart" />
               <a href={CONTACT.phoneHref} className="text-sm font-semibold text-[var(--green-800)] no-underline hover:underline">
                 Bel {CONTACT.phone}
               </a>
@@ -432,8 +430,8 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
 
       <MeasureCta
         titel="Past vloerverwarming bij jouw woning?"
-        tekst="Vloerverwarming laten aanleggen? Vraag gratis en vrijblijvend persoonlijk advies aan."
-        primaryHref={startScanHref}
+        tekst={VRAAG_TEKST.vloerverwarming}
+        woningscanHref={startScanHref}
       />
     </main>
   );

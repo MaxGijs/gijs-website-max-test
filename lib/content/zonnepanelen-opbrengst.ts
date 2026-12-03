@@ -105,3 +105,35 @@ export function panelenVoorJaarverbruik(verbruik: number, perPaneel: number) {
 
 export const getal = (n: number, dec = 0) => n.toLocaleString("nl-NL", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 export const kwh = (n: number) => `${getal(opTientallen(n))} kWh`;
+
+/* ---------- Maatregelpagina zonnepanelen: "Hoeveel zonnepanelen heb je nodig?" ---------- */
+// Referentie Milieu Centraal (kosten en opbrengst, laatst gewijzigd 5-11-2026): panelen op het zuiden
+// onder 36 graden. In DAK_FACTOREN is zuid 30° en 45° allebei 100, dus de factor voor zuid/30° corrigeert
+// niet dubbel ten opzichte van die referentie.
+
+/** Vermogens in de calculator: gangbaar (435 Wp, Milieu Centraal) en twee sterkere panelen binnen het Gijs-aanbod (420-465 Wp). */
+export const CALCULATOR_VERMOGENS = [435, 450, 465] as const;
+
+/** Jaarverbruik voor de tabel "aantal panelen per verbruik" (380 kWh per paneel, naar boven afgerond). */
+export const VERBRUIK_TABEL = [1500, 2000, 2500, 3000, 3500, 4000, 5000] as const;
+
+/** Dakrichtingen zoals in de grafiek, met de Milieu Centraal-factor bij 30 graden. */
+export const RICHTING_GROEPEN: { label: string; richting: Dakrichting }[] = [
+  { label: "Zuid", richting: "Zuid" },
+  { label: "Zuidoost / zuidwest", richting: "Zuidwest" },
+  { label: "Oost / west", richting: "Oost" },
+  { label: "Noordoost / noordwest", richting: "Noordoost" },
+  { label: "Noord", richting: "Noord" },
+];
+
+/** Fictieve scenario's voor toekomstig verbruik (geen praktijkgemiddelden). */
+export const TOEKOMST_SCENARIOS = [
+  { label: "Huidige situatie", huidig: 3000, extra: 0 },
+  { label: "Met warmtepomp", huidig: 3000, extra: 2000 },
+  { label: "Met elektrische auto", huidig: 3000, extra: 2000 },
+  { label: "Met beide", huidig: 3000, extra: 4000 },
+] as const;
+
+/** Opbrengst per paneel bij een gekozen vermogen, richting en helling (zonder schaduw- of weercorrectie). */
+export const opbrengstVoorDak = (wp: number, richting: Dakrichting, helling: Helling) =>
+  opbrengstPerPaneel({ wp, richting, helling, schaduw: 0, weer: 0 });

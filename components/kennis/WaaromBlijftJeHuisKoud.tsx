@@ -92,7 +92,7 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
       <ArtikelCta
         slug={slug}
         titel="Benieuwd waar jouw woning warmte verliest?"
-        regel="Tijdens een gratis energiescan aan huis kijken we samen waar de kou vandaan komt en welke maatregelen het meeste opleveren."
+        regel="Tijdens een gratis en vrijblijvende energiescan kijken we samen waar de kou vandaan komt en welke maatregelen het meeste opleveren."
       />
 
       <ArtikelH2 id="waar-komt-de-kou-vandaan">Waar komt de kou in jouw woning vandaan?</ArtikelH2>
@@ -197,7 +197,7 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
       <ArtikelCtaTussen
         slug={slug}
         titel="Wil je weten wat isoleren in jouw woning oplevert?"
-        regel="Tijdens de gratis energiescan aan huis kijken we naar de investering, beschikbare subsidies en verwachte besparing voor jouw woning."
+        regel="Tijdens de gratis en vrijblijvende energiescan kijken we naar de investering, beschikbare subsidies en verwachte besparing voor jouw woning."
       />
 
       <ArtikelH2 id="woningwaarde">Je woning wordt niet alleen comfortabeler, maar ook meer waard</ArtikelH2>
@@ -260,7 +260,7 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
       </p>
       <p>
         Bij Gijs &ndash; Groen in je straat kijken we daarom naar je volledige woning. Tijdens een gratis en
-        vrijblijvende energiescan aan huis onderzoeken we waar jouw woning warmte verliest, welke isolatie en
+        vrijblijvende energiescan onderzoeken we waar jouw woning warmte verliest, welke isolatie en
         installaties er al aanwezig zijn en waar de grootste winst te behalen valt. Daarbij kijken we niet alleen
         naar de technische mogelijkheden, maar ook naar de investering, beschikbare subsidies, de verwachte
         energiebesparing en de terugverdientijd. Zo weet je waar je jouw geld het beste in kunt investeren en wat
