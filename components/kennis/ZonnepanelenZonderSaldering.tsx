@@ -140,8 +140,8 @@ export function ZonnepanelenZonderSaldering({ slug }: { slug: string }) {
         <Link href="/maatregelen/warmtepomp" className={TEKSTLINK}>warmtepomp</Link>. Dat kan eenvoudig beginnen met je
         wasmachine overdag laten draaien of je elektrische auto opladen wanneer de zon schijnt. Met <Link href="/kennis/slimme-apparaten-na-salderen" className={TEKSTLINK}>slimme aansturing</Link>,
         bijvoorbeeld via een energiemanagementsysteem, kunnen geschikte apparaten ook automatisch reageren op de
-        hoeveelheid opgewekte stroom. Denk aan een laadpaal die het opladen afstemt op je zonnepanelen of een warmtepomp
-        die op zonnige momenten warm water maakt.
+        hoeveelheid opgewekte stroom. Denk aan een laadpaal die het opladen afstemt op je zonnepanelen of <Link href="/kennis/warmtepomp-op-zonnepanelen" className={TEKSTLINK}>een warmtepomp
+        die op zonnige momenten warm water maakt</Link>.
       </p>
       <p>
         Zo kun je mogelijk meer zonnestroom direct gebruiken, zonder dat je automatisch een{" "}

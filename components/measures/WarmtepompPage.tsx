@@ -3,11 +3,9 @@ import Link from "next/link";
 import { titelOvergang } from "@/lib/overgang";
 import { FotoOvergang } from "@/components/FotoOvergang";
 import { JsonLd } from "@/components/SeoSchema";
-import { SITE_URL, ENERGIESCAN_HREF } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
 import { CONTACT } from "@/lib/content/contact";
-import { Button } from "@/components/ds/core/Button";
 import { Icon } from "@/components/ds/core/Icon";
-import { WhatsAppTrackedButton } from "@/components/regio/WhatsAppTrackedButton";
 import { RegioBreadcrumb, RegioMain, H2 } from "@/components/regio/RegioBlokken";
 import { AdviseurFoto, ADVISEUR_FOTO } from "@/components/regio/VerhaalSecties";
 import { SubsidiecheckStart } from "@/components/subsidie/SubsidiecheckStart";
@@ -34,6 +32,7 @@ import {
 import { StaafVergelijking } from "@/components/measures/StaafVergelijking";
 import { HOUSE_MODELS, type HouseType } from "@/lib/woning-types";
 import type { MEASURE_PAGES } from "@/lib/content/measure-pages";
+import { MeasureAfsluitStrook, VRAAG_TEKST, VerduurzaamKnop, VraagKnop, WhatsAppKnop } from "@/components/measures/MeasureContact";
 
 type MeasurePageItem = (typeof MEASURE_PAGES)[number];
 
@@ -160,6 +159,7 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
     {
       question: "Wat kost een warmtepomp per maand?",
       answer: `Een warmtepomp gebruikt stroom; bij een hybride warmtepomp gaat je verbruik met ongeveer ${stroomErbij} kWh per jaar omhoog. Daar staat een flinke daling van je gasverbruik tegenover. Per saldo bespaar je in onze rekenvoorbeelden ongeveer ${perMaand(minHybride)} tot ${perMaand(maxHybride)} per maand met een hybride warmtepomp, en ${perMaand(minVolledig)} tot ${perMaand(maxVolledig)} per maand met een volledig elektrische warmtepomp. Daarnaast hoort er een onderhoudscontract bij. Wat het voor jou betekent, hangt af van je energiecontract en verbruik.`,
+      links: [{ tekst: "warmtepomp laten draaien op zonnepanelen", href: "/kennis/warmtepomp-op-zonnepanelen" }],
     },
     {
       question: "Moet ik mijn cv-ketel vervangen bij een hybride warmtepomp?",
@@ -223,10 +223,12 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
             </p>
             <GoogleScore />
             <div className="flex flex-wrap items-center gap-3">
-              <WhatsAppTrackedButton plaats="maatregelpagina_hero" href={ENERGIESCAN_HREF} size="lg" iconRight="arrow-right">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
+              <VerduurzaamKnop href={startScanHref} size="lg" />
+              <VraagKnop size="lg" />
+              <WhatsAppKnop plaats="maatregelpagina_hero" size="lg" />
             </div>
             <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">
-              <Link href="/contact" className={TEKSTLINK}>Neem contact op</Link>, of bel{" "}
+              Gratis en vrijblijvend. <Link href="/contact" className={TEKSTLINK}>Neem contact op</Link>, of bel{" "}
               <a href={CONTACT.phoneHref} className={TEKSTLINK}>{CONTACT.phone}</a>.
             </p>
           </div>
@@ -281,7 +283,7 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
               <h3 id="naud-titel" className="text-[19px] font-semibold leading-snug tracking-[-0.015em] text-[var(--gijs-donkergroen)]">Naud helpt je graag!</h3>
             </div>
             <p className="text-[15px] leading-relaxed text-zinc-700 [text-wrap:pretty]">
-              Hij komt bij je thuis langs, kijkt samen met je naar je woning en vertelt je eerlijk wat er mogelijk is, ook
+              Hij kijkt samen met je naar je woning en vertelt je eerlijk wat er mogelijk is, ook
               als een andere stap eerst slimmer is.
             </p>
             <p className="text-[15px] leading-relaxed text-zinc-700 [text-wrap:pretty]">
@@ -289,7 +291,7 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
               uitvoering.
             </p>
             <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-              <WhatsAppTrackedButton plaats="maatregelpagina_waarom_gijs" href={ENERGIESCAN_HREF} size="md" iconRight="arrow-right">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
+              <WhatsAppKnop plaats="maatregelpagina_waarom_gijs" size="md" variant="primary" />
               <p className="text-[15px] text-zinc-700">
                 of <Link href="/contact" className={TEKSTLINK}>neem contact op</Link>
               </p>
@@ -488,7 +490,7 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
               en energieverbruik, en rekenen we uit welke warmtepomp, of welke andere stap, voor jou het meeste oplevert.
             </p>
           </div>
-          <WhatsAppTrackedButton plaats="maatregelpagina_besparing" href={ENERGIESCAN_HREF} size="md" iconRight="arrow-right" className="self-start md:self-center shrink-0">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
+          <WhatsAppKnop plaats="maatregelpagina_besparing" size="md" className="self-start md:self-center shrink-0" variant="primary" />
         </div>
       </section>
 
@@ -656,17 +658,7 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
         </div>
       </section>
 
-      <section className={`scroll-mt-52 ${regioStyles.opkomen}`}>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between rounded-[var(--radius-xl)] bg-[var(--surface-tint)] px-6 py-7 sm:px-10 sm:py-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]">
-          <p className="max-w-xl text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.6] text-zinc-700 [text-wrap:pretty]">
-            Een warmtepomp voor jouw woning? Bespreek gratis en vrijblijvend wat er mogelijk is.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 self-start shrink-0">
-            <Button href={startScanHref} variant="accent" size="md" iconRight="arrow-right">Ik wil mijn woning verduurzamen</Button>
-            <WhatsAppTrackedButton plaats="maatregelpagina_afsluiting" href={ENERGIESCAN_HREF} size="md" iconRight="arrow-right" variant="secondary">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
-          </div>
-        </div>
-      </section>
+      <MeasureAfsluitStrook tekst={VRAAG_TEKST.warmtepomp} woningscanHref={startScanHref} />
 
       <MeasureRegioLink />
     </RegioMain>

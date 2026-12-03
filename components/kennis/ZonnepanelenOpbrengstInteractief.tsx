@@ -50,7 +50,7 @@ function Schuif({ label, waarde, min, max, stap, tekst, onWaarde, hulp }: {
 }
 
 /** Getalveld in kWh dat ook tijdelijk ongeldige invoer toestaat tijdens het typen. */
-function KwhVeld({ label, waarde, onWaarde, min = 0, max = 20000, leegTekst }: { label: string; waarde: number; onWaarde: (n: number) => void; min?: number; max?: number; leegTekst?: string }) {
+export function KwhVeld({ label, waarde, onWaarde, min = 0, max = 20000, leegTekst }: { label: string; waarde: number; onWaarde: (n: number) => void; min?: number; max?: number; leegTekst?: string }) {
   const id = useId();
   const [concept, setConcept] = useState<string | null>(null);
   const lees = (t: string) => { const n = Number(t.replace(/[.\s]|kwh/gi, "")); return Number.isFinite(n) ? n : null; };
@@ -73,7 +73,7 @@ function KwhVeld({ label, waarde, onWaarde, min = 0, max = 20000, leegTekst }: {
   );
 }
 
-function Keuze<T extends string | number>({ label, waarde, opties, onWaarde, tekst = String }: { label: string; waarde: T; opties: readonly T[]; onWaarde: (v: T) => void; tekst?: (v: T) => string }) {
+export function Keuze<T extends string | number>({ label, waarde, opties, onWaarde, tekst = String }: { label: string; waarde: T; opties: readonly T[]; onWaarde: (v: T) => void; tekst?: (v: T) => string }) {
   const id = useId();
   return (
     <div className="flex items-center justify-between gap-3">

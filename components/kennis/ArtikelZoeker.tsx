@@ -1,11 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { Button } from "@/components/ds/core/Button";
 import { Kaart, zichtbareArtikelen } from "@/components/kennis/ArtikelKaarten";
 import { KENNIS_ONDERWERPEN, type KennisArtikel } from "@/lib/content/kennis-artikelen";
 import { RASTER, RASTER_CEL } from "@/components/regio/regio-template-styles";
 
 const ARTIKELEN = zichtbareArtikelen();
+
+// Per onderwerp maximaal 8 artikelen in beeld (twee volle rijen van vier); de rest komt tevoorschijn via
+// "Meer artikelen" (Max, december 2026). Bij zoeken en bij sorteren op datum tonen we alles.
+const MAX_PER_ONDERWERP = 8;
 
 // Vanaf lg rijen van vier. Blijven er onderaan 1, 2 of 3 over, dan vullen die samen de volle
 // breedte. Staan er 1 of 2 in een rij, dan worden het horizontale kaarten (foto links) in plaats van
@@ -29,10 +34,10 @@ function groepen(artikelen: KennisArtikel[]) {
   return lijst.filter(g => g.artikelen.length > 0);
 }
 
-function ArtikelRaster({ artikelen, compact }: { artikelen: KennisArtikel[]; compact?: boolean }) {
+function ArtikelRaster({ artikelen, compact, id }: { artikelen: KennisArtikel[]; compact?: boolean; id?: string }) {
   const n = artikelen.length;
   return (
-    <ul className={RASTER_4 + " gap-4 lg:gap-5 list-none p-0 m-0"}>
+    <ul id={id} className={RASTER_4 + " gap-4 lg:gap-5 list-none p-0 m-0"}>
       {artikelen.map((a, i) => (
         <li key={a.slug} className={rasterCel4(n, i)}>
           <Kaart a={a} breed={n === 1} breedLg={n > 1 && rijLengte(n, i) <= 2} compact={compact} />
@@ -49,7 +54,15 @@ const INDEX = ARTIKELEN.map(a => ({ a, tekst: normaliseer([a.titel, a.intro, a.b
 export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
   const [zoek, setZoek] = useState("");
   const [sortering, setSortering] = useState<"onderwerp" | "datum">("onderwerp");
+  const [uitgeklapt, setUitgeklapt] = useState<string[]>([]);
+  const [focusOp, setFocusOp] = useState<string | null>(null);
   const id = useId();
+  // Na "Meer artikelen" gaat de focus naar het eerste artikel dat erbij kwam.
+  useEffect(() => {
+    if (!focusOp) return;
+    document.getElementById(`${id}-${focusOp}-lijst`)?.querySelectorAll("li")[MAX_PER_ONDERWERP]?.querySelector("a")?.focus();
+    setFocusOp(null);
+  }, [focusOp, id]);
   const termen = normaliseer(zoek).split(/\s+/).filter(Boolean);
   const gevonden = termen.length ? INDEX.filter(x => termen.every(t => x.tekst.includes(t))).map(x => x.a) : ARTIKELEN;
   const n = gevonden.length;
@@ -108,12 +121,28 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
         <ArtikelRaster artikelen={gevonden} compact={compact} />
       ) : n > 0 ? (
         <div className="space-y-10">
-          {groepen(gevonden).map(g => (
-            <section key={g.id} aria-labelledby={`${id}-${g.id}`}>
-              <h3 id={`${id}-${g.id}`} className="mb-3 mt-0 text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">{g.label}</h3>
-              <ArtikelRaster artikelen={g.artikelen} compact={compact} />
-            </section>
-          ))}
+          {groepen(gevonden).map(g => {
+            const ingeklapt = !termen.length && !uitgeklapt.includes(g.id) && g.artikelen.length > MAX_PER_ONDERWERP;
+            return (
+              <section key={g.id} aria-labelledby={`${id}-${g.id}`}>
+                <h3 id={`${id}-${g.id}`} className="mb-3 mt-0 text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">{g.label}</h3>
+                <ArtikelRaster id={`${id}-${g.id}-lijst`} artikelen={ingeklapt ? g.artikelen.slice(0, MAX_PER_ONDERWERP) : g.artikelen} compact={compact} />
+                {ingeklapt && (
+                  <div className="mt-5 flex justify-center">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      iconRight="chevron-down"
+                      aria-controls={`${id}-${g.id}-lijst`}
+                      onClick={() => { setUitgeklapt(u => [...u, g.id]); setFocusOp(g.id); }}
+                    >
+                      Meer artikelen<span className="sr-only"> over {g.label.toLocaleLowerCase("nl")}</span>
+                    </Button>
+                  </div>
+                )}
+              </section>
+            );
+          })}
         </div>
       ) : (
         <div className="rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-8 text-center">

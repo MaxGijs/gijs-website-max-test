@@ -3,9 +3,8 @@ import Link from "next/link";
 import { titelOvergang } from "@/lib/overgang";
 import { FotoOvergang } from "@/components/FotoOvergang";
 import { GLASSOORTEN, GLASSOORTEN_HIGHLIGHT } from "@/lib/content/isolatieglas-glassoorten";
-import { Button } from "@/components/ds/core/Button";
 import { Icon } from "@/components/ds/core/Icon";
-import { WhatsAppTrackedButton, WhatsAppTrackedLink } from "@/components/regio/WhatsAppTrackedButton";
+import { WhatsAppTrackedLink } from "@/components/regio/WhatsAppTrackedButton";
 import { RegioBreadcrumb, RegioMain, H2 } from "@/components/regio/RegioBlokken";
 import { AdviseurBlok, ADVISEUR_FOTO } from "@/components/regio/VerhaalSecties";
 import { SubsidiecheckStart } from "@/components/subsidie/SubsidiecheckStart";
@@ -18,6 +17,7 @@ import { MeasureRegioLink } from "@/components/measures/MeasureRegioLink";
 import { ENERGIESCAN_HREF } from "@/lib/seo";
 import { CONTACT } from "@/lib/content/contact";
 import type { MEASURE_PAGES } from "@/lib/content/measure-pages";
+import { MeasureAfsluitStrook, VRAAG_TEKST, VerduurzaamKnop, VraagKnop, WhatsAppKnop } from "@/components/measures/MeasureContact";
 
 type MeasurePageItem = (typeof MEASURE_PAGES)[number];
 
@@ -139,11 +139,12 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
               eerste vraag tot en met de uitvoering.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <WhatsAppTrackedButton plaats="maatregelpagina_hero" href={ENERGIESCAN_HREF} size="lg" iconRight="arrow-right">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
-              <Button href={startScanHref} variant="accent" size="lg" iconRight="arrow-right">Ik wil mijn woning verduurzamen</Button>
+              <VerduurzaamKnop href={startScanHref} size="lg" />
+              <VraagKnop size="lg" />
+              <WhatsAppKnop plaats="maatregelpagina_hero" size="lg" />
             </div>
             <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">
-              Of <Link href="/contact" className={TEKSTLINK}>neem gewoon contact op</Link>, of bel{" "}
+              Gratis en vrijblijvend. <Link href="/contact" className={TEKSTLINK}>Neem contact op</Link>, of bel{" "}
               <a href={CONTACT.phoneHref} className={TEKSTLINK}>{CONTACT.phone}</a>.
             </p>
           </div>
@@ -217,11 +218,11 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
             </li>
           </ul>
 
-          <AdviseurBlok foto={ADVISEUR_FOTO.thom} titel="Thom kijkt graag met je mee" plaats="maatregelpagina_adviseurblok">
+          <AdviseurBlok foto={ADVISEUR_FOTO.thom} titel="Thom kijkt graag met je mee" plaats="maatregelpagina_adviseurblok" knopTekst="Ik wil een energiescan plannen">
             <p className="text-[15px] leading-relaxed text-zinc-700 [text-wrap:pretty]">
-              Twijfel je of je glas aan vervanging toe is? Thom komt langs voor een{" "}
+              Twijfel je of je glas aan vervanging toe is? Tijdens een{" "}
               <strong className="font-bold text-[var(--accent-700)]">gratis en vrijblijvende energiescan ter waarde van €349</strong>{" "}
-              en bekijkt je ramen en kozijnen. Gijs helpt je met passend advies en begeleidt de uitvoering, zodat je het
+              bekijkt Thom je ramen en kozijnen. Gijs helpt je met passend advies en begeleidt de uitvoering, zodat je het
               traject niet zelf hoeft te organiseren.
             </p>
           </AdviseurBlok>
@@ -401,7 +402,7 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
                   officiële ISDE-pagina van RVO<span className="sr-only"> (opent in nieuw tabblad)</span>
                 </a>{" "}
                 of plan een{" "}
-                <WhatsAppTrackedLink plaats="maatregelpagina_subsidiesectie" href={ENERGIESCAN_HREF} className={TEKSTLINK}>gratis energiescan aan huis</WhatsAppTrackedLink>.
+                <WhatsAppTrackedLink plaats="maatregelpagina_subsidiesectie" href={ENERGIESCAN_HREF} className={TEKSTLINK}>gratis energiescan</WhatsAppTrackedLink>.
               </p>
             </div>
             <div className="flex flex-col gap-4 lg:pt-10">
@@ -423,17 +424,7 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
         </div>
       </section>
 
-      <section className={`scroll-mt-52 ${regioStyles.opkomen}`}>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between rounded-[var(--radius-xl)] bg-[var(--surface-tint)] px-6 py-7 sm:px-10 sm:py-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]">
-          <p className="max-w-xl text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.6] text-zinc-700 [text-wrap:pretty]">
-            Isolatieglas laten plaatsen? Vraag gratis en vrijblijvend persoonlijk advies aan.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 self-start shrink-0">
-            <Button href={startScanHref} variant="accent" size="md" iconRight="arrow-right">Ik wil mijn woning verduurzamen</Button>
-            <WhatsAppTrackedButton plaats="maatregelpagina_afsluiting" href={ENERGIESCAN_HREF} size="md" iconRight="arrow-right" variant="secondary">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
-          </div>
-        </div>
-      </section>
+      <MeasureAfsluitStrook tekst={VRAAG_TEKST.isolatieglas} woningscanHref={startScanHref} />
 
       <MeasureRegioLink />
     </RegioMain>

@@ -71,9 +71,8 @@ export const MAATREGELEN: Maatregel[] = [
   {
     titel: "Zonnepanelen",
     beschrijving: "Opwekken van je eigen duurzame energie.",
-    // Zelfde hero-foto als de zonnepanelenpagina zelf (een echte foto van
-    // een Gijs-installateur met valbeveiliging), voor visuele
-    // herkenbaarheid tussen overzicht en detailpagina.
+    // Bewust een andere foto dan de hero van de zonnepanelenpagina (zonnepanelen-hero-dak.jpg):
+    // Max wil in het overzicht deze installateursfoto houden (december 2026).
     afbeelding: "/images/maatregelen/zonnepanelen/zonnepanelen-hero-v4.jpeg",
     icon: "sun",
   },

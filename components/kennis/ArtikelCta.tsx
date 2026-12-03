@@ -25,7 +25,7 @@ export function ArtikelCta({ slug, titel, regel, knopTekst = "Vraag een gratis e
           <a href={CONTACT.phoneHref} className="font-semibold text-white underline underline-offset-[3px] decoration-white/40 hover:decoration-white">{CONTACT.phone}</a>
         </p>
       </div>
-      <p className="!mt-4 !mb-0 text-[15px] text-white/75">De energiescan aan huis is gratis en vrijblijvend, ter waarde van €349.</p>
+      <p className="!mt-4 !mb-0 text-[15px] text-white/75">De energiescan is gratis en vrijblijvend, ter waarde van €349.</p>
     </aside>
   );
 }
@@ -35,7 +35,7 @@ export function ArtikelCta({ slug, titel, regel, knopTekst = "Vraag een gratis e
  * zodat lezers die niet tot onderaan scrollen ook een energiescan kunnen aanvragen zonder dat het
  * artikel opdringerig wordt. Meet als `kennis_artikel_cta_clicked` met positie "midden".
  */
-export function ArtikelCtaTussen({ slug, titel, regel = "Tijdens een gratis energiescan aan huis kijken we samen naar de mogelijkheden voor jouw woning.", knopTekst = "Vraag een gratis energiescan aan" }: { slug: string; titel: string; regel?: string; knopTekst?: string }) {
+export function ArtikelCtaTussen({ slug, titel, regel = "Tijdens een gratis en vrijblijvende energiescan kijken we samen naar de mogelijkheden voor jouw woning.", knopTekst = "Vraag een gratis energiescan aan" }: { slug: string; titel: string; regel?: string; knopTekst?: string }) {
   return (
     <aside aria-label="Gratis energiescan" className="my-8 rounded-[var(--radius-lg)] border border-[var(--accent-200)] bg-[var(--accent-050)] px-5 py-5 sm:px-7 sm:py-6">
       <p className="!m-0 font-bold leading-snug text-[var(--gijs-donkergroen)] text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] [text-wrap:balance]">{titel}</p>

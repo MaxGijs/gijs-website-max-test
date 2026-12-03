@@ -8,13 +8,13 @@ import * as scene from "./zonnepanelen-animatie/scene";
 
 const STAPPEN = [
   { titel: "Aankomst", tekst: "De installateurs komen tussen 08.00 en 09.00 uur aan." },
-  { titel: "Valbeveiliging", tekst: "We zetten een valbeveiliging op en bereiden alles voor." },
-  { titel: "Constructie", tekst: "We monteren de constructie voor de zonnepanelen op het dak." },
-  { titel: "Panelen", tekst: "We leggen de zonnepanelen op de constructie." },
-  { titel: "Opleveren", tekst: "We sluiten de zonnepanelen binnen aan op de meterkast en leveren alles op. We leggen alles uit." },
+  { titel: "Valbeveiliging", tekst: "De installateurs zetten een valbeveiliging op en bereiden alles voor." },
+  { titel: "Constructie", tekst: "De constructie voor de zonnepanelen wordt op het dak gemonteerd." },
+  { titel: "Panelen", tekst: "De zonnepanelen worden op de constructie gelegd." },
+  { titel: "Opleveren", tekst: "De installateurs sluiten de zonnepanelen binnen aan op de meterkast, leveren alles op en leggen alles uit." },
   { titel: "Genieten", tekst: "Geniet van je zonnepanelen en een lage energierekening." },
 ];
 
 export function ZonnepanelenInstallatieAnimatie() {
-  return <InstallatieAnimatie scene={scene} stappen={STAPPEN} label="Animatie: zo plaatst Gijs zonnepanelen in één dag, in zes stappen." />;
+  return <InstallatieAnimatie scene={scene} stappen={STAPPEN} label="Animatie: zo worden zonnepanelen in één dag geplaatst, in zes stappen." />;
 }

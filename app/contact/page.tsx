@@ -180,10 +180,10 @@ export default function Contact() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
               <div className="flex flex-col gap-4">
                 <p className={EYEBROW}>Contactformulier</p>
-                <h2 className={H2}>Vertel ons over je huis</h2>
+                <h2 className={H2}>Ik heb een vraag</h2>
                 <p className={TEKST}>
-                  Een vraag of een eerste idee is genoeg. Beschrijf kort je woning en waar je aan denkt, dan nemen we
-                  contact met je op.
+                  Een vraag of een eerste idee is genoeg. Schrijf kort waar je aan denkt, dan nemen we contact met je
+                  op.
                 </p>
                 <p className={TEKST}>
                   Weet je nog niet goed waar je moet beginnen? Dat hoeft ook niet. Daar helpen we je juist bij.

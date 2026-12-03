@@ -1,13 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "@/components/SeoSchema";
-import { SITE_URL, ENERGIESCAN_HREF } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
 import { DAK_PRODUCTS, DAK_VERGELIJKING, DAK_KEUZEHULP } from "@/lib/content/dakisolatie-products";
 import { ArtikelKaarten } from "@/components/kennis/ArtikelKaarten";
 import { CONTACT } from "@/lib/content/contact";
 import { Card } from "@/components/ds/core/Card";
-import { Button } from "@/components/ds/core/Button";
-import { WhatsAppTrackedButton } from "@/components/regio/WhatsAppTrackedButton";
 import { MeasureCta } from "@/components/measures/MeasureCta";
 import { Icon } from "@/components/ds/core/Icon";
 import { MeasureHero } from "@/components/measures/MeasureHero";
@@ -21,6 +19,7 @@ import { HOOFDSTUK_MB, HOOFDSTUK_DIVIDER } from "@/components/measures/sectionRh
 import { SubsidieSectie } from "@/components/measures/SubsidieSectie";
 import { MeasureRegioLink } from "@/components/measures/MeasureRegioLink";
 import type { MEASURE_PAGES } from "@/lib/content/measure-pages";
+import { VRAAG_TEKST, VerduurzaamKnop, WhatsAppKnop } from "@/components/measures/MeasureContact";
 
 type MeasurePageItem = (typeof MEASURE_PAGES)[number];
 
@@ -117,6 +116,7 @@ const PRAKTIJK_FOTOS: StrookFoto[] = [
 ];
 
 export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
+  const startScanHref = "/woning?maatregel=" + item.id;
   const title = "Dakisolatie";
   const sections = [
     { id: "wat-is-het", label: "Wat is het?" },
@@ -161,7 +161,6 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
     },
   ];
 
-  const startScanHref = "/woning?maatregel=" + item.id;
 
   return (
     <main className="mx-auto px-6" style={{ maxWidth: "var(--container-wide)", paddingBottom: "var(--section-y)" }}>
@@ -188,8 +187,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
         title={title}
         subtitle="Meer wooncomfort, minder warmteverlies via het dak"
         intro="Gijs isoleert het dak aan de binnenzijde. Hieronder lees je hoe het werkt, welk systeem bij jouw dakconstructie past en hoe de uitvoering en de energiescan verlopen."
-        primaryCta={{ label: "Ik wil mijn woning verduurzamen", href: startScanHref }}
-        secondaryCta={{ label: "Vraag een gratis energiescan aan", href: "https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" }}
+        woningscanHref={startScanHref}
         image="/images/maatregelen/dakisolatie/57bfad47-7c34-4f85-80dd-7b3f2f1bf8a4.png"
         imageAlt="Plaatsen van dakisolatie aan de binnenzijde van een woning"
         imageCaption="Isolatiemateriaal wordt tussen de dakconstructie aangebracht"
@@ -222,7 +220,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
           </p>
           <p className="text-zinc-600">
             Welk systeem past, hangt af van de bestaande dakconstructie en de staat van het dak. Daar hoef je zelf
-            niet technisch uit te komen: tijdens een energiescan aan huis bekijkt een expert van Gijs je dak en
+            niet technisch uit te komen: tijdens een energiescan bekijkt een expert van Gijs je dak en
             bespreekt welke oplossing past.
           </p>
         </div>
@@ -260,7 +258,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
               <span>De eventuele binnenafwerking is een apart aandachtspunt</span>
             </li>
           </ul>
-          <Button href={startScanHref} variant="accent" className="shrink-0">Ik wil mijn woning verduurzamen</Button>
+          <VerduurzaamKnop href={startScanHref} className="shrink-0" />
         </Card>
       </section>
 
@@ -409,7 +407,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
             geschikt is voor jouw dak. Ook de bestaande dakconstructie, aanwezige isolatie en beschikbare ruimte spelen een
             belangrijke rol. Tijdens een energiescan kijkt Gijs daarom welke oplossing daadwerkelijk bij jouw woning past.
           </p>
-          <WhatsAppTrackedButton plaats="maatregelpagina_keuzehulp" href={ENERGIESCAN_HREF} variant="secondary" iconRight="arrow-right" className="self-start">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
+          <WhatsAppKnop plaats="maatregelpagina_keuzehulp" className="self-start" />
         </div>
       </section>
 
@@ -459,7 +457,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
               hebben.
             </p>
           </div>
-          <Button href={startScanHref} variant="accent" iconRight="arrow-right" className="self-start mt-2">Ik wil mijn woning verduurzamen</Button>
+          <VerduurzaamKnop href={startScanHref} className="self-start mt-2" />
         </Card>
       </section>
 
@@ -485,7 +483,7 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
             <p className="text-sm text-zinc-600">
               Kom je er niet helemaal uit? Bespreek het tijdens een gratis energiescan of neem direct contact op.
             </p>
-            <WhatsAppTrackedButton plaats="maatregelpagina_faq_kaart" href="https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" variant="secondary">Vraag een gratis energiescan aan</WhatsAppTrackedButton>
+            <WhatsAppKnop plaats="maatregelpagina_faq_kaart" />
             <a href={CONTACT.phoneHref} className="text-sm font-semibold text-[var(--green-800)] no-underline hover:underline">
               Bel {CONTACT.phone}
             </a>
@@ -496,8 +494,8 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
 
       <MeasureCta
         titel="Past dakisolatie bij jouw woning?"
-        tekst="Je dak laten isoleren? Vraag gratis en vrijblijvend persoonlijk advies aan."
-        primaryHref={startScanHref}
+        tekst={VRAAG_TEKST.dakisolatie}
+        woningscanHref={startScanHref}
       />
 
       <MeasureRegioLink voorbeeld={[
