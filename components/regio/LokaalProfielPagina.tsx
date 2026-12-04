@@ -345,11 +345,13 @@ export function LokaalProfielPagina({
         ...(heeftKernen ? [{ id: "buurtschappen", label: eigenSecties ? "Plaatsen" : "Buurtschappen" }] : []),
         ...(v.faq.length > 0 ? [{ id: "veelgestelde-vragen", label: "Vragen" }] : []),
       ]} />
+      {/* Losse ruimte i.p.v. een wrapper: een omhullend element zou de sticky sectiebalk inperken. */}
+      <div aria-hidden="true" className="h-8 md:h-12" />
 
       {/* Eerst de uitleg wat Gijs doet, met de adviseur erbij; daarna pas de maatregelen. */}
       {isolatieAntwoord && (
         <IsolatieAntwoordSectie a={isolatieAntwoord} className={SECTIE} naast={adviseurNaUitleg ? (
-          <AdviseurBlok compact foto={ADVISEUR_FOTO[uitlegAdviseur.adviseur ?? "thom"]} titel={uitlegAdviseur.h3} knopTekst="Vraag een gratis energiescan aan">
+          <AdviseurBlok compact foto={ADVISEUR_FOTO[uitlegAdviseur.adviseur ?? "thom"]} naam={uitlegAdviseur.adviseur === "naud" ? "Naud" : "Thom"} titel={uitlegAdviseur.h3} knopTekst="Vraag een gratis energiescan aan">
             <AdviseurTekst tekst={uitlegAdviseur.tekst} />
           </AdviseurBlok>
         ) : undefined} />

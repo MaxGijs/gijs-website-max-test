@@ -510,6 +510,8 @@ export function DakisolatiePage({ item }: { item: MeasurePageItem }) {
           { tekst: "Dakisolatie in Enschede", href: "/regio/overijssel/enschede#lokaal" },
           { tekst: "Bijisoleren van het dak in Zeewolde", href: "/regio/flevoland/zeewolde#isoleren" },
           { tekst: "Dak en spouw in Doetinchem", href: "/regio/gelderland/doetinchem#isoleren" },
+          { tekst: "Dakisolatie in Deventer", href: "/regio/overijssel/deventer#isoleren" },
+          { tekst: "Het dak isoleren in Nijmegen", href: "/regio/gelderland/nijmegen#isoleren" },
         ],
       }} />
     </main>
