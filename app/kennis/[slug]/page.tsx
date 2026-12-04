@@ -25,6 +25,7 @@ import { ZonnepanelenOpbrengstPerJaar, ZonnepanelenOpbrengstInleiding } from "@/
 import { WarmtepompOpZonnepanelen, WarmtepompZonnepanelenInleiding } from "@/components/kennis/WarmtepompOpZonnepanelen";
 import { OmvormerInleiding, OmvormerOfMicroOmvormers } from "@/components/kennis/OmvormerOfMicroOmvormers";
 import { BewolktWeerInleiding, ZonnepanelenBewolktWeer } from "@/components/kennis/ZonnepanelenBewolktWeer";
+import { WarmtenetDuurder2027, WarmtenetDuurderInleiding } from "@/components/kennis/WarmtenetDuurder2027";
 import { ZonnepanelenUitvalBijZon, ZonnepanelenUitvalInleiding } from "@/components/kennis/ZonnepanelenUitvalBijZon";
 import { ThuisbatterijOfStekkerbatterij, ThuisbatterijOfStekkerbatterijInleiding } from "@/components/kennis/ThuisbatterijOfStekkerbatterij";
 import { KENNIS_ARTIKELEN, kennisArtikelPad, artikelOvergangId, formatteerDatum } from "@/lib/content/kennis-artikelen";
@@ -34,6 +35,7 @@ import { titelOvergang } from "@/lib/overgang";
 // Artikeltekst per slug. Nieuw artikel: gegevens in lib/content/kennis-artikelen.ts, tekst als
 // component in components/kennis/, en hier koppelen.
 const INHOUD: Record<string, { inleiding: ComponentType<{ className?: string }>; tekst: ComponentType<{ slug: string }> }> = {
+  "warmtenet-duurder-2027": { inleiding: WarmtenetDuurderInleiding, tekst: WarmtenetDuurder2027 },
   "zonnepanelen-bij-bewolkt-weer": { inleiding: BewolktWeerInleiding, tekst: ZonnepanelenBewolktWeer },
   "verschil-omvormer-en-micro-omvormers": { inleiding: OmvormerInleiding, tekst: OmvormerOfMicroOmvormers },
   "warmtepomp-op-zonnepanelen": { inleiding: WarmtepompZonnepanelenInleiding, tekst: WarmtepompOpZonnepanelen },

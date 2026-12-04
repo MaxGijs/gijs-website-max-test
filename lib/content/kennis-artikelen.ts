@@ -36,6 +36,16 @@ export type KennisArtikel = {
 
 export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   {
+    slug: "warmtenet-duurder-2027",
+    onderwerp: "verwarming",
+    titel: "Warmtenet wordt duurder in 2027: wat kun je doen tegen de hoge kosten?",
+    seoTitel: "Stadsverwarming duurder in 2027: wat kun je doen? | Gijs",
+    beschrijving: "Stadsverwarming wordt in 2027 honderden euro's duurder. Lees wat minder warmteverbruik oplevert, welke isolatie past en wanneer een warmtepomp interessant is.",
+    intro: "Je betaalt in 2027 mogelijk honderden euro's meer voor stadsverwarming. Lees hoe je met isolatie of een warmtepomp bespaart op je warmtekosten.",
+    gepubliceerd: "2026-12-04",
+    afbeelding: { path: "/images/kennis/warmtenet/radiator-portemonnee.webp", alt: "Iemand stopt eurobiljetten in een portemonnee naast een radiator" },
+  },
+  {
     slug: "zonnepanelen-bij-bewolkt-weer",
     onderwerp: "zonnepanelen",
     titel: "Wat leveren zonnepanelen op bij bewolkt weer?",
@@ -53,6 +63,7 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
     beschrijving: "Wat is het verschil tussen een centrale omvormer en micro-omvormers? Ontdek de voordelen van beide systemen en welke bij jouw woning past.",
     intro: "Centrale omvormer, micro-omvormers of optimizers? Lees hoe ze werken, wanneer schaduw op je dak het verschil maakt en welke bij jouw woning past.",
     gepubliceerd: "2026-12-03",
+    afbeelding: { path: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen tussen dakramen op een rood pannendak onder een blauwe lucht" },
   },
   {
     slug: "warmtepomp-op-zonnepanelen",
