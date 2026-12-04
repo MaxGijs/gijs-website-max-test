@@ -27,8 +27,10 @@ export function AdviseurFoto({ src, alt, className }: { src: string; alt: string
   );
 }
 
-export function AdviseurBlok({ foto, titel, knopTekst = "Vraag een gratis energiescan aan", plaats = "regio_adviseurblok", compact = false, children }: {
+export function AdviseurBlok({ foto, naam, titel, knopTekst = "Vraag een gratis energiescan aan", plaats = "regio_adviseurblok", compact = false, children }: {
   foto: { src: string; alt: string };
+  /** Voornaam van de adviseur; toont een naamregel boven de kop. */
+  naam?: string;
   titel: string;
   knopTekst?: string;
   /** Herkomstlabel voor het whatsapp_clicked-event; regiopagina's houden de standaardwaarde. */
@@ -37,14 +39,37 @@ export function AdviseurBlok({ foto, titel, knopTekst = "Vraag een gratis energi
   compact?: boolean;
   children: React.ReactNode;
 }) {
+  const knop = (
+    <WhatsAppTrackedButton plaats={plaats} href="https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" size="md" iconRight="arrow-right" className="self-start">{knopTekst}</WhatsAppTrackedButton>
+  );
+  // Naast een tekstkolom: visitekaart die de hele kolomhoogte gebruikt, knop onderaan.
+  if (compact) return (
+    <div className="flex w-full flex-col justify-between gap-8 rounded-[var(--radius-lg)] bg-[var(--accent-100)] p-7 sm:p-8 lg:p-10 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)]">
+      <div className="flex flex-col gap-5">
+        <div className="flex items-center gap-4">
+          <AdviseurFoto src={foto.src} alt={foto.alt} className="size-20 sm:size-24" />
+          <div className="flex flex-col gap-0.5">
+            {naam && <p className="text-[19px] font-bold tracking-[-0.01em] text-[var(--gijs-donkergroen)]">{naam}</p>}
+            <p className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--accent-700)]">{naam ? "Adviseur bij Gijs" : "Persoonlijk advies van Gijs"}</p>
+          </div>
+        </div>
+        <h3 className="text-[clamp(1.375rem,1.1rem+0.8vw,1.875rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[var(--gijs-donkergroen)] [text-wrap:balance]">{titel}</h3>
+        {children}
+      </div>
+      <div className="flex flex-col gap-3 border-t border-[color-mix(in_srgb,var(--gijs-donkergroen)_12%,transparent)] pt-6">
+        {knop}
+        <p className="text-sm text-[var(--text-muted)]">Gratis en vrijblijvend, bij jou thuis.</p>
+      </div>
+    </div>
+  );
   return (
-    <div className={`grid grid-cols-1 items-center rounded-[var(--radius-lg)] bg-[var(--accent-100)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] ${compact ? "w-full sm:grid-cols-[auto_1fr] gap-6 p-6 sm:p-7 lg:p-8" : "sm:grid-cols-[auto_1fr] gap-6 lg:gap-10 p-6 sm:p-7 lg:p-10"}`}>
-      <AdviseurFoto src={foto.src} alt={foto.alt} className={compact ? "size-24 sm:size-28" : "size-24 sm:size-28 lg:size-36"} />
+    <div className="grid grid-cols-1 items-center rounded-[var(--radius-lg)] bg-[var(--accent-100)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] sm:grid-cols-[auto_1fr] gap-6 lg:gap-10 p-6 sm:p-7 lg:p-10">
+      <AdviseurFoto src={foto.src} alt={foto.alt} className="size-24 sm:size-28 lg:size-36" />
       <div className="flex flex-col gap-3 max-w-2xl">
         <p className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--accent-700)]">Persoonlijk advies van Gijs</p>
         <h3 className="text-[clamp(1.25rem,1.05rem+0.6vw,1.625rem)] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--gijs-donkergroen)] [text-wrap:balance]">{titel}</h3>
         {children}
-        <WhatsAppTrackedButton plaats={plaats} href="https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" size="md" iconRight="arrow-right" className="self-start mt-2">{knopTekst}</WhatsAppTrackedButton>
+        <div className="mt-2 flex">{knop}</div>
       </div>
     </div>
   );

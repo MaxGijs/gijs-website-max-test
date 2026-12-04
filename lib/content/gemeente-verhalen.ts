@@ -5108,6 +5108,30 @@ const DEVENTER: GemeenteVerhaal = {
     zelf: "Isoleer je zelf? Dan moet je zelf onderzoek laten doen naar beschermde soorten en een ontheffing aanvragen bij de provincie Overijssel.",
     bron: { naam: "Provincie Overijssel", url: "https://www.overijssel.nl/loket/natuur-flora-fauna/" },
   },
+  isolatieAntwoord: {
+    eyebrow: "Isolatie in Deventer",
+    h2: "Een isolatiebedrijf in Deventer of eerst advies?",
+    alineas: [
+      ["Zoek je een isolatiebedrijf in Deventer? Gijs kijkt eerst naar je hele woning: dak, spouw, vloer en glas. Zo weet je welke maatregel bij jouw huis het meeste oplevert, in plaats van alleen het advies van één specialisme."],
+      ["Daarna regelt Gijs de uitvoering met vakspecialisten en begeleidt je tot het werk helemaal klaar is. Je hebt één aanspreekpunt, ook in Bathmen, Diepenveen, Colmschate en Schalkhaar."],
+    ],
+    onderdelen: [
+      {
+        h3: "Dakisolatie in Deventer",
+        alineas: [
+          ["Ongeveer de helft van de woningen in Deventer is gebouwd vóór 1975. In de Binnenstad is 49% zelfs van vóór 1945. Die daken zijn bij de bouw vaak niet of nauwelijks geïsoleerd."],
+          ["Bij een hellend dak komt de isolatie meestal aan de binnenkant tussen de sporen. Bij een plat dak ligt die meestal bovenop. Staat je woning in het beschermd stadsgezicht? Dan zoekt Naud een methode die de uitstraling van je dak intact laat. Lees meer over ", { tekst: "dakisolatie", href: "/maatregelen/dakisolatie" }, "."],
+        ],
+      },
+      {
+        h3: "Spouwmuurisolatie in Deventer",
+        alineas: [
+          ["In wijken als Zandweerd en Keizerslanden is een groot deel van de woningen gebouwd tussen 1945 en 1975. Die woningen hebben meestal een spouwmuur die nog leeg is of dunner geïsoleerd dan nu gebruikelijk."],
+          ["Tijdens de gratis energiescan kijkt Naud of jouw spouw gevuld kan worden. Lees meer over ", { tekst: "spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" }, "."],
+        ],
+      },
+    ],
+  },
   faq: [
     { question: "Is Gijs een isolatiebedrijf in Deventer?", answer: "Gijs is geen isolatiebedrijf en dat is bewust. Een isolatiebedrijf kijkt vaak alleen naar zijn eigen specialisme, terwijl bijvoorbeeld vloerisolatie soms beter werkt dan dakisolatie. Gijs geeft onafhankelijk advies over alle isolatie en installaties: wat het beste past bij jouw woning. Vakspecialisten voeren het werk daarna uit; Gijs verzorgt dat traject en alles eromheen, ook in Bathmen, Diepenveen en de andere kernen, tot de uitvoering helemaal is afgerond." },
     { question: "Mijn huis in Deventer heeft een lekkend of tochtig dak. Is dakisolatie een optie?", answer: "In veel gevallen wel. Bij een hellend dak kan isolatiemateriaal tussen de sporen of aan de binnenzijde worden aangebracht; bij een plat dak ligt het meestal bovenop. Gijs kijkt tijdens de energiescan welke methode past bij jouw dakconstructie, ook bij oudere panden in de binnenstad." },
@@ -8060,11 +8084,11 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   nijmegen: {
     seo: {
-      title: "Je woning verduurzamen in Nijmegen | Gijs",
-      description: "Wil je je woning isoleren in Nijmegen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 81.717 woningen en welke subsidies gelden.",
+      title: "Woning isoleren in Nijmegen | Subsidie & advies – Gijs",
+      description: "Wil je je woning isoleren in Nijmegen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk welke subsidies er nu in Nijmegen gelden.",
     },
     kicker: "Gemeente Nijmegen",
-    h1: "Je woning verduurzamen in Nijmegen",
+    h1: "Je woning isoleren en verduurzamen in Nijmegen",
     intro: [
       ["Woon je in Nijmegen, in ", { tekst: "Dukenburg", href: "/regio/gelderland/nijmegen/dukenburg" }, ", Heseveld, ", { tekst: "Bottendaal", href: "/regio/gelderland/nijmegen/bottendaal" }, ", het ", { tekst: "Waalfront", href: "/regio/gelderland/nijmegen/waalfront" }, " of een van de andere wijken? Nijmegen is de oudste stad van Nederland, met een zeer diverse woningvoorraad: van historische panden in de binnenstad tot wederopbouwwijken uit de jaren vijftig en de snelgroeiende nieuwbouwwijk ", { tekst: "Waalsprong", href: "/regio/gelderland/nijmegen/waalsprong" }, "."],
       ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
@@ -8113,13 +8137,45 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie in Nijmegen",
+      h2: "Je woning isoleren in Nijmegen: waar begin je?",
+      alineas: [
+        ["Bijna de helft van de woningen in Nijmegen is gebouwd vóór 1975. Nog eens 36% is gebouwd tussen 1975 en 2000. In beide groepen is er bijna altijd winst te halen met isolatie."],
+        ["Gijs kijkt eerst naar je hele woning: dak, spouw, vloer en glas. Zo weet je welke stap bij jouw huis het meeste oplevert. Daarna regelt Gijs de uitvoering met vakspecialisten en begeleidt je tot het werk helemaal klaar is."],
+      ],
+      onderdelen: [
+        {
+          h3: "Spouwmuurisolatie en dakisolatie in Nijmegen",
+          alineas: [
+            ["45% van de woningen in Nijmegen is van vóór 1975. Die zijn vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg en dak en vloer zijn vaak de eerste winst. Woningen van 1975 tot 2000 zijn meestal al deels geïsoleerd, maar vaak dunner dan nu gebruikelijk."],
+            ["Lees meer over ", { tekst: "spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" }, ", ", { tekst: "dakisolatie", href: "/maatregelen/dakisolatie" }, " of ", { tekst: "vloerisolatie", href: "/maatregelen/vloerisolatie" }, "."],
+          ],
+        },
+        {
+          h3: "Subsidie voor isolatie in Nijmegen",
+          alineas: [
+            ["Voor isolatie zijn er landelijke en soms gemeentelijke regelingen. Welke nu voor Nijmegen gelden, zie je bij de ", { tekst: "subsidies hieronder", href: "#subsidies" }, ". Met de subsidiecheck zie je direct wat er voor jouw adres geldt."],
+            ["Naud kijkt tijdens de energiescan welke subsidies bij jouw woning passen."],
+          ],
+        },
+      ],
+    },
+    subsidieAntwoord: [
+      ["Zoek je subsidie voor isolatie in Nijmegen? Naast de regelingen van de gemeente is er landelijk de ISDE-regeling van RVO. Gijs bekijkt tijdens de energiescan welke subsidies voor jouw woning gelden en helpt je bij de aanvraag."],
+    ],
     faq: [
       { question: "Welke gemeentelijke subsidies gelden in Nijmegen?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Nijmegen zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
       { question: "Hoe vraag ik een gratis adviesgesprek aan?", answer: "Je kunt direct contact opnemen voor een gratis energiescan aan huis. Dat gaat zonder verplichte voorbereiding, gratis en vrijblijvend, ter waarde van €349." },
     ],
-    verwant: [],
+    verwant: [
+      { naam: "Woning verduurzamen in Berg en Dal", href: "/regio/gelderland/berg-en-dal" },
+      { naam: "Woning verduurzamen in Wijchen", href: "/regio/gelderland/wijchen" },
+      { naam: "Woning verduurzamen in Beuningen", href: "/regio/gelderland/beuningen" },
+      { naam: "Woning verduurzamen in Arnhem", href: "/regio/gelderland/arnhem" },
+    ],
   },
   nunspeet: {
     seo: {
