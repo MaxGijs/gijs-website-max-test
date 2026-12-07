@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { leesOpgeslagenConsent } from "@/lib/consent/storage";
+import { useConsent } from "./ConsentProvider";
 import { pushToDataLayer } from "@/lib/consent/dataLayer";
 import { saneerPad, saneerUrl } from "@/lib/consent/urlSaneren";
 
@@ -23,16 +23,17 @@ import { saneerPad, saneerUrl } from "@/lib/consent/urlSaneren";
 function PageViewTrackerInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { statistics } = useConsent();
 
   useEffect(() => {
-    if (leesOpgeslagenConsent()?.statistics !== true) return;
+    if (!statistics) return;
     pushToDataLayer({
       event: "page_view",
       page_path: saneerPad(pathname, searchParams),
       page_location: saneerUrl(window.location.href),
       page_title: document.title,
     });
-  }, [pathname, searchParams]);
+  }, [pathname, searchParams, statistics]);
 
   return null;
 }
