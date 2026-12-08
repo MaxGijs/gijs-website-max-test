@@ -3,14 +3,19 @@
 import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ds/core/Button";
 import { Kaart, zichtbareArtikelen } from "@/components/kennis/ArtikelKaarten";
-import { KENNIS_ONDERWERPEN, type KennisArtikel } from "@/lib/content/kennis-artikelen";
+import { KENNIS_ONDERWERPEN, type KennisArtikel, type KennisOnderwerp } from "@/lib/content/kennis-artikelen";
 import { RASTER, RASTER_CEL } from "@/components/regio/regio-template-styles";
 
 const ARTIKELEN = zichtbareArtikelen();
 
 // Per onderwerp maximaal 8 artikelen in beeld (twee volle rijen van vier); de rest komt tevoorschijn via
-// "Meer artikelen" (Max, december 2026). Bij zoeken en bij sorteren op datum tonen we alles.
+// "Meer artikelen" (Max, december 2026). Bij zoeken, bij een gekozen onderwerp en bij sorteren op datum tonen we alles.
 const MAX_PER_ONDERWERP = 8;
+
+// Keuzelijst naast de zoekbalk (Max, december 2026): alleen onderwerpen waar artikelen onder staan.
+type OnderwerpKeuze = KennisOnderwerp | "alle";
+const ONDERWERPEN = KENNIS_ONDERWERPEN.filter(o => ARTIKELEN.some(a => a.onderwerp === o.id));
+const VELD = "h-12 w-full rounded-full border bg-white text-[16px] outline-none transition-colors focus:border-[var(--accent-700)] focus:ring-2 focus:ring-[var(--accent-200)]";
 
 // Vanaf lg rijen van vier. Blijven er onderaan 1, 2 of 3 over, dan vullen die samen de volle
 // breedte. Staan er 1 of 2 in een rij, dan worden het horizontale kaarten (foto links) in plaats van
@@ -53,6 +58,7 @@ const INDEX = ARTIKELEN.map(a => ({ a, tekst: normaliseer([a.titel, a.intro, a.b
 
 export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
   const [zoek, setZoek] = useState("");
+  const [onderwerp, setOnderwerp] = useState<OnderwerpKeuze>("alle");
   const [sortering, setSortering] = useState<"onderwerp" | "datum">("onderwerp");
   const [uitgeklapt, setUitgeklapt] = useState<string[]>([]);
   const [focusOp, setFocusOp] = useState<string | null>(null);
@@ -64,13 +70,18 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
     setFocusOp(null);
   }, [focusOp, id]);
   const termen = normaliseer(zoek).split(/\s+/).filter(Boolean);
-  const gevonden = termen.length ? INDEX.filter(x => termen.every(t => x.tekst.includes(t))).map(x => x.a) : ARTIKELEN;
+  const opTekst = termen.length ? INDEX.filter(x => termen.every(t => x.tekst.includes(t))).map(x => x.a) : ARTIKELEN;
+  const gevonden = onderwerp === "alle" ? opTekst : opTekst.filter(a => a.onderwerp === onderwerp);
   const n = gevonden.length;
+  const gefilterd = termen.length > 0 || onderwerp !== "alle";
+  const onderwerpLabel = ONDERWERPEN.find(o => o.id === onderwerp)?.label;
+  const allesTonen = () => { setZoek(""); setOnderwerp("alle"); };
 
   return (
     <>
-      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-      <div className="relative w-full max-w-xl">
+      <div className="mb-6 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+      <div className="flex w-full flex-col gap-3 md:flex-row xl:max-w-[60rem]">
+      <div className="relative w-full md:flex-1">
         <label htmlFor={id} className="sr-only">Zoek in artikelen</label>
         <svg className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-zinc-400" viewBox="0 0 20 20" fill="none" aria-hidden>
           <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" strokeWidth="1.75" />
@@ -84,7 +95,7 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
           onKeyDown={e => { if (e.key === "Escape") setZoek(""); }}
           placeholder="Zoek in artikelen, bijvoorbeeld warmtepomp of isolatie"
           autoComplete="off"
-          className="h-12 w-full rounded-full border border-black/[0.12] bg-white pl-12 pr-11 text-[16px] text-zinc-800 placeholder:text-zinc-400 outline-none transition-colors focus:border-[var(--accent-700)] focus:ring-2 focus:ring-[var(--accent-200)] [&::-webkit-search-cancel-button]:hidden"
+          className={VELD + " border-black/[0.12] pl-12 pr-11 text-zinc-800 placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"}
         />
         {zoek && (
           <button
@@ -97,7 +108,23 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
           </button>
         )}
       </div>
-      <div role="group" aria-label="Sorteer artikelen" className="flex shrink-0 items-center gap-1 self-start rounded-full bg-[var(--grey-050)] p-1 md:self-auto">
+      <div className="relative w-full md:w-[22.5rem] md:shrink-0">
+        <label htmlFor={`${id}-onderwerp`} className="sr-only">Kies een onderwerp</label>
+        <select
+          id={`${id}-onderwerp`}
+          value={onderwerp}
+          onChange={e => setOnderwerp(e.target.value as OnderwerpKeuze)}
+          className={VELD + " cursor-pointer appearance-none truncate pl-5 pr-11 " + (onderwerp === "alle" ? "border-black/[0.12] text-zinc-800" : "border-[var(--accent-700)] font-semibold text-[var(--gijs-donkergroen)]")}
+        >
+          <option value="alle">Alle onderwerpen</option>
+          {ONDERWERPEN.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+        </select>
+        <svg className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-zinc-500" viewBox="0 0 20 20" fill="none" aria-hidden>
+          <path d="m5.5 8 4.5 4.5L14.5 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
+      </div>
+      <div role="group" aria-label="Sorteer artikelen" className="flex shrink-0 items-center gap-1 self-start rounded-full bg-[var(--grey-050)] p-1 xl:self-auto">
         <span className="pl-3 pr-1 text-[14px] text-zinc-600" aria-hidden>Sorteer op</span>
         {([["onderwerp", "Onderwerp"], ["datum", "Datum"]] as const).map(([waarde, label]) => (
           <button
@@ -114,7 +141,7 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {termen.length ? `${n} ${n === 1 ? "artikel" : "artikelen"} gevonden` : ""}
+        {gefilterd ? `${n} ${n === 1 ? "artikel" : "artikelen"} gevonden` : ""}
       </p>
 
       {n > 0 && sortering === "datum" ? (
@@ -122,7 +149,7 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
       ) : n > 0 ? (
         <div className="space-y-10">
           {groepen(gevonden).map(g => {
-            const ingeklapt = !termen.length && !uitgeklapt.includes(g.id) && g.artikelen.length > MAX_PER_ONDERWERP;
+            const ingeklapt = !gefilterd && !uitgeklapt.includes(g.id) && g.artikelen.length > MAX_PER_ONDERWERP;
             return (
               <section key={g.id} aria-labelledby={`${id}-${g.id}`}>
                 <h3 id={`${id}-${g.id}`} className="mb-3 mt-0 text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">{g.label}</h3>
@@ -146,9 +173,13 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
         </div>
       ) : (
         <div className="rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-8 text-center">
-          <p className="m-0 text-[17px] font-semibold text-[var(--gijs-donkergroen)]">Geen artikelen gevonden voor &ldquo;{zoek.trim()}&rdquo;</p>
-          <p className="mt-2 mb-4 text-[15px] text-zinc-600">Probeer een ander woord, zoals warmtepomp, isolatie of zonnepanelen.</p>
-          <button type="button" onClick={() => setZoek("")} className="text-[15px] font-semibold text-[var(--accent-700)] underline underline-offset-[3px]">
+          <p className="m-0 text-[17px] font-semibold text-[var(--gijs-donkergroen)]">
+            Geen artikelen gevonden voor &ldquo;{zoek.trim()}&rdquo;{onderwerpLabel && <> bij {onderwerpLabel.toLocaleLowerCase("nl")}</>}
+          </p>
+          <p className="mt-2 mb-4 text-[15px] text-zinc-600">
+            {onderwerpLabel ? "Probeer een ander woord of kies alle onderwerpen." : "Probeer een ander woord, zoals warmtepomp, isolatie of zonnepanelen."}
+          </p>
+          <button type="button" onClick={allesTonen} className="text-[15px] font-semibold text-[var(--accent-700)] underline underline-offset-[3px]">
             Toon alle artikelen
           </button>
         </div>
