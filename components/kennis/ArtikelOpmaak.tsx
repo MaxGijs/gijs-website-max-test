@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { FotoOvergang } from "@/components/FotoOvergang";
+import { Accordion } from "@/components/ds/navigation/Accordion";
 
 // Foto binnen de artikeltekst: bestaande, goedgekeurde Gijs-beelden, vaste 3:2-uitsnede, afgeronde
 // hoeken zoals op de maatregelpagina's. `priority` alleen voor de bovenste foto.
@@ -48,6 +49,32 @@ export function ExterneLink({ href, children }: { href: string; children: ReactN
     <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
       {children}<span className="sr-only"> (opent in nieuw tabblad)</span>
     </a>
+  );
+}
+
+/** Volledige bronnenlijst onderaan een artikel, ingeklapt onder "Bronnen" (Max, december 2026). Items in APA-stijl,
+ *  alfabetisch, met hangende inspringing. Zelfde accordion als de veelgestelde vragen; de lijst staat altijd in de HTML. */
+export function BronnenLijst({ children }: { children: ReactNode }) {
+  return (
+    <Accordion
+      className="mt-10"
+      items={[{
+        id: "bronnen",
+        question: "Bronnen",
+        answer: <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.6] text-zinc-700 [overflow-wrap:anywhere]">{children}</ul>,
+      }]}
+    />
+  );
+}
+
+/** Eén bron in APA-stijl: auteur, (datum), titel cursief, toevoeging, uitgever en link. */
+export function ApaBron({ auteur, datum, titel, toevoeging, uitgever, geraadpleegd, href }: { auteur: string; datum: string; titel: string; toevoeging?: string; uitgever?: string; geraadpleegd?: string; href: string }) {
+  return (
+    <li className="m-0 pl-8 -indent-8">
+      {auteur}. ({datum}). <em>{titel}</em>{toevoeging && <> {toevoeging}</>}.{uitgever && <> {uitgever}.</>}{" "}
+      {geraadpleegd && <>Geraadpleegd op {geraadpleegd}, van </>}
+      <ExterneLink href={href}>{href}</ExterneLink>
+    </li>
   );
 }
 

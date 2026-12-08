@@ -36,6 +36,17 @@ export type KennisArtikel = {
 
 export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   {
+    slug: "dubbele-energiebelasting-thuisbatterij-2027",
+    onderwerp: "energie",
+    titel: "Betaal je vanaf 2027 dubbele energiebelasting met een thuisbatterij?",
+    seoTitel: "Dubbele energiebelasting met thuisbatterij in 2027? | Gijs",
+    beschrijving: "Betaal je vanaf 2027 dubbele energiebelasting met een thuisbatterij? Lees wanneer het speelt, wat je leverancier moet aantonen en waar je op let bij de aankoop.",
+    intro: "Met je eigen zonnestroom speelt het niet. Sla je stroom van het net op en lever je die terug, dan hangt het af van je leverancier.",
+    gepubliceerd: "2026-12-08",
+    // Foto: Pixabay 7565024 (jhenning), Pixabay-licentie. Bovenrand met merknaam weggesneden.
+    afbeelding: { path: "/images/kennis/energiebelasting/kwh-teller-stroommeter.jpg", alt: "Close-up van het telwerk van een stroommeter met de eenheid kWh", formaat: { breedte: 1280, hoogte: 724 } },
+  },
+  {
     slug: "warmtenet-duurder-2027",
     onderwerp: "verwarming",
     titel: "Warmtenet wordt duurder in 2027: wat kun je doen tegen de hoge kosten?",
