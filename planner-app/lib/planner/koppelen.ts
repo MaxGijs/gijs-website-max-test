@@ -11,23 +11,23 @@ import { legVast } from "./vastleggen";
 import { lokaal, dagNaam, klok } from "./tijd";
 import type { Dagdeel } from "./regels";
 
-type WachtRij = { id: string; woningdossier_id: string; plaats: string; lat: number; lon: number; dagen: number[]; dagdelen: Dagdeel[]; verloopt_op: string };
+type WachtRij = { id: string; aanvraag_id: string; plaats: string; lat: number; lon: number; dagen: number[]; dagdelen: Dagdeel[]; verloopt_op: string };
 
-export type Gekoppeld = { woningdossierId: string; dag: string; start: number; label: string };
+export type Gekoppeld = { aanvraagId: string; dag: string; start: number; label: string };
 
 export async function verwerkVerlopen(): Promise<number> {
-  const { data } = await db().from("planner_wachtrij").select("id, woningdossier_id, plaats").eq("status", "wacht").lt("verloopt_op", new Date().toISOString());
+  const { data } = await db().from("planner_wachtrij").select("id, aanvraag_id, plaats").eq("status", "wacht").lt("verloopt_op", new Date().toISOString());
   for (const r of data ?? []) {
     await db().from("planner_wachtrij").update({ status: "verlopen" }).eq("id", r.id);
-    await maakTaak("beslissen", r.woningdossier_id, `Verre aanvraag (${r.plaats}) heeft na 3 maanden geen tweede scan gevonden. Medewerker beslist over het vervolg.`);
-    await log("wachtende aanvraag verlopen", r.woningdossier_id);
+    await maakTaak("beslissen", r.aanvraag_id, `Verre aanvraag (${r.plaats}) heeft na 3 maanden geen tweede scan gevonden. Medewerker beslist over het vervolg.`);
+    await log("wachtende aanvraag verlopen", r.aanvraag_id);
   }
   return data?.length ?? 0;
 }
 
 /** Zoekt paren en boekt ze. Geeft de gekoppelde aanvragen terug. */
 export async function koppelAlles(): Promise<Gekoppeld[]> {
-  const { data } = await db().from("planner_wachtrij").select("id, woningdossier_id, plaats, lat, lon, dagen, dagdelen, verloopt_op")
+  const { data } = await db().from("planner_wachtrij").select("id, aanvraag_id, plaats, lat, lon, dagen, dagdelen, verloopt_op")
     .eq("status", "wacht").gte("verloopt_op", new Date().toISOString()).order("created_at");
   const rijen = (data ?? []) as WachtRij[];
   if (rijen.length < 2) return [];
@@ -50,21 +50,21 @@ export async function koppelAlles(): Promise<Gekoppeld[]> {
       const eerste = k.eerste.id === x.id ? x : y, tweede = eerste === x ? y : x;
       // Vlak voor het boeken legt de database de controle op overlap nog een keer af (legVast).
       const uit = await legVast([
-        { adviseurId: k.adviseurId, dag: k.dag, start: k.eerste.start, punt: { lat: eerste.lat, lon: eerste.lon }, plaats: eerste.plaats, woningdossierId: eerste.woningdossier_id },
-        { adviseurId: k.adviseurId, dag: k.dag, start: k.tweede.start, punt: { lat: tweede.lat, lon: tweede.lon }, plaats: tweede.plaats, woningdossierId: tweede.woningdossier_id },
+        { adviseurId: k.adviseurId, dag: k.dag, start: k.eerste.start, punt: { lat: eerste.lat, lon: eerste.lon }, plaats: eerste.plaats, aanvraagId: eerste.aanvraag_id },
+        { adviseurId: k.adviseurId, dag: k.dag, start: k.tweede.start, punt: { lat: tweede.lat, lon: tweede.lon }, plaats: tweede.plaats, aanvraagId: tweede.aanvraag_id },
       ]);
       if (uit.resultaat === "bezet") { afspraken = await laadAfspraken(); continue; }
       await db().from("planner_wachtrij").update({ status: "gekoppeld" }).in("id", [x.id, y.id]);
       bezet.add(x.id); bezet.add(y.id);
       await db().from("planner_taak").update({ afgehandeld_op: new Date().toISOString() })
-        .eq("soort", "wachtend").is("afgehandeld_op", null).in("woningdossier_id", [x.woningdossier_id, y.woningdossier_id]);
+        .eq("soort", "wachtend").is("afgehandeld_op", null).in("aanvraag_id", [x.aanvraag_id, y.aanvraag_id]);
       await log("twee verre aanvragen gekoppeld", null, { dag: k.dag, adviseurId: k.adviseurId, resultaat: uit.resultaat });
       for (const [r, start] of [[eerste, k.eerste.start], [tweede, k.tweede.start]] as const) {
         const label = `${dagNaam(k.dag)} om ${klok(start)}`;
-        gekoppeld.push({ woningdossierId: r.woningdossier_id, dag: k.dag, start, label });
+        gekoppeld.push({ aanvraagId: r.aanvraag_id, dag: k.dag, start, label });
         if (uit.resultaat === "bevestigd") {
           // Klantberichten worden pas gekoppeld na akkoord van Thom; tot die tijd stuurt een medewerker de bevestiging.
-          await maakTaak("bevestiging_sturen", r.woningdossier_id, `Gekoppelde scan geboekt op ${label} (${r.plaats}). Definitieve bevestiging naar de klant sturen.`);
+          await maakTaak("bevestiging_sturen", r.aanvraag_id, `Gekoppelde scan geboekt op ${label} (${r.plaats}). Definitieve bevestiging naar de klant sturen.`);
         }
       }
       afspraken = await laadAfspraken();

@@ -1,4 +1,4 @@
-// Test van de rekenkern van GIJS (lib/planner): npx tsx scripts/test-planner.ts
+// Test van de rekenkern van GIJS (lib/planner): npm test
 import assert from "node:assert/strict";
 import { vrijeMomenten, momentPastNog, zoekKoppeling, past, type Adviseur, type DagAfspraak } from "../lib/planner/plannen";
 import { geschatteReistijd } from "../lib/planner/geo";

@@ -3,7 +3,7 @@ import { db, log } from "@/lib/planner/opslag";
 import { verwerk } from "@/lib/planner/vastleggen";
 import { koppelAlles, verwerkVerlopen } from "@/lib/planner/koppelen";
 
-// Periodiek onderhoud van GIJS (aan te roepen door Vercel Cron, zie vercel.json):
+// Periodiek onderhoud van GIJS (dagelijks aangeroepen door Vercel Cron, zie vercel.json):
 // - afspraken die niet volledig verwerkt zijn, opnieuw proberen (herstel);
 // - wachtende verre aanvragen koppelen;
 // - aanvragen die 3 maanden wachten, doorzetten naar een medewerker.
@@ -16,15 +16,13 @@ export async function GET(request: Request) {
   if (!geheim || request.headers.get("authorization") !== `Bearer ${geheim}`) {
     return new NextResponse("Niet toegestaan", { status: 401 });
   }
-  if (process.env.NEXT_PUBLIC_PLANNER_AAN !== "1") return NextResponse.json({ uit: true });
-
-  const { data: mislukt } = await db().from("planner_afspraak").select("id, woningdossier_id").eq("status", "mislukt");
+  const { data: mislukt } = await db().from("planner_afspraak").select("id, aanvraag_id").eq("status", "mislukt");
   let hersteld = 0;
   for (const a of mislukt ?? []) {
     if (await verwerk(a.id)) {
       hersteld++;
       await db().from("planner_taak").update({ afgehandeld_op: new Date().toISOString() })
-        .eq("soort", "herstel").is("afgehandeld_op", null).eq("woningdossier_id", a.woningdossier_id);
+        .eq("soort", "herstel").is("afgehandeld_op", null).eq("aanvraag_id", a.aanvraag_id);
     }
   }
   const gekoppeld = await koppelAlles();

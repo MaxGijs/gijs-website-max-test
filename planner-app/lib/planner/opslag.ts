@@ -1,12 +1,11 @@
 import "server-only";
 
-// Lezen en schrijven van de planner-tabellen (supabase/migrations/20261209_gijs_planner.sql).
+// Lezen en schrijven van de planner-tabellen (supabase/001_gijs_planner.sql).
 // Alleen met SUPABASE_SECRET_KEY: de tabellen hebben RLS zonder policies, de browser kan er niet bij.
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Adviseur, DagAfspraak } from "./plannen";
 import { lokaal } from "./tijd";
-import type { Punt } from "./geo";
 
 let client: SupabaseClient | null = null;
 
@@ -41,29 +40,14 @@ export async function laadAfspraken(dagen = 35): Promise<DagAfspraak[]> {
   });
 }
 
-export async function log(gebeurtenis: string, woningdossierId: string | null, details?: Record<string, unknown>) {
-  const { error } = await db().from("planner_log").insert({ gebeurtenis, woningdossier_id: woningdossierId, details: details ?? null });
+export async function log(gebeurtenis: string, aanvraagId: string | null, details?: Record<string, unknown>) {
+  const { error } = await db().from("planner_log").insert({ gebeurtenis, aanvraag_id: aanvraagId, details: details ?? null });
   if (error) console.error("[planner] log mislukt:", error.message);
 }
 
 export type TaakSoort = "opvolgen" | "wachtend" | "herstel" | "beslissen" | "bevestiging_sturen";
 
-export async function maakTaak(soort: TaakSoort, woningdossierId: string | null, omschrijving: string) {
-  const { error } = await db().from("planner_taak").insert({ soort, woningdossier_id: woningdossierId, omschrijving });
+export async function maakTaak(soort: TaakSoort, aanvraagId: string | null, omschrijving: string) {
+  const { error } = await db().from("planner_taak").insert({ soort, aanvraag_id: aanvraagId, omschrijving });
   if (error) console.error("[planner] taak aanmaken mislukt:", error.message);
-}
-
-/** Coördinaten van een adres via de PDOK Locatieserver (dezelfde dienst als de adresherkenning). */
-export async function coordinaten(postcode: string, huisnummer: string): Promise<(Punt & { plaats: string }) | null> {
-  const q = `${postcode.replace(/\s+/g, "").toUpperCase()} ${huisnummer.trim()}`;
-  try {
-    const res = await fetch(`https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?${new URLSearchParams({ q, fq: "type:adres", rows: "1", fl: "centroide_ll,woonplaatsnaam" })}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    const doc = ((await res.json()) as { response?: { docs?: { centroide_ll?: string; woonplaatsnaam?: string }[] } }).response?.docs?.[0];
-    const m = /POINT\(([-\d.]+) ([-\d.]+)\)/.exec(doc?.centroide_ll ?? "");
-    if (!m) return null;
-    return { lon: Number(m[1]), lat: Number(m[2]), plaats: doc?.woonplaatsnaam ?? "" };
-  } catch {
-    return null;
-  }
 }

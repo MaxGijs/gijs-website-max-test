@@ -67,8 +67,7 @@ export type AnalyticsErrorContext =
   | "contact_form"
   | "energiescan_aanvraag"
   | "address_lookup"
-  | "woningplan_ontgrendeling"
-  | "planner";
+  | "woningplan_ontgrendeling";
 
 export interface AnalyticsProvider {
   track(event: AnalyticsEvent): void;

@@ -15,7 +15,7 @@ import { naarMoment } from "./tijd";
 import { BEZET_MINUTEN } from "./regels";
 import type { Punt } from "./geo";
 
-export type NieuweAfspraak = { adviseurId: string; dag: string; start: number; punt: Punt; plaats: string; woningdossierId: string };
+export type NieuweAfspraak = { adviseurId: string; dag: string; start: number; punt: Punt; plaats: string; aanvraagId: string };
 
 const testmodus = () => process.env.PLANNER_TESTMODUS === "1";
 
@@ -35,13 +35,13 @@ async function zetInTeamleader(afspraakId: string): Promise<Stap> {
 
 /** Rond een afspraak af die al in de database staat (ook gebruikt bij opnieuw proberen). */
 export async function verwerk(afspraakId: string): Promise<boolean> {
-  const { data: a } = await db().from("planner_afspraak").select("id, agenda_verwerkt, teamleader_verwerkt, woningdossier_id").eq("id", afspraakId).single();
+  const { data: a } = await db().from("planner_afspraak").select("id, agenda_verwerkt, teamleader_verwerkt, aanvraag_id").eq("id", afspraakId).single();
   if (!a) return false;
   const agenda = a.agenda_verwerkt ? { ok: true, melding: "al verwerkt" } : await zetInGoogleAgenda(afspraakId);
   const teamleader = a.teamleader_verwerkt ? { ok: true, melding: "al verwerkt" } : await zetInTeamleader(afspraakId);
   const ok = agenda.ok && teamleader.ok;
   await db().from("planner_afspraak").update({ agenda_verwerkt: agenda.ok, teamleader_verwerkt: teamleader.ok, status: ok ? "bevestigd" : "mislukt" }).eq("id", afspraakId);
-  await log(ok ? "afspraak bevestigd" : "afspraak niet volledig verwerkt", a.woningdossier_id, { afspraakId, agenda, teamleader });
+  await log(ok ? "afspraak bevestigd" : "afspraak niet volledig verwerkt", a.aanvraag_id, { afspraakId, agenda, teamleader });
   return ok;
 }
 
@@ -57,20 +57,20 @@ export async function legVast(afspraken: NieuweAfspraak[]): Promise<{ resultaat:
     return {
       id: randomUUID(), adviseur_id: a.adviseurId, start_tijd: start.toISOString(),
       eind_tijd: new Date(start.getTime() + BEZET_MINUTEN * 60e3).toISOString(),
-      plaats: a.plaats, lat: a.punt.lat, lon: a.punt.lon, bron: "gijs", woningdossier_id: a.woningdossierId,
+      plaats: a.plaats, lat: a.punt.lat, lon: a.punt.lon, bron: "gijs", aanvraag_id: a.aanvraagId,
       koppel_id: koppelId, status: "verwerking",
     };
   });
   // Eén insert voor beide rijen: de database legt ze samen vast of geen van beide.
   const { error } = await db().from("planner_afspraak").insert(rijen);
   if (error) {
-    await log("boeking geweigerd", afspraken[0]?.woningdossierId ?? null, { reden: error.code === "23P01" ? "moment intussen bezet" : error.message });
+    await log("boeking geweigerd", afspraken[0]?.aanvraagId ?? null, { reden: error.code === "23P01" ? "moment intussen bezet" : error.message });
     return { resultaat: "bezet", ids: [] };
   }
   const uitkomsten = await Promise.all(rijen.map(r => verwerk(r.id)));
   if (uitkomsten.every(Boolean)) return { resultaat: "bevestigd", ids: rijen.map(r => r.id) };
   for (const a of afspraken) {
-    await maakTaak("herstel", a.woningdossierId, "Boeking niet volledig verwerkt (zie logboek). Geen bevestiging verstuurd; GIJS probeert het automatisch opnieuw. Melding aan adviseur en taakeigenaar.");
+    await maakTaak("herstel", a.aanvraagId, "Boeking niet volledig verwerkt (zie logboek). Geen bevestiging verstuurd; GIJS probeert het automatisch opnieuw. Melding aan adviseur en taakeigenaar.");
   }
   return { resultaat: "mislukt", ids: rijen.map(r => r.id) };
 }

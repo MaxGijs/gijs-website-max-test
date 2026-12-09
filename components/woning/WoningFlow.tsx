@@ -14,7 +14,6 @@ import { MAATREGEL_BEELD } from "@/lib/content/maatregel-beelden";
 import { SUBSIDIE_PER_M2 } from "@/lib/content/subsidie-per-m2";
 import { MC_BRONNEN } from "@/lib/content/milieu-centraal";
 import { WoningplanGate } from "./WoningplanGate";
-import { EnergiescanPlanner } from "./EnergiescanPlanner";
 import { FinancieelWoningplan } from "./FinancieelWoningplan";
 import {
   freshScan, readScan, SCAN_KEY, SCAN_MEASURES, SCAN_GROUPS, SCAN_WISHES, SCAN_STAPPEN, STAP, sameAddress, scanMessage, dakkapelTekst, bewonersTekst,
@@ -34,9 +33,6 @@ import { Input } from "@/components/ds/forms/Input";
 import { Stepper } from "@/components/ds/navigation/Stepper";
 import styles from "./WoningFlow.module.css";
 import { geldigTelefoonnummer } from "@/lib/telefoon";
-
-// GIJS: zelf plannen na de aanvraag. Staat pas aan na akkoord van Thom (zie plan van aanpak).
-const PLANNER_AAN = process.env.NEXT_PUBLIC_PLANNER_AAN === "1";
 
 // Woningscan in drie stappen:
 //   1 Jouw woning         adres → foto → "Ja, dit klopt"
@@ -658,15 +654,11 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                 </div>
               </div>
               <p className={styles.uitleg}>Gratis en vrijblijvend, ter waarde van €349. Laat je contactgegevens achter, dan neemt Gijs contact met je op om de energiescan af te stemmen.</p>
-              {scan.scanAfgerond ? (() => {
-                const bedankt = (
-                  <div className={styles.succesPaneel} role="status">
-                    <p>Bedankt. Je aanvraag is ontvangen. Gijs neemt contact met je op om de energiescan af te stemmen.</p>
-                  </div>
-                );
-                // GIJS (zelf plannen) staat alleen aan met NEXT_PUBLIC_PLANNER_AAN=1; anders blijft alles zoals het was.
-                return PLANNER_AAN ? <EnergiescanPlanner sessieJson={() => JSON.stringify(scan)} terugval={bedankt} /> : bedankt;
-              })() : (
+              {scan.scanAfgerond ? (
+                <div className={styles.succesPaneel} role="status">
+                  <p>Bedankt. Je aanvraag is ontvangen. Gijs neemt contact met je op om de energiescan af te stemmen.</p>
+                </div>
+              ) : (
                 <form onSubmit={verstuurAanvraag} noValidate data-clarity-mask="True" data-cs-mask="">
                   {/* Honeypot: voor mensen onzichtbaar (geen display:none, dat herkennen sommige
                       bots), maar formulier-bots vullen dit vaak automatisch in. Zie
