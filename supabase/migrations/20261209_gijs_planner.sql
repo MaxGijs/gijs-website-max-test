@@ -1,0 +1,113 @@
+-- GIJS (Gestroomlijnd in je schema): zelfplanner voor energiescans.
+--
+-- Alles in eigen tabellen met het voorvoegsel planner_. Row Level Security staat aan en er zijn
+-- bewust GEEN policies: de browser (anon/publishable key) kan niets lezen of schrijven. Alleen de
+-- server leest en schrijft, met SUPABASE_SECRET_KEY (zie lib/planner/opslag.ts).
+--
+-- AVG: alleen wat nodig is om te plannen. Naam en contactgegevens staan al in
+-- public.energiescanaanvraag; hier alleen de koppeling (woningdossier_id), de plaats en de
+-- coördinaten van de woning, en de opgegeven beschikbaarheid. Wachtende aanvragen verlopen na
+-- maximaal 3 maanden (verloopt_op); daarna beslist een medewerker.
+
+create schema if not exists extensions;
+create extension if not exists btree_gist with schema extensions;
+
+-- Adviseurs en hun werkregels. Eerst alleen een testadviseur (zie onderaan).
+create table if not exists public.planner_adviseur (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  naam text not null,
+  actief boolean not null default true,
+  -- Vertrekplaats (standaard Hengelo).
+  vertrek_plaats text not null default 'Hengelo',
+  vertrek_lat double precision not null default 52.2658,
+  vertrek_lon double precision not null default 6.7931,
+  -- ISO-weekdagen: 1 = maandag ... 7 = zondag.
+  werkdagen smallint[] not null default '{1,2,3,4,5}',
+  dag_start time not null default '07:30',
+  dag_eind time not null default '18:30',
+  max_scans_per_dag smallint not null default 3,
+  -- Later: de Google Agenda van deze adviseur. Leeg = alleen de afspraken in planner_afspraak tellen.
+  google_calendar_id text
+);
+
+-- Elke afspraak die een adviseur bezet houdt: door GIJS geboekt, of (in de testfase) handmatig
+-- ingevoerde bestaande afspraken. eind is inclusief de buffer na de scan.
+create table if not exists public.planner_afspraak (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  adviseur_id uuid not null references public.planner_adviseur(id),
+  start_tijd timestamptz not null,
+  eind_tijd timestamptz not null,
+  plaats text not null,
+  lat double precision not null,
+  lon double precision not null,
+  -- 'gijs' = door de planner geboekt; 'bestaand' = al in de agenda (testdata of later uit Google).
+  bron text not null default 'gijs' check (bron in ('gijs', 'bestaand')),
+  woningdossier_id uuid references public.woningdossier(id),
+  -- Twee scans die samen een verre dag vormen, delen hetzelfde koppel_id.
+  koppel_id uuid,
+  -- verwerking: vastleggen loopt; bevestigd: alles verwerkt; mislukt: niet volledig verwerkt
+  -- (geen bevestiging aan de klant, wel een interne taak); geannuleerd.
+  status text not null default 'verwerking' check (status in ('verwerking', 'bevestigd', 'mislukt', 'geannuleerd')),
+  agenda_verwerkt boolean not null default false,
+  teamleader_verwerkt boolean not null default false,
+  check (eind_tijd > start_tijd),
+  -- Nooit twee afspraken tegelijk bij dezelfde adviseur, ook niet bij gelijktijdig boeken via
+  -- verschillende websites: de database weigert de tweede.
+  constraint planner_geen_overlap exclude using gist (
+    adviseur_id with =,
+    tstzrange(start_tijd, eind_tijd) with &&
+  ) where (status <> 'geannuleerd')
+);
+create index if not exists planner_afspraak_dag on public.planner_afspraak (adviseur_id, start_tijd);
+
+-- Verre aanvragen zonder passende route: wachten maximaal 3 maanden op een tweede scan.
+create table if not exists public.planner_wachtrij (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  woningdossier_id uuid not null references public.woningdossier(id),
+  plaats text not null,
+  lat double precision not null,
+  lon double precision not null,
+  -- ISO-weekdagen waarop de klant kan, en de dagdelen.
+  dagen smallint[] not null,
+  dagdelen text[] not null default '{ochtend,middag}',
+  -- Moment waarop de klant akkoord gaf met automatisch boeken binnen deze dagen.
+  akkoord_op timestamptz not null,
+  verloopt_op timestamptz not null default (now() + interval '3 months'),
+  status text not null default 'wacht' check (status in ('wacht', 'gekoppeld', 'verlopen', 'ingetrokken'))
+);
+
+-- Interne taken. Twee meetpunten apart: aangemaakt_op en klant_gesproken_op.
+create table if not exists public.planner_taak (
+  id uuid primary key default gen_random_uuid(),
+  aangemaakt_op timestamptz not null default now(),
+  soort text not null check (soort in ('opvolgen', 'wachtend', 'herstel', 'beslissen', 'bevestiging_sturen')),
+  woningdossier_id uuid references public.woningdossier(id),
+  omschrijving text not null,
+  -- Wie de taak krijgt (Kim, Naud, Ziggy of Thom) is nog niet vastgelegd.
+  eigenaar text not null default 'nog te bepalen',
+  klant_gesproken_op timestamptz,
+  afgehandeld_op timestamptz
+);
+
+-- Logboek: wat er wel en niet is verwerkt. Geen naam of contactgegevens.
+create table if not exists public.planner_log (
+  id bigint generated by default as identity primary key,
+  op timestamptz not null default now(),
+  gebeurtenis text not null,
+  woningdossier_id uuid,
+  details jsonb
+);
+
+alter table public.planner_adviseur enable row level security;
+alter table public.planner_afspraak enable row level security;
+alter table public.planner_wachtrij enable row level security;
+alter table public.planner_taak enable row level security;
+alter table public.planner_log enable row level security;
+
+-- Testadviseur voor de proefperiode (Max, vertrek Hengelo). Weer te verwijderen na de proefdraai.
+insert into public.planner_adviseur (naam)
+select 'Testadviseur (Max)'
+where not exists (select 1 from public.planner_adviseur);
