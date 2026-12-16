@@ -19,9 +19,15 @@ export type OpgeslagenConsent = ConsentPreferences & {
   beslistOp: string;
 };
 
+// Keuze uit deze paginasessie. Is localStorage geblokkeerd, dan mislukt schrijven stil; zonder deze
+// kopie zouden Clarity en GTM (die op React-state draaien) wel laden, maar track() en de page_views
+// (die hier lezen) de hele sessie niets versturen.
+let keuzeInGeheugen: OpgeslagenConsent | null = null;
+
 /** Geeft null als er nog geen (geldige, actuele) keuze is opgeslagen — dan moet de banner getoond worden. */
 export function leesOpgeslagenConsent(): OpgeslagenConsent | null {
   if (typeof window === "undefined") return null;
+  if (keuzeInGeheugen) return keuzeInGeheugen;
   try {
     const ruw = window.localStorage.getItem(SLEUTEL);
     if (!ruw) return null;
@@ -36,8 +42,9 @@ export function leesOpgeslagenConsent(): OpgeslagenConsent | null {
 
 export function schrijfConsent(voorkeuren: ConsentPreferences): void {
   if (typeof window === "undefined") return;
+  const data: OpgeslagenConsent = { ...voorkeuren, version: CONSENT_VERSION, beslistOp: new Date().toISOString() };
+  keuzeInGeheugen = data;
   try {
-    const data: OpgeslagenConsent = { ...voorkeuren, version: CONSENT_VERSION, beslistOp: new Date().toISOString() };
     window.localStorage.setItem(SLEUTEL, JSON.stringify(data));
   } catch {
     // localStorage kan geblokkeerd zijn (privénavigatie, browserinstelling) — dan onthoudt de
