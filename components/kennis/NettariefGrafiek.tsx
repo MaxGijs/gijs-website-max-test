@@ -83,7 +83,7 @@ export function NettariefGrafiek() {
           </li>
         ))}
       </ul>
-      <p className="mt-4 mb-0 text-[13px] italic leading-relaxed text-zinc-500">
+      <p className="mt-4 mb-0 text-[13px] leading-relaxed text-zinc-500">
         Indicatieve variabele transporttarieven op basis van de netkosten in 2026. Bron: ACM, 8 oktober 2026. Geen
         definitieve tarieven voor 2029.
       </p>

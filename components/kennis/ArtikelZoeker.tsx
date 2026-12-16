@@ -45,7 +45,7 @@ function ArtikelRaster({ artikelen, compact, id }: { artikelen: KennisArtikel[];
     <ul id={id} className={RASTER_4 + " gap-4 lg:gap-5 list-none p-0 m-0"}>
       {artikelen.map((a, i) => (
         <li key={a.slug} className={rasterCel4(n, i)}>
-          <Kaart a={a} breed={n === 1} breedLg={n > 1 && rijLengte(n, i) <= 2} compact={compact} />
+          <Kaart a={a} breed={n === 1} breedLg={n > 1 && rijLengte(n, i) <= 2} compact={compact} rustig />
         </li>
       ))}
     </ul>
@@ -152,7 +152,7 @@ export function ArtikelZoeker({ compact = false }: { compact?: boolean }) {
             const ingeklapt = !gefilterd && !uitgeklapt.includes(g.id) && g.artikelen.length > MAX_PER_ONDERWERP;
             return (
               <section key={g.id} aria-labelledby={`${id}-${g.id}`}>
-                <h3 id={`${id}-${g.id}`} className="mb-3 mt-0 text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">{g.label}</h3>
+                <h3 id={`${id}-${g.id}`} className="mb-3 mt-0 text-[15px] font-semibold text-[var(--text-muted)]">{g.label}</h3>
                 <ArtikelRaster id={`${id}-${g.id}-lijst`} artikelen={ingeklapt ? g.artikelen.slice(0, MAX_PER_ONDERWERP) : g.artikelen} compact={compact} />
                 {ingeklapt && (
                   <div className="mt-5 flex justify-center">

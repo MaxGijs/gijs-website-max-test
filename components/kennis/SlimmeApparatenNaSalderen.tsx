@@ -30,7 +30,7 @@ function Balken({ titel, waarden, max, eenheid }: { titel: string; waarden: { la
     <figure className="my-7 rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-5 sm:p-7">
       <figcaption className="mb-5 font-semibold text-[var(--gijs-donkergroen)]">{titel}</figcaption>
       <div className="space-y-4">{waarden.map(v => <div key={v.label} className="grid gap-1.5 sm:grid-cols-[190px_1fr_72px] sm:items-center"><span className="text-sm font-medium text-zinc-700">{v.label}</span><div className="h-7 overflow-hidden rounded-md bg-white"><div className="h-full bg-[var(--accent-500)]" style={{ width: `${Math.max(2, v.waarde / max * 100)}%` }} /></div><span className="text-right text-sm font-semibold tabular-nums text-[var(--gijs-donkergroen)]">{v.tekst}</span></div>)}</div>
-      <p className="!mb-0 !mt-4 text-[13px] italic text-zinc-500">{eenheid}</p>
+      <p className="!mb-0 !mt-4 text-[13px] text-zinc-500">{eenheid}</p>
     </figure>
   );
 }

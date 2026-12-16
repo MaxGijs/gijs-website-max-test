@@ -72,11 +72,11 @@ export function BatterijKeuzes() {
           <h4 className="m-0 font-semibold text-[var(--gijs-donkergroen)]">{k.titel}</h4>
           <dl className="mb-0 mt-3 grid gap-3 text-[15px] leading-relaxed sm:grid-cols-2 sm:gap-5">
             <div>
-              <dt className="text-[13px] font-semibold uppercase tracking-wide text-[var(--accent-700)]">Waarom wel</dt>
+              <dt className="text-[13px] font-semibold text-[var(--accent-700)]">Waarom wel</dt>
               <dd className="m-0 mt-1 text-zinc-700">{k.wel}</dd>
             </div>
             <div>
-              <dt className="text-[13px] font-semibold uppercase tracking-wide text-zinc-500">Waarom niet</dt>
+              <dt className="text-[13px] font-semibold text-zinc-500">Waarom niet</dt>
               <dd className="m-0 mt-1 text-zinc-700">{k.niet}</dd>
             </div>
           </dl>

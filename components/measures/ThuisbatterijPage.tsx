@@ -419,7 +419,7 @@ export function ThuisbatterijPage({ item }: { item: MeasurePageItem }) {
 
       <section id="kennis" className={SECTIE}>
         <Kop eyebrow="Kennis" titel="Thuisbatterij, salderen en nettarieven" />
-        <ArtikelKaarten slugs={["slimme-apparaten-na-salderen", "salderen-stopt-2027-thuisbatterij", "zonnepanelen-rendabel-zonder-salderen", "dynamische-nettarieven-2029"]} rij />
+        <ArtikelKaarten rustig slugs={["slimme-apparaten-na-salderen", "salderen-stopt-2027-thuisbatterij", "zonnepanelen-rendabel-zonder-salderen", "dynamische-nettarieven-2029"]} rij />
       </section>
 
       <section id="veelgestelde-vragen" className={SECTIE}>

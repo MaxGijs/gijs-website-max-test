@@ -32,7 +32,7 @@ export const HOOFDSTUKKEN: ZoWerktGijsHoofdstuk[] = [
     titel: "Jouw woningplan",
     kop: "Bekijk wat bij je woning past.",
     tekst:
-      "Op basis van je woninggegevens en waar je interesse in hebt, laat Gijs zien welke maatregelen voor een woning als de jouwe relevant kunnen zijn, van dakisolatie tot een warmtepomp. Geschat oppervlak, indicatieve investering, indicatieve subsidie en een indicatief netto bedrag verschijnen zodra daar voldoende gegevens voor bekend zijn, en worden daarna altijd door Gijs gecontroleerd. Staat er iets niet tussen de maatregelen dat je wel wilt bespreken? Ook daar is ruimte voor.",
+      "Op basis van je woninggegevens en waar je interesse in hebt, laat Gijs zien welke maatregelen voor een woning als de jouwe relevant kunnen zijn, van dakisolatie tot een warmtepomp. Geschat oppervlak, indicatieve investering, indicatieve subsidie en een indicatief netto bedrag verschijnen zodra daar voldoende gegevens voor bekend zijn. Gijs controleert ze daarna altijd. Staat er iets niet tussen de maatregelen dat je wel wilt bespreken? Ook daar is ruimte voor.",
   },
   {
     nummer: 4,

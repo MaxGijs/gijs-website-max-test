@@ -132,8 +132,8 @@ function VerkennerRij({ rij, aan, actief, onClick, aanLabel = "Heb ik al" }: { r
   return (
     <li>
       <button type="button" role="checkbox" aria-checked={aan} onClick={onClick}
-        className={`flex h-[68px] w-full items-center gap-4 rounded-[var(--radius-card)] border bg-white px-4 text-left transition-all duration-500 ease-out ${
-          aan || actief ? "border-[var(--gijs-accentgroen)] shadow-[var(--shadow-1)]" : "border-transparent hover:border-[var(--border-default)] hover:-translate-y-0.5 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.06)]"
+        className={`flex h-[68px] w-full items-center gap-4 rounded-[var(--radius-card)] border bg-white px-4 text-left transition-[border-color,box-shadow] duration-200 ease-out ${
+          aan || actief ? "border-[var(--gijs-accentgroen)] shadow-[var(--shadow-1)]" : "border-transparent hover:border-[var(--border-default)]"
         }`}>
         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${aan ? "bg-[var(--gijs-accentgroen)] text-white" : "bg-[var(--surface-tint)] text-[var(--accent-700)]"}`}>
           <Icon name={rij.icoon} size="md" />

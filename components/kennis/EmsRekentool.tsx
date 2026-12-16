@@ -249,7 +249,7 @@ export function EmsRekentool({ artikel }: { artikel: string }) {
         </ul>
       </div>
 
-      <p className="!mb-0 !mt-5 text-[15px] italic leading-relaxed text-zinc-600">
+      <p className="!mb-0 !mt-5 text-[15px] leading-relaxed text-zinc-600">
         Een beschikbaar jaarlijks overschot betekent niet dat je dat in de praktijk volledig kunt benutten. Dit is een indicatief rekenmodel voor de situatie na het stoppen van de salderingsregeling. Eventuele batterijverliezen, onderhoud, toekomstige prijsveranderingen en andere mogelijke financiële voordelen zijn niet meegenomen. De scenario&apos;s zijn geen gegarandeerde prestaties van een EMS. Het extra eigen zonnestroomgebruik moet daadwerkelijk door de aanvullende slimme aansturing worden gerealiseerd.
       </p>
       <Button

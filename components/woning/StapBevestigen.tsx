@@ -193,7 +193,7 @@ export function StapBevestigen({
   return (
     <section className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col gap-4">
-        <p className="text-[20px] font-bold tracking-[-0.01em] text-[var(--accent-600)]">Gevonden!</p>
+        <p className="text-[20px] font-bold text-[var(--accent-600)]">Adres gevonden</p>
         <h3 className="text-[var(--fs-display-3)] font-bold text-[var(--gijs-donkergroen)]">Is dit jouw woning?</h3>
         <div className="gijs-card gijs-card--muted flex flex-col gap-1">
           <span className="font-semibold text-[18px] text-[var(--gijs-donkergroen)]">{adres.straatEnHuisnummer}</span>

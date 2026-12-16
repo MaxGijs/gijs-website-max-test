@@ -17,7 +17,7 @@ import styles from "./page.module.css";
 // kopGroot/lead/tekst, ruime secties, rustig opkomen bij scrollen).
 
 function Eyebrow({ children }: { children: string }) {
-  return <p className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--accent-700)]">{children}</p>;
+  return <p className="text-[17px] font-semibold text-[var(--accent-700)]">{children}</p>;
 }
 
 const ruim = "py-[var(--section-y)]";
@@ -36,7 +36,7 @@ function WoningdossierLijst({ velden, titel = "Voorbeeld woningdossier" }: { vel
   return (
     <div className="flex flex-col gap-1 rounded-[var(--radius-media)] bg-white p-6 sm:p-8 shadow-[var(--shadow-2)]">
       <div className="flex items-center justify-between gap-3 pb-4 mb-1 border-b border-[var(--border-default)]">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">{titel}</p>
+        <p className="text-[15px] font-semibold text-[var(--text-muted)]">{titel}</p>
         <Badge tone="neutral">Voorbeeld</Badge>
       </div>
       <dl className="flex flex-col">

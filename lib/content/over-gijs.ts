@@ -48,7 +48,7 @@ export const EEN_GIJS = [
     alt: "Twee mannen lopen samen door een woonstraat en kijken naar een woning",
   },
   {
-    kop: "is eerlijk, en kent zijn vak.",
+    kop: "is eerlijk en kent zijn vak.",
     tekst: `Past een maatregel niet bij je woning? Dan hoor je dat gewoon. Dat kan omdat Gijs weet waar hij het over heeft: ${ERVARING} met isolaties, installaties, subsidies en financiering.`,
     // Vervangt de eerdere foto (installateur zonder valbeveiliging op een hellend dak) om
     // veiligheidsredenen, op verzoek van Max. v2 van de vervangfoto.

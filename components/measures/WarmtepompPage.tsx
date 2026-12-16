@@ -642,7 +642,7 @@ export function WarmtepompPage({ item }: { item: MeasurePageItem }) {
       {/* Gepubliceerde kennisartikelen over warmtepompen, als dezelfde kaarten als op /kennis. */}
       <section id="kennis" className={SECTIE}>
         <Kop eyebrow="Kennis" titel="Meer weten over warmtepompen?" />
-        <ArtikelKaarten slugs={[
+        <ArtikelKaarten rustig slugs={[
           "warmtepomp-rijtjeshuis-weinig-ruimte", "cv-ketel-vervangen-2029-gas-of-warmtepomp",
           "slimme-warmtepomp-subsidie-2027", "dynamische-nettarieven-2029",
         ]} rij />

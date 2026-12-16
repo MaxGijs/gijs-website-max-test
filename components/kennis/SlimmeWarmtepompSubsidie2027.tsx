@@ -67,7 +67,7 @@ export function SlimmeWarmtepompSubsidie2027({ slug }: { slug: string }) {
             </tbody>
           </table>
         </div>
-        <figcaption className="mt-2 text-[13px] italic leading-relaxed text-zinc-500">
+        <figcaption className="mt-2 text-[13px] leading-relaxed text-zinc-500">
           De bedragen voor het basisbedrag en de vermogensvergoeding gelden voor de hier besproken categorie
           lucht-waterwarmtepompen.
         </figcaption>
@@ -87,7 +87,7 @@ export function SlimmeWarmtepompSubsidie2027({ slug }: { slug: string }) {
         energielabel A+++ en €200 voor slimme aansturing. De wijzigingen zijn op dit moment nog voorgenomen en moeten
         definitief worden vastgelegd.
       </p>
-      <p className="text-[15px] italic text-zinc-600">
+      <p className="text-[15px] text-zinc-600">
         Bron:{" "}
         <a href={RVO_ISDE_2027_URL} target="_blank" rel="noopener noreferrer" className={TEKSTLINK}>
           RVO – ISDE: wat wijzigt er vanaf 2027?<span className="sr-only"> (opent in nieuw tabblad)</span>
@@ -153,7 +153,7 @@ export function SlimmeWarmtepompSubsidie2027({ slug }: { slug: string }) {
         gekozen systeem. Een hogere subsidie is namelijk niet automatisch voordeliger wanneer de warmtepomp niet goed bij
         jouw woning past.
       </p>
-      <p className="text-[15px] italic text-zinc-600">
+      <p className="text-[15px] text-zinc-600">
         Bron:{" "}
         <a href={RVO_ISDE_2027_URL} target="_blank" rel="noopener noreferrer" className={TEKSTLINK}>
           RVO – ISDE: wat wijzigt er vanaf 2027?<span className="sr-only"> (opent in nieuw tabblad)</span>

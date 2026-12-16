@@ -69,7 +69,7 @@ export function WattpiekKwhVergelijking() {
               <p className="!m-0 font-semibold text-[var(--gijs-donkergroen)]">{k.titel}</p>
               {k.icoon}
             </div>
-            <p className="!m-0 text-[12px] font-semibold uppercase tracking-[0.06em] text-zinc-500">Vermogen op één moment</p>
+            <p className="!m-0 text-[13px] font-semibold text-zinc-500">Vermogen op één moment</p>
             <div className="mt-2" role="img" aria-label={`${k.nu.label} ${k.nu.waarde} van ${k.max.waarde} ${k.max.label.toLowerCase()}`}>
               <div className="relative h-6 overflow-hidden rounded-md bg-[var(--grey-100)]">
                 <div className="h-full bg-[var(--accent-600)]" style={{ width: `${k.nu.deel * 100}%` }} />
@@ -79,7 +79,7 @@ export function WattpiekKwhVergelijking() {
                 <span className="text-right">{k.max.kort} {k.max.waarde}</span>
               </div>
             </div>
-            <p className="!mb-0 !mt-4 text-[12px] font-semibold uppercase tracking-[0.06em] text-zinc-500">Hoeveelheid na {k.tijd}</p>
+            <p className="!mb-0 !mt-4 text-[13px] font-semibold text-zinc-500">Hoeveelheid na {k.tijd}</p>
             <p className="!m-0 mt-1 text-[22px] font-bold tabular-nums text-[var(--gijs-donkergroen)]">{k.uitkomst.waarde}</p>
             <p className="!m-0 text-[13px] text-zinc-600">{k.uitkomst.label}</p>
             <p className="!mb-0 !mt-3 rounded-md bg-[var(--accent-050)] px-3 py-2 text-[14px] font-medium tabular-nums text-[var(--gijs-donkergroen)]">{k.som}</p>

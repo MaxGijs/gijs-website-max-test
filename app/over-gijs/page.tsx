@@ -23,13 +23,12 @@ const TOON_ERVARINGEN_SECTIE = false;
 // profielkaarten van het team. Inhoud komt uit lib/content/over-gijs.ts;
 // beelden die nog ontbreken zijn dummy's of duidelijke placeholders.
 
-function Eyebrow({ children, licht = false }: { children: string; licht?: boolean }) {
-  return <p className={`text-[17px] font-semibold tracking-[-0.01em] ${licht ? "text-[var(--accent-200)]" : "text-[var(--accent-700)]"}`}>{children}</p>;
+function Eyebrow({ children }: { children: string }) {
+  return <p className="text-[17px] font-semibold text-[var(--accent-700)]">{children}</p>;
 }
 
 const ruim = "py-[var(--section-y)]";
 const kop = "text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.04em] text-[var(--gijs-donkergroen)] [text-wrap:balance]";
-const kopGroot = "text-[clamp(2.5rem,1.2rem+4.6vw,6rem)] font-bold leading-[1.02] tracking-[-0.045em] text-[var(--gijs-donkergroen)] [text-wrap:balance]";
 const lead = "text-[clamp(20px,1.05rem+0.7vw,26px)] leading-[1.45] text-[var(--text-muted)] [text-wrap:pretty]";
 const tekst = "text-[clamp(17px,1.1rem+0.2vw,20px)] leading-relaxed text-[var(--text-muted)] [text-wrap:pretty]";
 
@@ -58,13 +57,12 @@ export default function OverGijs() {
 
         {/* 2. Het verhaal van Gijs: de complexiteit en het antwoord daarop, als één hoofdstuk. */}
         <section id="verhaal" className="bg-white scroll-mt-24">
-          <div className={`max-w-5xl mx-auto px-6 ${ruim} flex flex-col gap-10`}>
+          <div className={`max-w-[var(--container-wide)] mx-auto px-6 ${ruim} flex flex-col gap-10`}>
             <div className={`flex flex-col gap-6 ${styles.opkomen}`}>
-              <Eyebrow>Het verhaal</Eyebrow>
               {/* Non-brekende spatie tussen "Tot" en "je": voorkomt dat "Tot" als wees op de
                   vorige regel achterblijft (bv. "logisch. Tot / je eraan begint."), zonder het
                   overloop-risico van de hele zin non-wrappable te maken op smalle schermen. */}
-              <h2 className={kopGroot}>Verduurzamen klinkt logisch. Tot{" "}je eraan begint.</h2>
+              <h2 className={`${kop} max-w-4xl`}>Verduurzamen klinkt logisch. Tot{" "}je eraan begint.</h2>
               <p className={`${lead} max-w-3xl`}>
                 Maatregelen, techniek, subsidies, financiering, keuzes, verschillende aanbieders. Eerst isoleren, of
                 past een warmtepomp al? Gijs brengt daar overzicht en rust in. Niet door zoveel mogelijk maatregelen te
@@ -75,9 +73,9 @@ export default function OverGijs() {
           </div>
         </section>
 
-        {/* 3. "Gijs…" */}
+        {/* 3. Waar Gijs voor staat: vier "Gijs…"-momenten */}
         <section aria-labelledby="een-gijs" className="bg-white">
-          <h2 id="een-gijs" className="sr-only">Gijs…</h2>
+          <h2 id="een-gijs" className="sr-only">Waar Gijs voor staat</h2>
           <EenGijs />
         </section>
 
@@ -91,11 +89,10 @@ export default function OverGijs() {
                 </div>
               </div>
               <div className="flex flex-col gap-5">
-                <Eyebrow licht>De oprichter</Eyebrow>
                 <h2 className={`${kop} text-white`}>Thom van de Pasch heeft het Gijs-concept tot leven gebracht.</h2>
                 <p className="text-[clamp(17px,1.1rem+0.2vw,20px)] leading-relaxed text-white/80 [text-wrap:pretty]">
                   Thom is ondernemer, met interesse in zowel duurzaamheid als mensen. Hij zoekt de balans tussen wensen
-                  en oplossingen, tussen wat iemand nodig heeft en welke maatregel daarbij past, en tussen mensen en
+                  en oplossingen, tussen wat iemand nodig heeft en welke maatregel daarbij past. En tussen mensen en
                   techniek.
                 </p>
                 <p className="text-[clamp(17px,1.1rem+0.2vw,20px)] leading-relaxed text-white/80 [text-wrap:pretty]">
@@ -135,7 +132,6 @@ export default function OverGijs() {
         <section className="bg-[var(--grey-050)]">
           <div className={`max-w-[var(--container-wide)] mx-auto px-6 ${ruim} flex flex-col gap-12`}>
             <div className={`flex flex-col gap-5 max-w-3xl ${styles.opkomen}`}>
-              <Eyebrow>Deskundigheid en vertrouwen</Eyebrow>
               <h2 className={kop}>Gijs kijkt naar je hele woning, niet naar één product.</h2>
             </div>
             <dl className={`flex flex-col border-y border-[var(--border-default)] ${styles.opkomen}`}>
@@ -189,7 +185,6 @@ export default function OverGijs() {
             {TOON_ERVARINGEN_SECTIE && (
               <div className="max-w-4xl flex flex-col gap-8">
                 <div className={`flex flex-col gap-4 ${styles.opkomen}`}>
-                  <Eyebrow>Ervaringen</Eyebrow>
                   <h2 className={kop}>Wat bewoners over Gijs zeggen</h2>
                 </div>
                 <div className={styles.opkomen}>
@@ -199,7 +194,6 @@ export default function OverGijs() {
             )}
             <div className={`flex flex-col gap-10 pt-10 border-t border-[var(--border-default)] ${styles.opkomen}`}>
               <div className="flex flex-col gap-4">
-                <Eyebrow>Het team</Eyebrow>
                 <h2 className={kop}>De mensen achter Gijs</h2>
               </div>
               <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
@@ -227,8 +221,8 @@ export default function OverGijs() {
 
         {/* 7. Afsluiting */}
         <section className="bg-white">
-          <div className={`max-w-5xl mx-auto px-6 py-[clamp(6rem,14vw,12rem)] flex flex-col items-start gap-10 ${styles.opkomen}`}>
-            <h2 className={kopGroot}>Benieuwd wat logisch is voor jouw woning?</h2>
+          <div className={`max-w-[var(--container-wide)] mx-auto px-6 py-[clamp(6rem,14vw,12rem)] flex flex-col items-start gap-10 ${styles.opkomen}`}>
+            <h2 className={`${kop} max-w-4xl`}>Benieuwd wat logisch is voor jouw woning?</h2>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <Button href="/woning" variant="accent" size="lg" iconRight="arrow-right">Ik wil mijn woning verduurzamen</Button>
               <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-[var(--accent-700)] underline underline-offset-4">Neem contact op</Link>

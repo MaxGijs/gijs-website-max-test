@@ -569,7 +569,7 @@ export function ZonnepanelenPage({ item }: { item: MeasurePageItem }) {
 
       <section id="kennis" className={SECTIE}>
         <Kop eyebrow="Kennis" titel="Meer weten over zonnepanelen?" />
-        <ArtikelKaarten slugs={["hoeveel-stroom-leveren-zonnepanelen-op", "zonnepanelen-vallen-uit-als-de-zon-schijnt", "zonnepanelen-rendabel-zonder-salderen", "salderen-stopt-2027-thuisbatterij"]} rij />
+        <ArtikelKaarten rustig slugs={["hoeveel-stroom-leveren-zonnepanelen-op", "zonnepanelen-vallen-uit-als-de-zon-schijnt", "zonnepanelen-rendabel-zonder-salderen", "salderen-stopt-2027-thuisbatterij"]} rij />
       </section>
 
       <section id="veelgestelde-vragen" className={SECTIE}>
