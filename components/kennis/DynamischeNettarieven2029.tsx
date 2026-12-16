@@ -51,7 +51,7 @@ function Tabel({ kop, rijen, rechts = [], minBreedte = 480 }: { kop: ReactNode[]
   );
 }
 
-const Noot = ({ children }: { children: ReactNode }) => <p className="!mb-6 text-[14px] italic leading-relaxed text-zinc-500">{children}</p>;
+const Noot = ({ children }: { children: ReactNode }) => <p className="!mb-6 text-[14px] leading-relaxed text-zinc-500">{children}</p>;
 const Tussenkop = ({ children }: { children: ReactNode }) => <p className="!mb-0 mt-6 font-semibold text-[var(--gijs-donkergroen)]">{children}</p>;
 
 /** Inleiding boven de hero-foto. */

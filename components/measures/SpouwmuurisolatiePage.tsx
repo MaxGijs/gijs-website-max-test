@@ -145,7 +145,7 @@ export function SpouwmuurisolatiePage({ item }: { item: MeasurePageItem }) {
         "@type": "Service",
         name: "Spouwmuurisolatie",
         serviceType: "Isoleren van de spouwmuur",
-        description: "Gijs kijkt met je mee of je spouwmuur geschikt is voor isolatie, welk materiaal past, en verzorgt de uitvoering: één aanspreekpunt van advies tot oplevering.",
+        description: "Gijs kijkt met je mee of je spouwmuur geschikt is voor isolatie en welk materiaal past. Daarna verzorgt Gijs de uitvoering: één aanspreekpunt van advies tot oplevering.",
         url: SITE_URL + "/maatregelen/" + item.slug,
         provider: { "@id": SITE_URL + "/#organization" },
         areaServed: { "@type": "Country", name: "Nederland" },
@@ -428,7 +428,7 @@ export function SpouwmuurisolatiePage({ item }: { item: MeasurePageItem }) {
       {/* Kennisartikel over UF-schuim, als dezelfde kaart als op /kennis. */}
       <section id="kennis" className={SECTIE}>
         <Kop eyebrow="Kennis" titel="UF-schuim en spouwmuurisolatie" />
-        <ArtikelKaarten slugs={["uf-schuim-spouwmuurisolatie-risicos-alternatieven", "isde-subsidie-2027-wijzigingen"]} />
+        <ArtikelKaarten rustig slugs={["uf-schuim-spouwmuurisolatie-risicos-alternatieven", "isde-subsidie-2027-wijzigingen"]} />
       </section>
 
       <section id="veelgestelde-vragen" className={SECTIE}>

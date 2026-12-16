@@ -125,10 +125,10 @@ export function ThuisbatterijOfStekkerbatterij({ slug }: { slug: string }) {
     <EnergiestroomGrafiek />
     <p><strong>Indicatieve besparing: ongeveer € 131 per jaar.</strong> We rekenen met 729 kWh opgeslagen zonnestroom per jaar, 85% batterijrendement, een stroomprijs van € 0,271 per kWh en een gemiste terugleververgoeding van € 0,05 per kWh.</p>
     <p><strong>Berekening:</strong> 729 kWh × (85% × € 0,271 − € 0,05) = € 131.</p>
-    <p className="italic">Dit is een rekenvoorbeeld, geen gegarandeerde besparing. Vaste kosten zijn niet meegerekend.</p>
+    <p className="text-zinc-600">Dit is een rekenvoorbeeld, geen gegarandeerde besparing. Vaste kosten zijn niet meegerekend.</p>
 
     <ArtikelH3>Hoe gevoelig is de terugverdientijd?</ArtikelH3>
-    <p className="italic"><strong>Let op: dit is een rekenvoorbeeld, geen voorspelling.</strong> De werkelijke terugverdientijd hangt af van je energieverbruik, stroomtarieven en totale investering.</p>
+    <p className="text-zinc-600"><strong>Let op: dit is een rekenvoorbeeld, geen voorspelling.</strong> De werkelijke terugverdientijd hangt af van je energieverbruik, stroomtarieven en totale investering.</p>
     <Tabel
       bijschrift="Besparing en terugverdientijd in drie tariefscenario's"
       kop={["Aanname", "Ongunstig", "Referentie", "Gunstig"]}

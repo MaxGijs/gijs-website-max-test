@@ -19,7 +19,7 @@ export function ArtikelFoto({ src, alt, priority = false, overgang, onderschrift
   return (
     <figure className="mx-0 my-8">
       {overgang ? <FotoOvergang id={overgang}>{foto}</FotoOvergang> : foto}
-      {onderschrift && <figcaption className="mt-2 text-[13px] italic leading-relaxed text-zinc-500">{onderschrift}</figcaption>}
+      {onderschrift && <figcaption className="mt-2 text-[13px] leading-relaxed text-zinc-500">{onderschrift}</figcaption>}
     </figure>
   );
 }
@@ -80,7 +80,7 @@ export function ApaBron({ auteur, datum, titel, toevoeging, uitgever, geraadplee
 
 /** Bronregel onder een sectie, zoals in de PDF: cursief, kleiner. */
 export function Bron({ children }: { children: ReactNode }) {
-  return <p className="artikel-bron text-[15px] leading-[1.6] italic text-zinc-600">{children}</p>;
+  return <p className="artikel-bron text-[15px] leading-[1.6] text-zinc-600">{children}</p>;
 }
 
 /** Tabel in dezelfde opmaak als de overige kennisartikelen, met kolomkoppen voor schermlezers. */

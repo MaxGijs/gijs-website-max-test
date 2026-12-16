@@ -166,7 +166,7 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
             </tbody>
           </table>
         </div>
-        <figcaption className="mt-2 text-[13px] italic leading-relaxed text-zinc-500">
+        <figcaption className="mt-2 text-[13px] leading-relaxed text-zinc-500">
           Dit zijn rekenvoorbeelden op basis van de gemiddelde gasbesparing die de Rijksoverheid noemt. Het extra
           stroomverbruik en het gasverbruik voor warm water zijn niet meegenomen. De werkelijke besparing verschilt per woning.
         </figcaption>

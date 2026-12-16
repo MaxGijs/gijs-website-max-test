@@ -18,9 +18,11 @@ import { MeasureSectionNav } from "@/components/measures/MeasureSectionNav";
 import { GoogleScore } from "@/components/reviews/GoogleScore";
 import { GoogleReviewsSectie } from "@/components/reviews/GoogleReviewsSectie";
 import {
-  EYEBROW, SECTIE_BASE, LEAD, TEKST, WIT_BLOK, GRIJS_BLOK, HERO_H1, HERO_INTRO,
-  RASTER, RASTER_CEL, TEKSTLINK, H3_GROOT, KAARTKOP, KAARTTEKST, Kop,
+  SECTIE_BASE, LEAD, TEKST, GRIJS_BLOK, HERO_H1, HERO_INTRO,
+  RASTER, RASTER_CEL, TEKSTLINK, H3_GROOT, KAARTKOP, KAARTTEKST,
 } from "@/components/regio/regio-template-styles";
+// Rustige varianten zonder hover-lift, dezelfde als op de maatregelpagina's.
+import { EYEBROW, WIT_BLOK, Kop } from "@/components/measures/maatregel-stijl";
 import regioStyles from "@/components/regio/regio.module.css";
 
 export const metadata = pageMetadata("/contact");
@@ -38,7 +40,7 @@ const WHATSAPP_SCAN = WHATSAPP_NUMMER
   ? `https://wa.me/${WHATSAPP_NUMMER}?text=${encodeURIComponent("Ik wil graag een gratis energiescan plannen via de website van Gijs")}`
   : undefined;
 
-const KAART = "flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white p-6 sm:p-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-transparent hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]";
+const KAART = "flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white p-6 sm:p-8";
 const KAART_ICOON = "flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-tint)] text-[var(--accent-700)]";
 
 export default function Contact() {
@@ -126,7 +128,6 @@ export default function Contact() {
             zodat meteen duidelijk is wie je aan de lijn krijgt. */}
         <section id="bereiken" className={SECTIE + " mt-8 lg:mt-12"}>
           <Kop
-            eyebrow="Hoe bereik je ons?"
             titel="Zo kom je in contact met Gijs"
             lead="Kies wat jou het beste uitkomt. Je spreekt steeds dezelfde persoon, die je ook verder begeleidt."
           />
@@ -199,7 +200,6 @@ export default function Contact() {
         {/* De gratis energiescan: de concrete volgende stap vanaf deze pagina. */}
         <section id="energiescan" className={SECTIE}>
           <Kop
-            eyebrow="Energiescan"
             titel="Gratis energiescan aan huis"
             lead="Gratis en vrijblijvend, ter waarde van €349. Een adviseur komt langs, kijkt samen met je naar je woning en bespreekt wat er mogelijk is."
           />
@@ -233,7 +233,7 @@ export default function Contact() {
         />
 
         <section id="kantoor" className={SECTIE}>
-          <Kop eyebrow="Kantoor" titel="Hier vind je Gijs" />
+          <Kop titel="Hier vind je Gijs" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
             <div className={GRIJS_BLOK + " flex flex-col gap-5"}>
               <address className="not-italic">
@@ -273,7 +273,7 @@ export default function Contact() {
         </section>
 
         <section className={`scroll-mt-52 ${regioStyles.opkomen}`}>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between rounded-[var(--radius-xl)] bg-[var(--surface-tint)] px-6 py-7 sm:px-10 sm:py-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between rounded-[var(--radius-xl)] bg-[var(--surface-tint)] px-6 py-7 sm:px-10 sm:py-8">
             <p className="max-w-xl text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.6] text-zinc-700 [text-wrap:pretty]">
               Nog een vraag, of wil je gewoon even sparren over je woning? Bel ons, of vraag een gratis energiescan aan.
             </p>

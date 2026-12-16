@@ -115,7 +115,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createMetadata(
       "/maatregelen/vloerverwarming",
       "Vloerverwarming voor jouw woning | Gijs",
-      "Ontdek hoe vloerverwarming werkt, hoe de gietdekvloer en het opstartprotocol werken, en welke verdeler past bij je cv-ketel of warmtepomp.",
+      "Ontdek hoe vloerverwarming werkt, hoe de gietdekvloer en het opstartprotocol werken en welke verdeler past bij je cv-ketel of warmtepomp.",
       true,
       { path: "/images/maatregelen/vloerverwarming/vloerverwarming-hero.png", alt: "Een Gijs-installateur giet de dekvloer over de vloerverwarmingsleidingen" }
     );
@@ -126,7 +126,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // SEO-ronde 20-11-2026: de pagina stond op "Gevonden, momenteel niet geïndexeerd". Title op de
       // vervangingsintentie; de hybride-zoektermen (kosten, subsidie) horen bij /maatregelen/warmtepomp.
       "Cv-ketel vervangen: nieuwe hr-ketel laten plaatsen | Gijs",
-      "Is je cv-ketel aan vervanging toe? Gijs kijkt met je mee welke ketel past, of een hybride warmtepomp slimmer is, en regelt de plaatsing van A tot Z.",
+      "Is je cv-ketel aan vervanging toe? Gijs kijkt met je mee welke ketel past en of een hybride warmtepomp slimmer is. Daarna regelt Gijs de plaatsing van A tot Z.",
       true,
       { path: "/images/maatregelen/ketel/ketel-hero.png", alt: "Een installateur van Gijs sluit een nieuwe cv-ketel aan" }
     );

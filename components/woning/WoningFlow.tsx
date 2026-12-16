@@ -359,7 +359,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
       {/* Kicker, titel en basisuitleg staan server-side in app/woning/page.tsx, in de opmaak van de overige pagina's. */}
       <Stepper steps={[...SCAN_STAPPEN]} current={scan.step} className={styles.stepper} />
       <p className={styles.stapTeller}>Stap {scan.step + 1} van {SCAN_STAPPEN.length}</p>
-      {/* Stap 1: geen zichtbare kop "Jouw woning" (na "Stap 1 van 3" volgt direct "Gevonden! Is dit jouw
+      {/* Stap 1: geen zichtbare kop "Jouw woning" (na "Stap 1 van 3" volgt direct "Adres gevonden. Is dit jouw
           woning?"); de kop blijft wel voor schermlezers en als focuspunt bij het wisselen van stap. */}
       <h2 ref={heading} tabIndex={-1} className={scan.step === STAP.gegevens ? styles.heading : "sr-only"}>{scan.step === STAP.gegevens ? "Wat is al aan je woning gedaan?" : SCAN_STAPPEN[scan.step]}</h2>
 
@@ -734,7 +734,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                       )}
                       <Button type="submit" variant="primary" size="lg" loading={versturen} disabled={versturen} className={styles.aanvraagKnop}>{versturen ? "Bezig…" : "Bekijk wat het kost en oplevert"}</Button>
                       {status && <p role="alert" className="gijs-error">{status}</p>}
-                      <p className={styles.kleineNoot}>Je cijfers verschijnen direct hieronder. Vrijblijvend: Thom of Naud belt je kort om je vragen te beantwoorden, en een energiescan aan huis plan je alleen als je dat wilt. We gebruiken je gegevens alleen voor deze aanvraag; lees onze <a href="/avg-verklaring" target="_blank" rel="noopener noreferrer" className="underline">privacyverklaring</a>.</p>
+                      <p className={styles.kleineNoot}>Je cijfers verschijnen direct hieronder. Vrijblijvend: Thom of Naud belt je kort om je vragen te beantwoorden. Een energiescan aan huis plan je alleen als je dat wilt. We gebruiken je gegevens alleen voor deze aanvraag; lees onze <a href="/avg-verklaring" target="_blank" rel="noopener noreferrer" className="underline">privacyverklaring</a>.</p>
                       <details className={styles.optioneel}><summary>Bekijk alle gegevens van je aanvraag</summary><div className={styles.preview}>{message}</div></details>
                     </form>
                   )}

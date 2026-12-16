@@ -285,7 +285,7 @@ export function ZonnepanelenRekenhulp({ artikel }: { artikel: string }) {
       <div className="grid gap-4">
         <fieldset className="m-0 min-w-0 space-y-4 rounded-md border-0 bg-white p-4 sm:p-5">
           <legend className="sr-only">Jouw verbruik</legend>
-          <p aria-hidden className="!m-0 text-[13px] font-semibold uppercase tracking-[0.06em] text-zinc-500">Jouw verbruik</p>
+          <p aria-hidden className="!m-0 text-[14px] font-semibold text-zinc-500">Jouw verbruik</p>
           <KwhVeld label="Jaarlijks stroomverbruik" waarde={w.verbruik} onWaarde={n => zet("verbruik", n)} min={500} max={20000} />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Keuze label="Aantal bewoners" waarde={personen} opties={[1, 2, 3, 4, 5] as const} onWaarde={setPersonen} tekst={n => (n === 5 ? "5 of meer" : String(n))} />
@@ -301,7 +301,7 @@ export function ZonnepanelenRekenhulp({ artikel }: { artikel: string }) {
 
         <fieldset className="m-0 min-w-0 space-y-4 rounded-md border-0 bg-white p-4 sm:p-5">
           <legend className="sr-only">Jouw installatie en dak</legend>
-          <p aria-hidden className="!m-0 text-[13px] font-semibold uppercase tracking-[0.06em] text-zinc-500">Jouw installatie en dak</p>
+          <p aria-hidden className="!m-0 text-[14px] font-semibold text-zinc-500">Jouw installatie en dak</p>
           <Schuif label="Aantal zonnepanelen" waarde={w.aantal} min={1} max={30} stap={1} tekst={n => `${n} ${n === 1 ? "paneel" : "panelen"}`} onWaarde={n => zet("aantal", n)} />
           <Keuze label="Vermogen per paneel" waarde={w.wp} opties={[400, 420, 435, 450, 465, 480] as const} onWaarde={n => zet("wp", n)} tekst={v => `${v} Wp`} />
           <Keuze label="Dakrichting" waarde={w.richting} opties={DAKRICHTINGEN} onWaarde={v => zet("richting", v)} />
@@ -335,7 +335,7 @@ export function ZonnepanelenRekenhulp({ artikel }: { artikel: string }) {
           </ul>
         </div>
 
-        <p className="!mb-0 !mt-6 text-[13px] font-semibold uppercase tracking-[0.06em] text-zinc-500">Vergelijk met minder of meer panelen</p>
+        <p className="!mb-0 !mt-6 text-[14px] font-semibold text-zinc-500">Vergelijk met minder of meer panelen</p>
         <div className="-mx-1 mt-2 overflow-x-auto rounded-lg border border-black/[0.06] bg-white">
           <table className="w-full min-w-[520px] border-collapse text-[14px]">
             <caption className="sr-only">Vergelijking van de gekozen installatie met twee panelen minder en twee panelen meer</caption>

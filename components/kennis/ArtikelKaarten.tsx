@@ -9,13 +9,16 @@ import { KAARTKOP, KAARTTEKST, RASTER, RASTER_CEL } from "@/components/regio/reg
 // maatregelpagina's: foto boven, lichtgrijs vlak, titel, korte tekst, "Lees het artikel".
 // Nieuwste artikel eerst. Raster volgt het aantal (RASTER_CEL: geen half gevulde rijen); bij één
 // artikel wordt het één brede kaart met de foto links.
-const KAART = "h-full flex overflow-hidden rounded-[var(--radius-lg)] bg-[var(--grey-050)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]";
+const KAART_BASIS = "h-full flex overflow-hidden rounded-[var(--radius-lg)] bg-[var(--grey-050)]";
+// Regiopagina's houden de hover-lift (lopende metingen); kennis en maatregelen krijgen een rustige kleurwissel.
+const KAART_LIFT = KAART_BASIS + " transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]";
+const KAART_RUSTIG = KAART_BASIS + " transition-colors duration-200 ease-out group-hover:bg-[var(--grey-100)]";
 
 /** `breedLg`: alleen vanaf lg horizontaal (foto links), bijvoorbeeld de losse laatste kaart in een rij van vier. */
-export function Kaart({ a, breed, compact = false, breedLg = false }: { a: KennisArtikel; breed: boolean; compact?: boolean; breedLg?: boolean }) {
+export function Kaart({ a, breed, compact = false, breedLg = false, rustig = false }: { a: KennisArtikel; breed: boolean; compact?: boolean; breedLg?: boolean; rustig?: boolean }) {
   return (
     <Link href={kennisArtikelPad(a.slug)} transitionTypes={OVERGANG_TYPES} className="group no-underline block h-full">
-      <div className={KAART + (breed ? " flex-col md:flex-row" : breedLg ? " flex-col lg:flex-row" : " flex-col")}>
+      <div className={(rustig ? KAART_RUSTIG : KAART_LIFT) + (breed ? " flex-col md:flex-row" : breedLg ? " flex-col lg:flex-row" : " flex-col")}>
         {/* Foto en titel delen hun overgangsnaam met het artikel (lib/overgang.ts). */}
         {a.afbeelding && <FotoOvergang id={artikelOvergangId(a.slug)}>
           <div className={"relative w-full overflow-hidden " + (breed ? (compact ? "aspect-[16/9] md:aspect-auto md:w-[32%] md:min-h-[190px]" : "aspect-[4/3] md:aspect-auto md:w-[45%] md:min-h-[300px]") : breedLg ? "aspect-[16/9] lg:aspect-auto lg:w-[32%] lg:min-h-[200px]" : (compact ? "aspect-[16/9]" : "aspect-[4/3]"))}>
@@ -41,20 +44,21 @@ export function zichtbareArtikelen(slugs?: string[]) {
     .sort((x, y) => y.gepubliceerd.localeCompare(x.gepubliceerd));
 }
 
-/** `rij`: alle kaarten compact op één rij (vanaf lg), bijvoorbeeld vier artikelen onderaan een maatregelpagina. */
-export function ArtikelKaarten({ slugs, compact = false, rij = false }: { slugs?: string[]; compact?: boolean; rij?: boolean } = {}) {
+/** `rij`: alle kaarten compact op één rij (vanaf lg), bijvoorbeeld vier artikelen onderaan een maatregelpagina.
+ *  `rustig`: kleurwissel bij hover in plaats van de hover-lift die de regiopagina's gebruiken. */
+export function ArtikelKaarten({ slugs, compact = false, rij = false, rustig = false }: { slugs?: string[]; compact?: boolean; rij?: boolean; rustig?: boolean } = {}) {
   const artikelen = zichtbareArtikelen(slugs);
   const n = artikelen.length;
   if (rij) return (
     <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 list-none p-0 m-0">
-      {artikelen.map(a => <li key={a.slug}><Kaart a={a} breed={false} compact /></li>)}
+      {artikelen.map(a => <li key={a.slug}><Kaart a={a} breed={false} compact rustig={rustig} /></li>)}
     </ul>
   );
   return (
     <ul className={RASTER + " gap-4 lg:gap-5 list-none p-0 m-0"}>
       {artikelen.map((a, i) => (
         <li key={a.slug} className={RASTER_CEL(n, i)}>
-          <Kaart a={a} breed={n === 1} compact={compact} />
+          <Kaart a={a} breed={n === 1} compact={compact} rustig={rustig} />
         </li>
       ))}
     </ul>
