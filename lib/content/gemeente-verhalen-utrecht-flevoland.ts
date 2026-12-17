@@ -123,7 +123,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "amersfoort": {
-    seo: { title: "Woning verduurzamen in Amersfoort | Gijs", description: "Van middeleeuwse binnenstad tot Vathorst: in Amersfoort verschilt elk huis. Gijs geeft onafhankelijk advies met een gratis energiescan bij je thuis." },
+    seo: { title: "Woning verduurzamen in Amersfoort | Gijs", description: "Van middeleeuwse binnenstad tot Vathorst: in Amersfoort verschilt elk huis. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Amersfoort",
     h1: "Je woning verduurzamen in Amersfoort",
     intro: [
@@ -603,7 +603,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "ijsselstein": {
-    seo: { title: "Woning verduurzamen in IJsselstein | Gijs", description: "Van de beschermde binnenstad tot de wijken van na 1995: onafhankelijk advies over isoleren en verduurzamen van je woning in IJsselstein." },
+    seo: { title: "Woning verduurzamen in IJsselstein | Gijs", description: "Van de beschermde binnenstad tot de wijken van na 1995: Gijs helpt je in IJsselstein van isolatie tot en met subsidie." },
     kicker: "Gemeente IJsselstein",
     h1: "Je woning verduurzamen in IJsselstein",
     intro: [
@@ -837,7 +837,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "lopik": {
-    seo: { title: "Verduurzamen in Lopik en de Lopikerwaard | Gijs", description: "Lintdorpen, boerderijen en bijna de helft van de woningen van vóór 1975. Onafhankelijk advies over isoleren in Lopik, Benschop en Polsbroek." },
+    seo: { title: "Verduurzamen in Lopik en de Lopikerwaard | Gijs", description: "Lintdorpen, boerderijen en bijna de helft van de woningen van vóór 1975. Gijs helpt je in Lopik, Benschop en Polsbroek van isolatie tot en met subsidie." },
     kicker: "Gemeente Lopik",
     h1: "Je woning verduurzamen in Lopik",
     intro: [
@@ -883,7 +883,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "montfoort": {
-    seo: { title: "Duurzaam wonen in Montfoort | Gijs", description: "Montfoort, Linschoten en Willeskop: vooral eengezinswoningen van vóór 1995. Gratis energiescan en onafhankelijk advies over isoleren." },
+    seo: { title: "Duurzaam wonen in Montfoort | Gijs", description: "Montfoort, Linschoten en Willeskop: vooral eengezinswoningen van vóór 1995. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Montfoort",
     h1: "Je woning verduurzamen in Montfoort",
     intro: [
@@ -1082,7 +1082,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "oudewater": {
-    seo: { title: "Je huis in Oudewater verduurzamen | Gijs", description: "Bijna de helft van de woningen in Oudewater is van vóór 1975 en de stad telt 127 rijksmonumenten. Onafhankelijk advies over isoleren." },
+    seo: { title: "Je huis in Oudewater verduurzamen | Gijs", description: "Bijna de helft van de woningen in Oudewater is van vóór 1975 en de stad telt 127 rijksmonumenten. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Oudewater",
     h1: "Je huis verduurzamen in Oudewater",
     intro: [
@@ -1138,7 +1138,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "renswoude": {
-    seo: { title: "Woning verduurzamen in Renswoude | Gijs", description: "In Renswoude is 1 op de 5 woningen gebouwd sinds 2015, naast oudere huizen in de dorpskern. Onafhankelijk advies en een gratis energiescan." },
+    seo: { title: "Woning verduurzamen in Renswoude | Gijs", description: "In Renswoude is 1 op de 5 woningen gebouwd sinds 2015, naast oudere huizen in de dorpskern. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Renswoude",
     h1: "Je woning verduurzamen in Renswoude",
     intro: [
@@ -1184,7 +1184,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "rhenen": {
-    seo: { title: "Huis verduurzamen in Rhenen | Gijs", description: "Ruim de helft van de woningen in Rhenen is van vóór 1975, deels uit de wederopbouw na 1940. Onafhankelijk advies voor Rhenen, Elst en Achterberg." },
+    seo: { title: "Huis verduurzamen in Rhenen | Gijs", description: "Ruim de helft van de woningen in Rhenen is van vóór 1975, deels uit de wederopbouw na 1940. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Rhenen",
     h1: "Je huis verduurzamen in Rhenen",
     intro: [
@@ -1251,7 +1251,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
   },
   "de-ronde-venen": {
     naamDisplay: "de gemeente De Ronde Venen",
-    seo: { title: "Woning isoleren in De Ronde Venen | Gijs", description: "Wonen tussen polders en plassen, van Mijdrecht tot Abcoude. Gijs geeft onafhankelijk advies over je huis in De Ronde Venen met een gratis energiescan." },
+    seo: { title: "Woning isoleren in De Ronde Venen | Gijs", description: "Wonen tussen polders en plassen, van Mijdrecht tot Abcoude. Gijs helpt je in De Ronde Venen van isolatie tot en met subsidie." },
     kicker: "Gemeente De Ronde Venen",
     h1: "Je huis verduurzamen in De Ronde Venen",
     intro: [
@@ -1374,7 +1374,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
   },
   "stichtse-vecht": {
     naamDisplay: "de gemeente Stichtse Vecht",
-    seo: { title: "Isoleren in Stichtse Vecht: Maarssen tot Vreeland | Gijs", description: "De helft van de woningen in Stichtse Vecht is gebouwd tussen 1975 en 1995. Gijs geeft onafhankelijk advies over isoleren en verduurzamen." },
+    seo: { title: "Isoleren in Stichtse Vecht: Maarssen tot Vreeland | Gijs", description: "De helft van de woningen in Stichtse Vecht is gebouwd tussen 1975 en 1995. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Stichtse Vecht",
     h1: "Je woning verduurzamen in Stichtse Vecht",
     intro: [
@@ -1576,7 +1576,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
   },
   "utrechtse-heuvelrug": {
     naamDisplay: "de gemeente Utrechtse Heuvelrug",
-    seo: { title: "Woning isoleren op de Utrechtse Heuvelrug | Gijs", description: "Van Doorn tot Amerongen: op de Utrechtse Heuvelrug is ruim de helft van de woningen van vóór 1975. Onafhankelijk advies en een gratis energiescan." },
+    seo: { title: "Woning isoleren op de Utrechtse Heuvelrug | Gijs", description: "Van Doorn tot Amerongen: op de Utrechtse Heuvelrug is ruim de helft van de woningen van vóór 1975. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Utrechtse Heuvelrug",
     h1: "Je huis verduurzamen op de Utrechtse Heuvelrug",
     intro: [
@@ -1634,7 +1634,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "veenendaal": {
-    seo: { title: "Huis verduurzamen in Veenendaal | Gijs", description: "Veenendaal groeide van ruim 14.000 inwoners in 1950 naar ruim 66.000 in 2020. Onafhankelijk advies over isoleren, warmtepomp en zonnepanelen." },
+    seo: { title: "Huis verduurzamen in Veenendaal | Gijs", description: "Veenendaal groeide van ruim 14.000 inwoners in 1950 naar ruim 66.000 in 2020. Gijs helpt je met isolatie, warmtepomp en zonnepanelen, tot en met subsidie." },
     kicker: "Gemeente Veenendaal",
     h1: "Je woning verduurzamen in Veenendaal",
     intro: [
@@ -1787,7 +1787,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "wijk-bij-duurstede": {
-    seo: { title: "Isoleren in Wijk bij Duurstede, Cothen en Langbroek | Gijs", description: "In Wijk bij Duurstede is ruim 8 op de 10 woningen een eengezinswoning en heeft de helft zonnestroom. Onafhankelijk advies met een gratis energiescan." },
+    seo: { title: "Isoleren in Wijk bij Duurstede, Cothen en Langbroek | Gijs", description: "In Wijk bij Duurstede is ruim 8 op de 10 woningen een eengezinswoning en heeft de helft zonnestroom. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Wijk bij Duurstede",
     h1: "Je huis verduurzamen in Wijk bij Duurstede",
     intro: [
@@ -1844,7 +1844,7 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "woerden": {
-    seo: { title: "Woning verduurzamen in Woerden en omgeving | Gijs", description: "Woerden, Harmelen, Kamerik en Zegveld: woningen uit alle bouwperiodes, dus geen standaardadvies. Onafhankelijk advies en een gratis energiescan." },
+    seo: { title: "Woning verduurzamen in Woerden en omgeving | Gijs", description: "Woerden, Harmelen, Kamerik en Zegveld: woningen uit alle bouwperiodes, dus geen standaardoplossing. Gijs helpt je van isolatie tot en met subsidie." },
     kicker: "Gemeente Woerden",
     h1: "Je woning verduurzamen in Woerden",
     intro: [

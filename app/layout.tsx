@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: { index: SEO_INDEXABLE, follow: true },
   title: "Gijs | Groen in je straat",
-  description: "Woning verduurzamen met gratis en vrijblijvend persoonlijk advies van Gijs.",
+  description: "Woning verduurzamen met Gijs: van isolatie tot en met subsidie.",
   // Alleen gevuld als NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is ingesteld (zie lib/seo.ts) — anders
   // rendert Next.js hier simpelweg niets, precies zoals voorheen.
   ...(GOOGLE_SITE_VERIFICATION && { verification: { google: GOOGLE_SITE_VERIFICATION } }),

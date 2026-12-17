@@ -190,7 +190,7 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
         <Link href="/maatregelen/warmtepomp" className={TEKSTLINK}>warmtepompen voor bestaande woningen</Link> lees je meer over de mogelijkheden.
       </p>
       <Bron>
-        Bron: <ExterneLink href={RIJKSOVERHEID_2029}>Rijksoverheid – Slimme en hybride warmtepompen vanaf 2029 de nieuwe standaard</ExterneLink> (7 oktober 2026).
+        Bron: <ExterneLink href={RIJKSOVERHEID_2029}>Rijksoverheid: Slimme en hybride warmtepompen vanaf 2029 de nieuwe standaard</ExterneLink> (7 oktober 2026).
       </Bron>
 
       <ArtikelFoto src="/images/kennis/cv-ketel/radiator-bakstenen-muur.jpg" alt="Een radiator tegen een witgeverfde bakstenen muur" />

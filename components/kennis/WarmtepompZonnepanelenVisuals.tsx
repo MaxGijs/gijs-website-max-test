@@ -69,7 +69,7 @@ export function SeizoensGrafiek() {
           <path d={pad(WARMTEVRAAG)} fill="none" stroke="var(--gijs-donkergroen)" strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           <path d={pad(ZONNESTROOM)} fill="none" stroke={ZON} strokeWidth="3.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className="mt-2 grid grid-cols-12 text-center text-[11px] text-zinc-600 sm:text-[13px]" aria-hidden>
+        <div className="mt-2 grid grid-cols-12 text-center text-[12px] text-zinc-600 sm:text-[13px]" aria-hidden>
           {MAANDEN.map(m => <span key={m}>{m}</span>)}
         </div>
         <div className="mt-1 flex justify-between text-[12px] text-zinc-500 sm:text-[13px]" aria-hidden>

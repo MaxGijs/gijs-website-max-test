@@ -367,7 +367,7 @@ const TWENTE: Record<string, LokaleInhoud> = {
 
   "/regio/overijssel/enschede": {
     seo: {
-      title: "Woning isoleren in Enschede: advies per huis en wijk | Gijs",
+      title: "Woning isoleren in Enschede: van isolatie tot subsidie | Gijs",
       description: "Isoleren in Enschede? Lees waar je op let bij een eengezinswoning of appartement, hoe natuurvriendelijk isoleren werkt en hoe Gijs je op weg helpt.",
     },
     kicker: "Gemeente Enschede",
@@ -1937,7 +1937,7 @@ const RIJSSEN_HOLTEN: Record<string, LokaleInhoud> = {
   "/regio/overijssel/rijssen-holten/holten": {
     seo: {
       title: "Woning isoleren in Holten | Gijs",
-      description: "Isoleren in Holten, aan de voet van de Holterberg? Gijs helpt je met gratis advies, van energiescan aan huis tot uitvoering.",
+      description: "Isoleren in Holten, aan de voet van de Holterberg? Gijs helpt je van gratis energiescan aan huis tot en met subsidie.",
     },
     kicker: "Holten, gemeente Rijssen-Holten",
     h1: "Je woning isoleren in Holten",
@@ -2500,7 +2500,7 @@ const TWENTERAND: Record<string, LokaleInhoud> = {
   "/regio/overijssel/twenterand/vroomshoop": {
     seo: {
       title: "Woning isoleren in Vroomshoop | Gijs",
-      description: "Isoleren in Vroomshoop, ontstaan bij het Overijssels Kanaal? Gijs helpt je met gratis advies, van energiescan aan huis tot uitvoering.",
+      description: "Isoleren in Vroomshoop, ontstaan bij het Overijssels Kanaal? Gijs helpt je van gratis energiescan aan huis tot en met subsidie.",
     },
     kicker: "Vroomshoop, gemeente Twenterand",
     h1: "Je woning isoleren in Vroomshoop",

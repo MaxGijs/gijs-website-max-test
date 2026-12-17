@@ -232,7 +232,7 @@ export type GemeenteVerhaal = {
 const BORNE: GemeenteVerhaal = {
   seo: {
     title: "Isolatie, zonnepanelen of warmtepomp in Borne | Gijs",
-    description: "Isolatie, zonnepanelen of een warmtepomp in Borne, Zenderen of Hertme? Gijs adviseert onafhankelijk over spouwmuurisolatie en andere maatregelen, en begeleidt je van A tot Z.",
+    description: "Isolatie, zonnepanelen of een warmtepomp in Borne, Zenderen of Hertme? Gijs helpt je van spouwmuurisolatie tot en met subsidie.",
   },
   kicker: "Gemeente Borne",
   h1: "Isolatie, zonnepanelen of een warmtepomp in Borne?",
@@ -505,8 +505,8 @@ const HERTME: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 21 oktober 2026.
 const HENGELO: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Hengelo | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij spouwmuurisolatie of dakisolatie in Hengelo? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Hengelo | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij spouwmuurisolatie of dakisolatie in Hengelo? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Hengelo",
   h1: "Je woning isoleren en verduurzamen in Hengelo",
@@ -673,7 +673,7 @@ const HENGELO: GemeenteVerhaal = {
 const ENSCHEDE: GemeenteVerhaal = {
   seo: {
     title: "Dakisolatie en vloerisolatie in Enschede | Gijs",
-    description: "Op zoek naar dakisolatie of vloerisolatie in Enschede? Gijs adviseert onafhankelijk over alle isolatiemaatregelen en regelt de uitvoering door vakspecialisten. Gratis energiescan aan huis.",
+    description: "Op zoek naar dakisolatie of vloerisolatie in Enschede? Gijs regelt de isolatie tot en met de subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Enschede",
   h1: "Dakisolatie, vloerisolatie en meer in Enschede",
@@ -789,8 +789,8 @@ const ENSCHEDE: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 21 oktober 2026.
 const ALMELO: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Almelo | Advies & ontzorging – Gijs",
-    description: "Zoek je een isolatiebedrijf in Almelo? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Almelo | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je een isolatiebedrijf in Almelo? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Almelo",
   h1: "Je woning isoleren en verduurzamen in Almelo",
@@ -937,8 +937,8 @@ const ALMELO: GemeenteVerhaal = {
 const HOF_VAN_TWENTE: GemeenteVerhaal = {
   naamDisplay: "de gemeente Hof van Twente",
   seo: {
-    title: "Woning isoleren in Hof van Twente | Advies & ontzorging – Gijs",
-    description: "Isolatiebedrijf in Hof van Twente nodig? Gijs geeft onafhankelijk verduurzamingsadvies voor woningen in Goor, Delden, Markelo, Diepenheim, Bentelo en Hengevelde. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Hof van Twente | Van isolatie tot subsidie | Gijs",
+    description: "Isolatiebedrijf in Hof van Twente nodig? Gijs helpt je in Goor, Delden, Markelo, Diepenheim, Bentelo en Hengevelde van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Hof van Twente",
   h1: "Net zo groen worden als het Twickelse bos?",
@@ -1184,7 +1184,7 @@ const OLDENZAAL: GemeenteVerhaal = {
 const HELLENDOORN: GemeenteVerhaal = {
   seo: {
     title: "Woning isoleren en verduurzamen in Hellendoorn | Gijs",
-    description: "Op zoek naar een isolatiebedrijf in Hellendoorn of Nijverdal? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    description: "Op zoek naar een isolatiebedrijf in Hellendoorn of Nijverdal? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Hellendoorn",
   h1: "Je woning verduurzamen in Hellendoorn",
@@ -1301,8 +1301,8 @@ const HELLENDOORN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 21 oktober 2026.
 const RIJSSEN_HOLTEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Rijssen-Holten | Advies & ontzorging – Gijs",
-    description: "Op zoek naar een isolatiebedrijf in Rijssen of Holten? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z, met oog voor beschermde dieren bij isolatie. Gratis energiescan.",
+    title: "Woning isoleren in Rijssen-Holten | Van isolatie tot subsidie | Gijs",
+    description: "Op zoek naar een isolatiebedrijf in Rijssen of Holten? Gijs helpt je van isolatie tot en met subsidie, met oog voor beschermde dieren. Gratis energiescan.",
   },
   kicker: "Gemeente Rijssen-Holten",
   h1: "Je woning isoleren en verduurzamen in Rijssen-Holten",
@@ -2252,8 +2252,8 @@ const GOOR: GemeenteVerhaal = {
 
 const DELDEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Delden | Advies & ontzorging – Gijs",
-    description: "Je woning isoleren in Delden? Gijs geeft onafhankelijk verduurzamingsadvies voor dit historische stadje in de gemeente Hof van Twente en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Delden | Van isolatie tot subsidie | Gijs",
+    description: "Je woning isoleren in Delden? Gijs helpt je in dit historische stadje in de gemeente Hof van Twente van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Stadje in gemeente Hof van Twente",
   h1: "Je woning isoleren en verduurzamen in Delden",
@@ -2686,8 +2686,8 @@ const HENGEVELDE: GemeenteVerhaal = {
 
 const NIJVERDAL: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Nijverdal | Advies & ontzorging – Gijs",
-    description: "Je woning isoleren in Nijverdal, de grootste kern van gemeente Hellendoorn? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Nijverdal | Van isolatie tot subsidie | Gijs",
+    description: "Je woning isoleren in Nijverdal, de grootste kern van gemeente Hellendoorn? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Kern in gemeente Hellendoorn",
   h1: "Je woning isoleren en verduurzamen in Nijverdal",
@@ -2981,8 +2981,8 @@ const HAARLE: GemeenteVerhaal = {
 
 const RIJSSEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Rijssen | Advies & ontzorging – Gijs",
-    description: "Op zoek naar een isolatiebedrijf in Rijssen? Gijs geeft onafhankelijk verduurzamingsadvies voor de grootste kern van Rijssen-Holten en begeleidt je van A tot Z. Gratis energiescan.",
+    title: "Woning isoleren in Rijssen | Van isolatie tot subsidie | Gijs",
+    description: "Op zoek naar een isolatiebedrijf in Rijssen? Gijs helpt je in de grootste kern van Rijssen-Holten van isolatie tot en met subsidie. Gratis energiescan.",
   },
   kicker: "Kern in gemeente Rijssen-Holten",
   h1: "Je woning isoleren en verduurzamen in Rijssen",
@@ -3061,8 +3061,8 @@ const RIJSSEN: GemeenteVerhaal = {
 
 const HOLTEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Holten | Advies & ontzorging – Gijs",
-    description: "Op zoek naar een isolatiebedrijf in Holten? Gijs geeft onafhankelijk verduurzamingsadvies over isolatie en zonnepanelen voor dit dorp aan de Holterberg, en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Holten | Van isolatie tot subsidie | Gijs",
+    description: "Op zoek naar een isolatiebedrijf in Holten? Gijs helpt je in dit dorp aan de Holterberg van isolatie tot en met subsidie.",
   },
   kicker: "Kern in gemeente Rijssen-Holten",
   h1: "Je woning isoleren en verduurzamen in Holten",
@@ -3148,8 +3148,8 @@ const HOLTEN: GemeenteVerhaal = {
 
 const VRIEZENVEEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Vriezenveen | Advies & ontzorging – Gijs",
-    description: "Je woning isoleren in Vriezenveen, de grootste kern van gemeente Twenterand? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Vriezenveen | Van isolatie tot subsidie | Gijs",
+    description: "Je woning isoleren in Vriezenveen, de grootste kern van gemeente Twenterand? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Kern in gemeente Twenterand",
   h1: "Je woning isoleren en verduurzamen in Vriezenveen",
@@ -3237,8 +3237,8 @@ const VRIEZENVEEN: GemeenteVerhaal = {
 
 const VROOMSHOOP: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Vroomshoop | Advies & ontzorging – Gijs",
-    description: "Je woning isoleren in Vroomshoop, het veenkoloniale dorp in gemeente Twenterand? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Vroomshoop | Van isolatie tot subsidie | Gijs",
+    description: "Je woning isoleren in Vroomshoop, het veenkoloniale dorp in gemeente Twenterand? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Dorp in gemeente Twenterand",
   h1: "Je woning isoleren en verduurzamen in Vroomshoop",
@@ -4310,8 +4310,8 @@ const HAERST: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 23 oktober 2026.
 const WIERDEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Wierden | Advies & ontzorging – Gijs",
-    description: "Zoek je een isolatiebedrijf in Wierden of Enter? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Wierden | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je een isolatiebedrijf in Wierden of Enter? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Wierden",
   h1: "Je woning isoleren en verduurzamen in Wierden",
@@ -4414,8 +4414,8 @@ const WIERDEN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 23 oktober 2026.
 const TUBBERGEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Tubbergen | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Tubbergen, Albergen of een ander dorp? Gijs geeft onafhankelijk advies en begeleidt je van A tot Z. Gratis energiescan.",
+    title: "Woning isoleren in Tubbergen | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Tubbergen, Albergen of een ander dorp? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan.",
   },
   kicker: "Gemeente Tubbergen",
   h1: "Je woning isoleren en verduurzamen in Tubbergen",
@@ -4548,8 +4548,8 @@ const TUBBERGEN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 23 oktober 2026.
 const DINKELLAND: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Dinkelland | Advies & ontzorging – Gijs",
-    description: "Je woning isoleren in Dinkelland, Ootmarsum of Denekamp? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Dinkelland | Van isolatie tot subsidie | Gijs",
+    description: "Je woning isoleren in Dinkelland, Ootmarsum of Denekamp? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Dinkelland",
   h1: "Je woning isoleren en verduurzamen in Dinkelland",
@@ -4683,8 +4683,8 @@ const DINKELLAND: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 23 oktober 2026.
 const HAAKSBERGEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Haaksbergen | Advies & ontzorging – Gijs",
-    description: "Zoek je een isolatiebedrijf in Haaksbergen, Buurse of Sint Isidorushoeve? Gijs geeft onafhankelijk advies en begeleidt je van A tot Z. Gratis energiescan.",
+    title: "Woning isoleren in Haaksbergen | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je een isolatiebedrijf in Haaksbergen, Buurse of Sint Isidorushoeve? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan.",
   },
   kicker: "Gemeente Haaksbergen",
   h1: "Je woning isoleren en verduurzamen in Haaksbergen",
@@ -4797,8 +4797,8 @@ const HAAKSBERGEN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 23 oktober 2026.
 const LOSSER: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Losser | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Losser, De Lutte of Overdinkel? Gijs geeft onafhankelijk advies en begeleidt je van A tot Z. Gratis energiescan.",
+    title: "Woning isoleren in Losser | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Losser, De Lutte of Overdinkel? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan.",
   },
   kicker: "Gemeente Losser",
   h1: "Je woning isoleren en verduurzamen in Losser",
@@ -4914,8 +4914,8 @@ const LOSSER: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const DALFSEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Dalfsen | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Dalfsen, Nieuwleusen of Lemelerveld? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Dalfsen | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Dalfsen, Nieuwleusen of Lemelerveld? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Dalfsen",
   h1: "Je woning isoleren en verduurzamen in Dalfsen",
@@ -5006,8 +5006,8 @@ const DALFSEN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const DEVENTER: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Deventer | Advies & ontzorging – Gijs",
-    description: "Wil je je woning isoleren in Deventer of Bathmen? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z. Gratis energiescan aan huis.",
+    title: "Woning isoleren in Deventer | Van isolatie tot subsidie | Gijs",
+    description: "Wil je je woning isoleren in Deventer of Bathmen? Gijs helpt je van isolatie tot en met subsidie. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Deventer",
   h1: "Je woning isoleren en verduurzamen in Deventer",
@@ -5149,8 +5149,8 @@ const DEVENTER: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const HARDENBERG: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Hardenberg | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Hardenberg of Dedemsvaart? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Hardenberg | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Hardenberg of Dedemsvaart? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Hardenberg",
   h1: "Je woning isoleren en verduurzamen in Hardenberg",
@@ -5305,8 +5305,8 @@ const HARDENBERG: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const KAMPEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Kampen | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Kampen of IJsselmuiden? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Kampen | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Kampen of IJsselmuiden? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Kampen",
   h1: "Je woning isoleren en verduurzamen in Kampen",
@@ -5428,8 +5428,8 @@ const KAMPEN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const OLST_WIJHE: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Olst-Wijhe | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Olst, Wijhe of Wesepe? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Olst-Wijhe | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Olst, Wijhe of Wesepe? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Olst-Wijhe",
   h1: "Je woning isoleren en verduurzamen in Olst-Wijhe",
@@ -5548,8 +5548,8 @@ const OLST_WIJHE: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const OMMEN: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Ommen | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Ommen of Vilsteren? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Ommen | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Ommen of Vilsteren? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Ommen",
   h1: "Je woning isoleren en verduurzamen in Ommen",
@@ -5743,8 +5743,8 @@ const OMMEN: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const RAALTE: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Raalte | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Raalte of Heino? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Raalte | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Raalte of Heino? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Raalte",
   h1: "Je woning isoleren en verduurzamen in Raalte",
@@ -5877,8 +5877,8 @@ const RAALTE: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const STAPHORST: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Staphorst | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Staphorst of Rouveen? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Staphorst | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Staphorst of Rouveen? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Staphorst",
   h1: "Je woning isoleren en verduurzamen in Staphorst",
@@ -5983,8 +5983,8 @@ const STAPHORST: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const STEENWIJKERLAND: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Steenwijkerland | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Steenwijk, Giethoorn of Vollenhove? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Steenwijkerland | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Steenwijk, Giethoorn of Vollenhove? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Steenwijkerland",
   h1: "Je woning isoleren en verduurzamen in Steenwijkerland",
@@ -6154,8 +6154,8 @@ const STEENWIJKERLAND: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const ZWARTEWATERLAND: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Zwartewaterland | Advies & ontzorging – Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Hasselt, Genemuiden of Zwartsluis? Gijs geeft onafhankelijk verduurzamingsadvies en begeleidt je van A tot Z.",
+    title: "Woning isoleren in Zwartewaterland | Van isolatie tot subsidie | Gijs",
+    description: "Zoek je hulp bij het isoleren van je woning in Hasselt, Genemuiden of Zwartsluis? Gijs helpt je van isolatie tot en met subsidie.",
   },
   kicker: "Gemeente Zwartewaterland",
   h1: "Je woning isoleren en verduurzamen in Zwartewaterland",
@@ -6285,7 +6285,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   aalten: {
     seo: {
       title: "Woning isoleren in Aalten | Gijs",
-      description: "Wil je je woning isoleren in Aalten? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 11.976 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Aalten? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 11.976 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Aalten",
     h1: "Woning isoleren in Aalten",
@@ -6343,7 +6343,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   apeldoorn: {
     seo: {
       title: "Isoleren en verduurzamen in Apeldoorn | Gijs",
-      description: "Wil je je woning isoleren in Apeldoorn? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 73.244 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Apeldoorn? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 73.244 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Apeldoorn",
     h1: "Isoleren en verduurzamen in Apeldoorn",
@@ -6509,7 +6509,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   barneveld: {
     seo: {
       title: "Woning isoleren in Barneveld | Gijs",
-      description: "Wil je je woning isoleren in Barneveld? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 22.799 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Barneveld? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 22.799 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Barneveld",
     h1: "Woning isoleren in Barneveld",
@@ -6572,7 +6572,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   "berg-en-dal": {
     seo: {
       title: "Isoleren in Berg en Dal | Gijs",
-      description: "Wil je je woning isoleren in Berg en Dal? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 15.802 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Berg en Dal? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 15.802 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Berg en Dal",
     h1: "Isoleren in Berg en Dal",
@@ -6637,7 +6637,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   berkelland: {
     seo: {
       title: "Woning isoleren in Berkelland | Gijs",
-      description: "Wil je je woning isoleren in Berkelland? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 19.525 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Berkelland? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 19.525 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Berkelland",
     h1: "Woning isoleren in Berkelland",
@@ -6696,7 +6696,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   beuningen: {
     seo: {
       title: "Verduurzamen in Beuningen | Gijs",
-      description: "Wil je je woning isoleren in Beuningen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 11.137 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Beuningen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 11.137 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Beuningen",
     h1: "Verduurzamen in Beuningen",
@@ -6754,7 +6754,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   bronckhorst: {
     seo: {
       title: "Woning isoleren in Bronckhorst | Gijs",
-      description: "Wil je je woning isoleren in Bronckhorst? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 16.198 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Bronckhorst? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 16.198 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Bronckhorst",
     h1: "Woning isoleren in Bronckhorst",
@@ -6813,7 +6813,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   brummen: {
     seo: {
       title: "Woning verduurzamen in Brummen | Gijs",
-      description: "Wil je je woning isoleren in Brummen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 9.348 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Brummen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 9.348 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Brummen",
     h1: "Woning verduurzamen in Brummen",
@@ -6873,7 +6873,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   buren: {
     seo: {
       title: "Isoleren in de gemeente Buren | Gijs",
-      description: "Wil je je woning isoleren in Buren? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 10.829 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Buren? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 10.829 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Buren",
     h1: "Isoleren in de gemeente Buren",
@@ -6941,7 +6941,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   culemborg: {
     seo: {
       title: "Verduurzamen in Culemborg | Gijs",
-      description: "Wil je je woning isoleren in Culemborg? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 12.530 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Culemborg? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 12.530 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Culemborg",
     h1: "Verduurzamen in Culemborg",
@@ -6998,7 +6998,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   doesburg: {
     seo: {
       title: "Woning isoleren in Doesburg | Gijs",
-      description: "Wil je je woning isoleren in Doesburg? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 5.293 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Doesburg? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 5.293 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Doesburg",
     h1: "Woning isoleren in Doesburg",
@@ -7053,7 +7053,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   doetinchem: {
     seo: {
       title: "Isoleren en verduurzamen in Doetinchem | Gijs",
-      description: "Wil je je woning isoleren in Doetinchem? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 26.129 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Doetinchem? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 26.129 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Doetinchem",
     h1: "Isoleren en verduurzamen in Doetinchem",
@@ -7143,7 +7143,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   druten: {
     seo: {
       title: "Woning verduurzamen in Druten | Gijs",
-      description: "Wil je je woning isoleren in Druten? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 8.126 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Druten? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 8.126 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Druten",
     h1: "Woning verduurzamen in Druten",
@@ -7202,7 +7202,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   duiven: {
     seo: {
       title: "Isoleren in Duiven | Gijs",
-      description: "Wil je je woning isoleren in Duiven? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 10.743 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Duiven? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 10.743 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Duiven",
     h1: "Isoleren in Duiven",
@@ -7260,7 +7260,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   ede: {
     seo: {
       title: "Je woning isoleren in Ede | Gijs",
-      description: "Wil je je woning isoleren in Ede? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 49.152 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Ede? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 49.152 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Ede",
     h1: "Je woning isoleren in Ede",
@@ -7326,7 +7326,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   elburg: {
     seo: {
       title: "Woning verduurzamen in Elburg | Gijs",
-      description: "Wil je je woning isoleren in Elburg? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 9.356 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Elburg? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 9.356 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Elburg",
     h1: "Woning verduurzamen in Elburg",
@@ -7383,7 +7383,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   epe: {
     seo: {
       title: "Isoleren in Epe | Gijs",
-      description: "Wil je je woning isoleren in Epe? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 14.586 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Epe? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 14.586 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Epe",
     h1: "Isoleren in Epe",
@@ -7441,7 +7441,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   ermelo: {
     seo: {
       title: "Woning verduurzamen in Ermelo | Gijs",
-      description: "Wil je je woning isoleren in Ermelo? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 11.156 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Ermelo? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 11.156 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Ermelo",
     h1: "Woning verduurzamen in Ermelo",
@@ -7497,7 +7497,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   harderwijk: {
     seo: {
       title: "Isoleren en verduurzamen in Harderwijk | Gijs",
-      description: "Wil je je woning isoleren in Harderwijk? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 19.942 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Harderwijk? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 19.942 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Harderwijk",
     h1: "Isoleren en verduurzamen in Harderwijk",
@@ -7563,7 +7563,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   hattem: {
     seo: {
       title: "Woning isoleren in Hattem | Gijs",
-      description: "Wil je je woning isoleren in Hattem? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 5.298 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Hattem? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 5.298 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Hattem",
     h1: "Woning isoleren in Hattem",
@@ -7619,7 +7619,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   heerde: {
     seo: {
       title: "Woning verduurzamen in Heerde | Gijs",
-      description: "Wil je je woning isoleren in Heerde? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 7.924 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Heerde? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 7.924 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Heerde",
     h1: "Woning verduurzamen in Heerde",
@@ -7675,7 +7675,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   heumen: {
     seo: {
       title: "Isoleren in Heumen | Gijs",
-      description: "Wil je je woning isoleren in Heumen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 7.206 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Heumen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 7.206 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Heumen",
     h1: "Isoleren in Heumen",
@@ -7732,7 +7732,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     naamDisplay: "de gemeente Lingewaard",
     seo: {
       title: "Woning isoleren in Lingewaard | Gijs",
-      description: "Wil je je woning isoleren in Lingewaard? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 19.872 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Lingewaard? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 19.872 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Lingewaard",
     h1: "Woning isoleren in Lingewaard",
@@ -7791,7 +7791,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   lochem: {
     seo: {
       title: "Verduurzamen in Lochem | Gijs",
-      description: "Wil je je woning isoleren in Lochem? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 15.096 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Lochem? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 15.096 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Lochem",
     h1: "Verduurzamen in Lochem",
@@ -7851,7 +7851,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   maasdriel: {
     seo: {
       title: "Woning isoleren in Maasdriel | Gijs",
-      description: "Wil je je woning isoleren in Maasdriel? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 10.115 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Maasdriel? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 10.115 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Maasdriel",
     h1: "Woning isoleren in Maasdriel",
@@ -7911,7 +7911,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     naamDisplay: "de gemeente Montferland",
     seo: {
       title: "Woning verduurzamen in Montferland | Gijs",
-      description: "Wil je je woning isoleren in Montferland? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 15.917 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Montferland? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 15.917 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Montferland",
     h1: "Woning verduurzamen in Montferland",
@@ -7969,7 +7969,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     naamDisplay: "de gemeente Neder-Betuwe",
     seo: {
       title: "Isoleren in Neder-Betuwe | Gijs",
-      description: "Wil je je woning isoleren in Neder-Betuwe? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 8.867 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Neder-Betuwe? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 8.867 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Neder-Betuwe",
     h1: "Isoleren in Neder-Betuwe",
@@ -8026,7 +8026,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   nijkerk: {
     seo: {
       title: "Woning isoleren in Nijkerk | Gijs",
-      description: "Wil je je woning isoleren in Nijkerk? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 17.321 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Nijkerk? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 17.321 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Nijkerk",
     h1: "Woning isoleren in Nijkerk",
@@ -8084,8 +8084,8 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   nijmegen: {
     seo: {
-      title: "Woning isoleren in Nijmegen | Subsidie & advies – Gijs",
-      description: "Wil je je woning isoleren in Nijmegen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk welke subsidies er nu in Nijmegen gelden.",
+      title: "Woning isoleren in Nijmegen | Van isolatie tot subsidie | Gijs",
+      description: "Wil je je woning isoleren in Nijmegen? Gijs helpt je van isolatie tot en met subsidie. Bekijk welke subsidies er nu in Nijmegen gelden.",
     },
     kicker: "Gemeente Nijmegen",
     h1: "Je woning isoleren en verduurzamen in Nijmegen",
@@ -8180,7 +8180,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   nunspeet: {
     seo: {
       title: "Woning isoleren in Nunspeet | Gijs",
-      description: "Wil je je woning isoleren in Nunspeet? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 10.957 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Nunspeet? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 10.957 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Nunspeet",
     h1: "Woning isoleren in Nunspeet",
@@ -8236,7 +8236,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   oldebroek: {
     seo: {
       title: "Woning verduurzamen in Oldebroek | Gijs",
-      description: "Wil je je woning isoleren in Oldebroek? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 9.318 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Oldebroek? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 9.318 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Oldebroek",
     h1: "Woning verduurzamen in Oldebroek",
@@ -8293,7 +8293,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   "oost-gelre": {
     seo: {
       title: "Isoleren in Oost Gelre | Gijs",
-      description: "Wil je je woning isoleren in Oost Gelre? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 12.910 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Oost Gelre? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 12.910 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Oost Gelre",
     h1: "Isoleren in Oost Gelre",
@@ -8354,7 +8354,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   "oude-ijsselstreek": {
     seo: {
       title: "Woning isoleren in Oude IJsselstreek | Gijs",
-      description: "Wil je je woning isoleren in Oude IJsselstreek? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 17.401 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Oude IJsselstreek? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 17.401 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Oude IJsselstreek",
     h1: "Woning isoleren in Oude IJsselstreek",
@@ -8413,7 +8413,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     naamDisplay: "de gemeente Overbetuwe",
     seo: {
       title: "Isoleren in Overbetuwe | Gijs",
-      description: "Wil je je woning isoleren in Overbetuwe? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 19.947 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Overbetuwe? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 19.947 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Overbetuwe",
     h1: "Isoleren in Overbetuwe",
@@ -8479,7 +8479,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   putten: {
     seo: {
       title: "Woning verduurzamen in Putten | Gijs",
-      description: "Wil je je woning isoleren in Putten? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 9.727 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Putten? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 9.727 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Putten",
     h1: "Woning verduurzamen in Putten",
@@ -8535,7 +8535,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   renkum: {
     seo: {
       title: "Woning isoleren in Renkum | Gijs",
-      description: "Wil je je woning isoleren in Renkum? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 14.985 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Renkum? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 14.985 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Renkum",
     h1: "Woning isoleren in Renkum",
@@ -8600,7 +8600,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   rheden: {
     seo: {
       title: "Verduurzamen in Rheden | Gijs",
-      description: "Wil je je woning isoleren in Rheden? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 21.212 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Rheden? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 21.212 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Rheden",
     h1: "Verduurzamen in Rheden",
@@ -8657,7 +8657,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   rozendaal: {
     seo: {
       title: "Woning isoleren in Rozendaal | Gijs",
-      description: "Wil je je woning isoleren in Rozendaal? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 688 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Rozendaal? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 688 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Rozendaal",
     h1: "Woning isoleren in Rozendaal",
@@ -8712,7 +8712,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   scherpenzeel: {
     seo: {
       title: "Woning verduurzamen in Scherpenzeel | Gijs",
-      description: "Wil je je woning isoleren in Scherpenzeel? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 4.002 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Scherpenzeel? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 4.002 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Scherpenzeel",
     h1: "Woning verduurzamen in Scherpenzeel",
@@ -8767,7 +8767,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   tiel: {
     seo: {
       title: "Isoleren en verduurzamen in Tiel | Gijs",
-      description: "Wil je je woning isoleren in Tiel? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 18.080 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Tiel? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 18.080 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Tiel",
     h1: "Isoleren en verduurzamen in Tiel",
@@ -8825,7 +8825,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   voorst: {
     seo: {
       title: "Woning isoleren in Voorst | Gijs",
-      description: "Wil je je woning isoleren in Voorst? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 10.641 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Voorst? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 10.641 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Voorst",
     h1: "Woning isoleren in Voorst",
@@ -8883,7 +8883,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   wageningen: {
     seo: {
       title: "Woning verduurzamen in Wageningen | Gijs",
-      description: "Wil je je woning isoleren in Wageningen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 17.721 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Wageningen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 17.721 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Wageningen",
     h1: "Woning verduurzamen in Wageningen",
@@ -8950,7 +8950,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     naamDisplay: "de gemeente West Betuwe",
     seo: {
       title: "Isoleren in West Betuwe | Gijs",
-      description: "Wil je je woning isoleren in West Betuwe? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 20.875 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in West Betuwe? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 20.875 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente West Betuwe",
     h1: "Isoleren in West Betuwe",
@@ -9016,7 +9016,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   "west-maas-en-waal": {
     seo: {
       title: "Woning verduurzamen in West Maas en Waal | Gijs",
-      description: "Wil je je woning isoleren in West Maas en Waal? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 8.222 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in West Maas en Waal? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 8.222 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente West Maas en Waal",
     h1: "Woning verduurzamen in West Maas en Waal",
@@ -9078,7 +9078,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   westervoort: {
     seo: {
       title: "Woning isoleren in Westervoort | Gijs",
-      description: "Wil je je woning isoleren in Westervoort? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 6.723 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Westervoort? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 6.723 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Westervoort",
     h1: "Woning isoleren in Westervoort",
@@ -9133,7 +9133,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   wijchen: {
     seo: {
       title: "Isoleren en verduurzamen in Wijchen | Gijs",
-      description: "Wil je je woning isoleren in Wijchen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 18.023 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Wijchen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 18.023 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Wijchen",
     h1: "Isoleren en verduurzamen in Wijchen",
@@ -9282,7 +9282,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     seo: {
       title: "Woning verduurzamen in Winterswijk | Gijs",
-      description: "Wil je je woning isoleren in Winterswijk? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 13.515 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Winterswijk? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 13.515 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Winterswijk",
     h1: "Verduurzamen in Winterswijk, met oog voor jouw woning",
@@ -9333,7 +9333,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   zaltbommel: {
     seo: {
       title: "Woning isoleren in Zaltbommel | Gijs",
-      description: "Wil je je woning isoleren in Zaltbommel? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 11.623 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Zaltbommel? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 11.623 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Zaltbommel",
     h1: "Woning isoleren in Zaltbommel",
@@ -9402,7 +9402,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   zevenaar: {
     seo: {
       title: "Isoleren in Zevenaar | Gijs",
-      description: "Wil je je woning isoleren in Zevenaar? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 19.970 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Zevenaar? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 19.970 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Zevenaar",
     h1: "Isoleren in Zevenaar",
@@ -9487,7 +9487,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   zutphen: {
     seo: {
       title: "Je woning verduurzamen in Zutphen | Gijs",
-      description: "Wil je je woning isoleren in Zutphen? Gijs geeft onafhankelijk advies over spouwmuurisolatie, dakisolatie en zonnepanelen. Bekijk de 22.267 woningen en welke subsidies gelden.",
+      description: "Wil je je woning isoleren in Zutphen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 22.267 woningen en welke subsidies gelden.",
     },
     kicker: "Gemeente Zutphen",
     h1: "Je woning verduurzamen in Zutphen",

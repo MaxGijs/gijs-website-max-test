@@ -85,7 +85,7 @@ export function ZonnepanelenZonderSaldering({ slug }: { slug: string }) {
         verklaren de huidige krimp niet rechtstreeks, maar laten wel zien welke afwegingen woningeigenaren maken.
       </p>
       <Bron>
-        Bronnen: <ExterneLink href={CBS_TABEL}>CBS StatLine 85005NED</ExterneLink>, <ExterneLink href={RVO_NIEUWS}>RVO – Zonne-energie groeide in 2025 opnieuw minder hard</ExterneLink> en <ExterneLink href={CBS_2023}>CBS – Duurzaam wonen (2023)</ExterneLink>.
+        Bronnen: <ExterneLink href={CBS_TABEL}>CBS StatLine 85005NED</ExterneLink>, <ExterneLink href={RVO_NIEUWS}>RVO: Zonne-energie groeide in 2025 opnieuw minder hard</ExterneLink> en <ExterneLink href={CBS_2023}>CBS: Duurzaam wonen (2023)</ExterneLink>.
       </Bron>
 
       <ArtikelH2 id="blijven-interessant">Waarom blijven zonnepanelen toch interessant?</ArtikelH2>
@@ -127,8 +127,8 @@ export function ZonnepanelenZonderSaldering({ slug }: { slug: string }) {
         woning even gunstig. Maar zonnepanelen kunnen ook zonder salderen financieel voordeel opleveren.
       </p>
       <Bron>
-        Bronnen: <ExterneLink href={RVO_MONITOR}>RVO – Monitor Zon-PV 2025</ExterneLink> en{" "}
-        <ExterneLink href={MILIEU_CENTRAAL}>Milieu Centraal – Kosten en opbrengst zonnepanelen</ExterneLink>.
+        Bronnen: <ExterneLink href={RVO_MONITOR}>RVO: Monitor Zon-PV 2025</ExterneLink> en{" "}
+        <ExterneLink href={MILIEU_CENTRAAL}>Milieu Centraal: Kosten en opbrengst zonnepanelen</ExterneLink>.
       </Bron>
 
       <ArtikelCtaTussen slug={slug} titel="Lonen zonnepanelen zonder salderen nog op jouw dak?" />
