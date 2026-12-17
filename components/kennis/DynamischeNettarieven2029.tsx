@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
 import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
-import { ArtikelH2, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
+import { ArtikelH2, ExterneLink, Tabel as ArtikelTabel } from "@/components/kennis/ArtikelOpmaak";
 import { NettariefGrafiek } from "@/components/kennis/NettariefGrafiek";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
@@ -24,32 +24,8 @@ const FAQ: FAQItem[] = [
   },
 ];
 
-/** Responsieve tabel: scrolt horizontaal op smalle schermen. `rechts` = kolommen met bedragen. */
-function Tabel({ kop, rijen, rechts = [], minBreedte = 480 }: { kop: ReactNode[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number }) {
-  const uitlijning = (i: number) => (rechts.includes(i) ? "text-right tabular-nums" : "text-left");
-  return (
-    <div className="-mx-1 my-6 overflow-x-auto">
-      <table className="w-full border-collapse text-[15px] leading-[1.55]" style={{ minWidth: minBreedte }}>
-        <thead>
-          <tr className="bg-[var(--gijs-donkergroen)] text-white">
-            {kop.map((k, i) => (
-              <th key={i} className={`px-4 py-3 font-semibold ${uitlijning(i)} ${i === 0 ? "rounded-tl-lg" : ""} ${i === kop.length - 1 ? "rounded-tr-lg" : ""}`}>{k}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rijen.map((rij, r) => (
-            <tr key={r} className={r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"}>
-              {rij.map((cel, i) => (
-                <td key={i} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)}`}>{cel}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+// Gedeelde artikeltabel (stapelt op de telefoon); hier met een bredere minimale breedte vanaf `sm`.
+const Tabel = (p: ComponentProps<typeof ArtikelTabel>) => <ArtikelTabel minBreedte={480} {...p} />;
 
 const Noot = ({ children }: { children: ReactNode }) => <p className="!mb-6 text-[14px] leading-relaxed text-zinc-500">{children}</p>;
 const Tussenkop = ({ children }: { children: ReactNode }) => <p className="!mb-0 mt-6 font-semibold text-[var(--gijs-donkergroen)]">{children}</p>;
@@ -256,7 +232,7 @@ export function DynamischeNettarieven2029({ slug }: { slug: string }) {
         aanstuurt, is het daarom verstandig om rekening te houden met beide tarieven.
       </p>
 
-      <ArtikelCtaTussen slug={slug} titel="Benieuwd wat dynamische nettarieven voor jouw woning betekenen?" />
+      <ArtikelCtaTussen slug={slug} titel="Wil jij straks stroom gebruiken op de goedkoopste momenten?" />
 
       <ArtikelH2 id="welke-apparaten">Welke apparaten moet je straks op andere momenten gebruiken?</ArtikelH2>
       <p>

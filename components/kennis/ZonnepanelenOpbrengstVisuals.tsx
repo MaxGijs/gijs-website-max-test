@@ -5,6 +5,7 @@
 import {
   AANTALLEN_TABEL, PANEEL_VERMOGENS, REFERENTIE_KWH, VERBRUIK_HUISHOUDENS, getal, opTientallen, referentieOpbrengst,
 } from "@/lib/content/zonnepanelen-opbrengst";
+import { Tabel } from "@/components/kennis/ArtikelOpmaak";
 
 export const FIGUUR = "my-7 rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-5 sm:p-7";
 export const TITEL = "mb-5 font-semibold text-[var(--gijs-donkergroen)]";
@@ -132,33 +133,20 @@ export function VerbruikHuishoudensGrafiek() {
 
 /* ---------- 3. Opbrengst per paneel en installatie ---------- */
 
-/** Vergelijkingstabel, berekend: aantal × Wp × (3.800 / 4.350), afgerond op tientallen. */
+/** Vergelijkingstabel, berekend: aantal × Wp × (3.800 / 4.350), afgerond op tientallen. Gedeelde artikeltabel, dus op de telefoon een kaartje per paneelvermogen. */
 export function OpbrengstTabel() {
   return (
-    <div className="-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06]">
-      <table className="w-full min-w-[600px] border-collapse text-[15px] leading-[1.55]">
-        <caption className="sr-only">Geschatte jaaropbrengst in kWh per vermogen per paneel en aantal panelen</caption>
-        <thead>
-          <tr className="bg-[var(--gijs-donkergroen)] text-white">
-            <th scope="col" className="sticky left-0 bg-[var(--gijs-donkergroen)] px-4 py-3 text-left font-semibold">Vermogen per paneel</th>
-            <th scope="col" className="px-3 py-3 text-right font-semibold">Per paneel</th>
-            {AANTALLEN_TABEL.map(n => <th key={n} scope="col" className="px-3 py-3 text-right font-semibold">{n} panelen</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {PANEEL_VERMOGENS.map((wp, r) => {
-            const achter = r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white";
-            return (
-              <tr key={wp} className={achter}>
-                <th scope="row" className={`sticky left-0 border-t border-black/[0.06] px-4 py-3 text-left font-semibold ${achter}`}>{wp} Wp</th>
-                <td className="border-t border-black/[0.06] px-3 py-3 text-right tabular-nums">{getal(Math.round(referentieOpbrengst(1, wp)))}</td>
-                {AANTALLEN_TABEL.map(n => <td key={n} className="border-t border-black/[0.06] px-3 py-3 text-right tabular-nums">{getal(opTientallen(referentieOpbrengst(n, wp)))}</td>)}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    <Tabel
+      bijschrift="Geschatte jaaropbrengst in kWh per vermogen per paneel en aantal panelen"
+      kop={["Vermogen per paneel", "Per paneel", ...AANTALLEN_TABEL.map(n => `${n} panelen`)]}
+      rechts={[1, ...AANTALLEN_TABEL.map((_, i) => i + 2)]}
+      minBreedte={600}
+      rijen={PANEEL_VERMOGENS.map(wp => [
+        <span key="wp" className="font-semibold">{wp} Wp</span>,
+        getal(Math.round(referentieOpbrengst(1, wp))),
+        ...AANTALLEN_TABEL.map(n => getal(opTientallen(referentieOpbrengst(n, wp)))),
+      ])}
+    />
   );
 }
 

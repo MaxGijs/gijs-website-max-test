@@ -98,7 +98,7 @@ export function ZonnepanelenOpbrengstPerJaar({ slug }: { slug: string }) {
     <Bron>Indicatieve berekening, geen persoonlijk advies. Opbrengst = aantal panelen × vermogen per paneel × (3.800 / 4.350) × dakfactor × schaduwfactor × weerfactor. Dakfactoren: Milieu Centraal. Het percentage direct eigen verbruik is een aanname.</Bron>
     <ArtikelCtaTussen
       slug={slug}
-      titel="Welke zonnepanelen passen bij jouw woning?"
+      titel="Wil jij weten wat jouw eigen dak per jaar oplevert?"
       regel="Deze berekening geeft je een eerste indicatie. Tijdens een gratis en vrijblijvende energiescan kijkt Gijs ook naar jouw dak, elektrische aansluiting, energieverbruik en toekomstplannen. Zo weet je welke investering daadwerkelijk bij jouw situatie past."
       knopTekst="Ik wil mijn woning verduurzamen"
     />

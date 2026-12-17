@@ -133,7 +133,7 @@ export function CvKetelVervangen2029({ slug }: { slug: string }) {
         welke subsidies je ontvangt en wat je daarna jaarlijks aan energie en onderhoud blijft betalen.
       </p>
 
-      <ArtikelCtaTussen slug={slug} titel="Twijfel je tussen een nieuwe cv-ketel en een (hybride) warmtepomp?" />
+      <ArtikelCtaTussen slug={slug} titel="Is jouw cv-ketel bijna aan vervanging toe?" regel="Tijdens een gratis en vrijblijvende energiescan kijken we samen of een nieuwe cv-ketel of een (hybride) warmtepomp beter bij jouw woning past." />
 
       <ArtikelH2 id="besparing-hybride">Hoeveel bespaar je met een hybride warmtepomp?</ArtikelH2>
       <p>

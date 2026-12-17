@@ -56,7 +56,7 @@ export function WarmtenetDuurder2027({ slug }: { slug: string }) {
 
     <ArtikelCtaTussen
       slug={slug}
-      titel="Benieuwd wat jij kunt besparen?"
+      titel="Wil jij minder warmte nodig hebben als het warmtenet duurder wordt?"
       regel="Tijdens een gratis en vrijblijvende energiescan kijken we samen welke maatregelen bij jouw woning passen."
       knopTekst="Ik wil mijn woning verduurzamen"
     />

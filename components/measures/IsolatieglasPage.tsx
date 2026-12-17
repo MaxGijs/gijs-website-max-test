@@ -241,7 +241,7 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
             alt="Productblad isolatieglas HR EcoGlazz: U-waarden en temperatuur van het glas aan de binnenkant, van enkelglas tot HR+++"
             width={842} height={595} sizes="(max-width: 1024px) 100vw, 640px" className="w-full h-auto" />
         </div>
-        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white">
+        <div className="tabel-mobiel overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white">
           <table className="w-full text-left border-collapse min-w-[440px]">
             <thead>
               <tr className="border-b border-[var(--border-default)]">
@@ -252,10 +252,10 @@ export function IsolatieglasPage({ item }: { item: MeasurePageItem }) {
             </thead>
             <tbody className="divide-y divide-[var(--border-default)]">
               {GLASSOORTEN.map(soort => (
-                <tr key={soort.naam} className={GLASSOORTEN_HIGHLIGHT.has(soort.naam) ? "bg-[var(--accent-050)]" : undefined}>
+                <tr key={soort.naam} data-uitgelicht={GLASSOORTEN_HIGHLIGHT.has(soort.naam) || undefined} className={GLASSOORTEN_HIGHLIGHT.has(soort.naam) ? "bg-[var(--accent-050)]" : undefined}>
                   <td className="px-5 py-3 font-bold text-[var(--gijs-donkergroen)] whitespace-nowrap">{soort.naam}</td>
-                  <td className="px-5 py-3 text-zinc-700 whitespace-nowrap">{soort.uWaarde}</td>
-                  <td className="px-5 py-3 text-zinc-600">{soort.uitleg}</td>
+                  <td data-label="U-waarde" className="px-5 py-3 text-zinc-700 whitespace-nowrap">{soort.uWaarde}</td>
+                  <td data-label="Kenmerk" className="px-5 py-3 text-zinc-600">{soort.uitleg}</td>
                 </tr>
               ))}
             </tbody>

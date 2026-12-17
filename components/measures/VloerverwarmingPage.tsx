@@ -328,7 +328,7 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
           </p>
           <div className="mb-8">
           <TechnicalDetails id="opstartschema" title="Bekijk het opstartschema">
-          <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] mb-3 bg-white">
+          <div className="tabel-mobiel tabel-mobiel--naast overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] mb-3 bg-white">
             <table className="w-full text-left border-collapse min-w-[480px]">
               <thead>
                 <tr className="border-b border-[var(--border-default)]">
@@ -340,9 +340,9 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
               <tbody className="divide-y divide-[var(--border-default)]">
                 {OPSTART_TABEL.map(rij => (
                   <tr key={rij.dag}>
-                    <td className="px-6 py-3 text-zinc-700 whitespace-nowrap">{rij.dag}</td>
-                    <td className="px-6 py-3 text-zinc-700 whitespace-nowrap">{rij.temperatuur}</td>
-                    <td className="px-6 py-3 text-zinc-700 whitespace-nowrap">{rij.dagenAanhouden}</td>
+                    <td className="px-6 py-3 text-zinc-700 whitespace-nowrap"><span className="sm:hidden">Dag </span>{rij.dag}</td>
+                    <td data-label="Watertemperatuur" className="px-6 py-3 text-zinc-700 whitespace-nowrap">{rij.temperatuur}</td>
+                    <td data-label="Dagen aanhouden" className="px-6 py-3 text-zinc-700 whitespace-nowrap">{rij.dagenAanhouden}</td>
                   </tr>
                 ))}
               </tbody>
@@ -372,7 +372,7 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
             hangt af van de gekozen afwerking:
           </p>
           <TechnicalDetails id="restvochtwaarden" title="Bekijk de restvochtwaarden per vloerbedekking">
-          <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] mb-6 bg-white">
+          <div className="tabel-mobiel overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] mb-6 bg-white">
             <table className="w-full text-left border-collapse min-w-[600px]">
               <thead>
                 <tr className="border-b border-[var(--border-default)]">
@@ -386,9 +386,9 @@ export function VloerverwarmingPage({ item }: { item: MeasurePageItem }) {
                 {RESTVOCHT_TABEL.map(rij => (
                   <tr key={rij.type}>
                     <td className="px-6 py-4 text-zinc-700 whitespace-nowrap">{rij.type}</td>
-                    <td className="px-6 py-4 text-zinc-600">{rij.toelichting}</td>
-                    <td className="px-6 py-4 text-zinc-600 whitespace-nowrap">{rij.vereist}</td>
-                    <td className="px-6 py-4 text-zinc-600 whitespace-nowrap">{rij.technischMogelijk}</td>
+                    <td data-label="Toelichting" className="px-6 py-4 text-zinc-600">{rij.toelichting}</td>
+                    <td data-label="Vereiste waarde" className="px-6 py-4 text-zinc-600 whitespace-nowrap">{rij.vereist}</td>
+                    <td data-label="Technisch mogelijk bij een gietdekvloer" className="px-6 py-4 text-zinc-600 whitespace-nowrap">{rij.technischMogelijk}</td>
                   </tr>
                 ))}
               </tbody>
