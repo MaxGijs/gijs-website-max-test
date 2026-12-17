@@ -140,7 +140,7 @@ export function OpbrengstPerMaand() {
             <div className="absolute inset-0 grid grid-cols-12 gap-1 sm:gap-2">
               {MAANDEN.map((m, i) => (
                 <div key={m.maand} className="relative h-full">
-                  <span className="absolute inset-x-0 text-center text-[10px] font-medium tabular-nums text-zinc-700 min-[420px]:text-[12px] sm:text-[13px]" style={{ bottom: `calc(${hoogte(m.procent)} + 4px)` }}>
+                  <span className="absolute inset-x-0 text-center text-[12px] font-medium tabular-nums text-zinc-700 sm:text-[13px]" style={{ bottom: `calc(${hoogte(m.procent)} + 4px)` }}>
                     {m.procent}<span className="hidden min-[460px]:inline">%</span>
                   </span>
                   <div className="absolute inset-x-0 bottom-0 rounded-t-[4px]" style={{ height: hoogte(m.procent), background: ZOMER(i) ? "var(--accent-700)" : LICHT_GROEN }} />
@@ -151,7 +151,7 @@ export function OpbrengstPerMaand() {
         </div>
         <div className="mt-2 flex gap-2 sm:gap-3" aria-hidden>
           <div className="w-8 shrink-0 sm:w-9" />
-          <div className="grid min-w-0 flex-1 grid-cols-12 gap-1 text-center text-[10px] text-zinc-600 min-[420px]:text-[12px] sm:gap-2 sm:text-[13px]">
+          <div className="grid min-w-0 flex-1 grid-cols-12 gap-1 text-center text-[12px] text-zinc-600 sm:gap-2 sm:text-[13px]">
             {MAANDEN.map(m => <span key={m.maand}>{m.maand}</span>)}
           </div>
         </div>

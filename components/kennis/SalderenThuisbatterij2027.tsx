@@ -104,8 +104,8 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         <strong>Want waarom zou je stroom tegen een lage vergoeding terugleveren als je die op een ander moment zelf nodig hebt?</strong>
       </p>
       <Bron>
-        Bronnen: <ExterneLink href={RIJKSOVERHEID}>Rijksoverheid – Salderingsregeling stopt in 2027</ExterneLink> en{" "}
-        <ExterneLink href={ACM}>ACM – Controleer je energiecontract</ExterneLink>.
+        Bronnen: <ExterneLink href={RIJKSOVERHEID}>Rijksoverheid: Salderingsregeling stopt in 2027</ExterneLink> en{" "}
+        <ExterneLink href={ACM}>ACM: Controleer je energiecontract</ExterneLink>.
       </Bron>
 
       <ArtikelH2 id="opbrengst-thuisbatterij">Wat levert zo&apos;n thuisbatterij je eigenlijk op?</ArtikelH2>
@@ -129,8 +129,8 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         </strong>
       </p>
       <Bron>
-        Bronnen: <ExterneLink href={MC_THUISBATTERIJ}>Milieu Centraal – Thuisbatterij: zonne-energie opslaan</ExterneLink> en{" "}
-        <ExterneLink href={MC_ZELF_VERBRUIKEN}>Milieu Centraal – Meer zonnestroom zelf verbruiken</ExterneLink>.
+        Bronnen: <ExterneLink href={MC_THUISBATTERIJ}>Milieu Centraal, Thuisbatterij: zonne-energie opslaan</ExterneLink> en{" "}
+        <ExterneLink href={MC_ZELF_VERBRUIKEN}>Milieu Centraal: Meer zonnestroom zelf verbruiken</ExterneLink>.
       </Bron>
 
       <ArtikelCtaTussen slug={slug} titel="Salderen stopt in 2027. Is een thuisbatterij iets voor jou?" />
@@ -160,7 +160,7 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         Welke mogelijkheid het meeste oplevert, hangt af van je woning en je energieverbruik.
       </p>
       <Bron>
-        Bron: <ExterneLink href={MC_ZELF_VERBRUIKEN}>Milieu Centraal – Meer zonnestroom zelf verbruiken</ExterneLink>.
+        Bron: <ExterneLink href={MC_ZELF_VERBRUIKEN}>Milieu Centraal: Meer zonnestroom zelf verbruiken</ExterneLink>.
       </Bron>
 
       <ArtikelH2 id="wanneer-wel-slim">Wanneer is een thuisbatterij wél een slimme keuze?</ArtikelH2>

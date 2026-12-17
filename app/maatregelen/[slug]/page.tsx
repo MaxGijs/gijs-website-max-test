@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // vert., pos. 27,4) en "spouwmuurisolatie" (33 vert., pos. 46,9) als grootste
       // generieke kansen; title/description dekken nu beide vormen.
       "Spouwmuurisolatie (spouwisolatie) laten aanbrengen | Gijs",
-      "Spouw isoleren? Gijs beoordeelt of je spouwmuur geschikt is, welk materiaal past en regelt de uitvoering, met één vast aanspreekpunt van advies tot oplevering.",
+      "Spouw isoleren? Gijs beoordeelt of je spouwmuur geschikt is, welk materiaal past en regelt de uitvoering, met één vast aanspreekpunt tot en met de subsidie.",
       true,
       { path: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een boorgat in de gevel aangebracht" }
     );
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createMetadata(
       "/maatregelen/vloerisolatie",
       "Vloerisolatie voor jouw woning | Gijs",
-      "Ontdek hoe vloerisolatie werkt, welke materialen Gijs gebruikt en hoe de uitvoering verloopt. Vraag gratis en vrijblijvend advies aan.",
+      "Ontdek hoe vloerisolatie werkt, welke materialen Gijs gebruikt en hoe de uitvoering verloopt. Gijs helpt je van isolatie tot en met subsidie.",
       true,
       { path: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt vanuit de kruipruimte tegen de onderzijde van de vloer aangebracht" }
     );
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createMetadata(
       "/maatregelen/kozijnen",
       "Kozijnen voor jouw woning | Gijs",
-      "Ontdek welke kunststof en aluminium kozijnen Gijs plaatst, inclusief deuren en schuifpuien. Vraag gratis en vrijblijvend advies aan.",
+      "Ontdek welke kunststof en aluminium kozijnen Gijs plaatst, inclusief deuren en schuifpuien. Gijs regelt de plaatsing en zoekt uit welke subsidie geldt.",
       true,
       { path: "/images/maatregelen/kozijnen/kozijnen-hero.jpg", alt: "Nieuw geplaatst kozijn met raam en voordeur" }
     );
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createMetadata(
       "/maatregelen/zonnepanelen",
       "Zonnepanelen voor jouw woning | Gijs",
-      "Ontdek hoeveel zonnepanelen bij jouw woning passen en hoe de installatie in één dag verloopt. Vraag gratis en vrijblijvend advies aan.",
+      "Ontdek hoeveel zonnepanelen bij jouw woning passen en hoe de installatie in één dag verloopt. Plan een gratis energiescan aan huis.",
       true,
       { path: "/images/maatregelen/zonnepanelen/zonnepanelen-hero-dak.jpg", alt: "Zonnepanelen op een schuin pannendak tegen een blauwe lucht" }
     );
@@ -95,8 +95,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createMetadata(
       "/maatregelen/warmtepomp",
       // Title en description van Max (27-11-2026), afgestemd op de GSC-zoekvragen rond besparing
-      // (hybride) warmtepomp, kosten in een bestaande woning en kosten per maand.
-      "Warmtepomp bestaande woning: besparing en advies | Gijs",
+      // (hybride) warmtepomp, kosten in een bestaande woning en kosten per maand. 17-12-2026: "advies"
+      // in de title vervangen door "subsidie" (Max: geen advies in metatags).
+      "Warmtepomp bestaande woning: besparing en subsidie | Gijs",
       "Hoeveel bespaar je met een hybride of volledig elektrische warmtepomp? Ontdek welke warmtepomp bij jouw woning past met een energiescan van Gijs.",
       true,
       { path: "/images/maatregelen/warmtepomp/warmtepomp-hero.png", alt: "Een installateur van Gijs plaatst een warmtepomp tegen de gevel van een woning" }
@@ -131,7 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       { path: "/images/maatregelen/ketel/ketel-hero.png", alt: "Een installateur van Gijs sluit een nieuwe cv-ketel aan" }
     );
   }
-  return createMetadata("/maatregelen/"+item.slug,item.name+" voor je woning | Mogelijkheden en advies van Gijs",item.intro+" Ontdek de mogelijkheden bij Gijs.");
+  return createMetadata("/maatregelen/"+item.slug,item.name+" voor je woning | Mogelijkheden bij Gijs",item.intro+" Ontdek de mogelijkheden bij Gijs.");
 }
 export default async function MeasurePage({ params }: Props) {
   const { slug } = await params;

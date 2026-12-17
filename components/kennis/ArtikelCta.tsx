@@ -25,7 +25,7 @@ export function ArtikelCta({ slug, titel, regel, knopTekst = "Vraag een gratis e
           <a href={CONTACT.phoneHref} className="font-semibold text-white underline underline-offset-[3px] decoration-white/40 hover:decoration-white">{CONTACT.phone}</a>
         </p>
       </div>
-      <p className="!mt-4 !mb-0 text-[15px] text-white/75">De energiescan is gratis en vrijblijvend, ter waarde van €349.</p>
+      <p className="!mt-4 !mb-0 text-[15px] text-white/75">De energiescan is gratis en vrijblijvend, ter waarde van € 349.</p>
     </aside>
   );
 }

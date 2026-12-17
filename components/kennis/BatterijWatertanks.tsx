@@ -43,7 +43,7 @@ function TankKolom({ titel, dikte, x, watt, kw }: { titel: string; dikte: number
         {/* Tekst in de tank: precies boven de tank (x 20–200) en tussen wateroppervlak (y≈50) en bodem (y≈166) van de viewBox van 240 */}
         <div className="pointer-events-none absolute left-[8.33%] w-[75%] top-[20.8%] flex h-[48.4%] flex-col items-center justify-center text-[var(--gijs-donkergroen)]">
           <span className="text-[22px] font-bold leading-none tabular-nums sm:text-[32px]">5 kWh</span>
-          <span className="mt-1 text-[11px] font-medium leading-tight text-[var(--gijs-donkergroen)]/80 sm:text-sm">opslag</span>
+          <span className="mt-1 text-[12px] font-medium leading-tight text-[var(--gijs-donkergroen)]/80 sm:text-sm">opslag</span>
         </div>
       </div>
       <p className="ml-[8.33%] w-[75%] mb-0 mt-3 text-lg font-bold tabular-nums text-[var(--gijs-donkergroen)] sm:text-[22px]">{watt}</p>

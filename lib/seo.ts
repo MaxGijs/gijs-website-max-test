@@ -15,14 +15,14 @@ export const SEO_INDEXABLE = process.env.SEO_INDEXABLE === "true";
 // (standaard) betekent: geen verificatietag, precies zoals vóór deze wijziging.
 export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "";
 export const PAGE_SEO: Record<string,{title:string;description:string;index?:boolean}> = {
- "/":{title:"Woning verduurzamen | Gratis persoonlijk advies | Gijs",description:"Woning verduurzamen? Vraag gratis en vrijblijvend persoonlijk advies aan. Een adviseur van Gijs kijkt wat bij jouw woning past. Van advies tot uitvoering."},
+ "/":{title:"Woning verduurzamen | Van isolatie tot subsidie | Gijs",description:"Woning verduurzamen? Gijs helpt je van isolatie tot en met subsidie. Met een gratis energiescan bij je thuis en één vast aanspreekpunt tot de uitvoering."},
  "/maatregelen":{title:"Isolaties en installaties voor je woning | Gijs",description:"Lees over dak-, spouw- en vloerisolatie, glas, zonnepanelen, warmtepompen, vloerverwarming en thuisbatterijen. Ontdek wat Gijs voor jouw huis bekijkt."},
- "/contact":{title:"Contact met Gijs | Advies over je woning",description:"Vragen over verduurzamen? Neem contact op met Gijs via 074 - 234 0 777 of info@groeninjestraat.nl. Telefonisch bereikbaar van 08:30 tot 17:30."},
- "/zo-werkt-gijs":{title:"Zo werkt Gijs | Van woningplan naar persoonlijk advies",description:"Van gratis persoonlijk advies tot de uitvoering. Lees hoe Gijs met je meekijkt welke maatregelen bij je woning passen, met één vast aanspreekpunt."},
+ "/contact":{title:"Contact met Gijs | Vragen over je woning",description:"Vragen over verduurzamen? Neem contact op met Gijs via 074 - 234 0 777 of info@groeninjestraat.nl. Telefonisch bereikbaar van 08:30 tot 17:30."},
+ "/zo-werkt-gijs":{title:"Zo werkt Gijs | Van isolatie tot en met subsidie",description:"Van gratis energiescan tot uitvoering en subsidie. Lees hoe Gijs met je meekijkt welke maatregelen bij je woning passen, met één vast aanspreekpunt."},
  "/kennis":{title:"Huis verduurzamen: uitleg en veelgestelde vragen | Gijs",description:"Antwoorden over isolatie, warmtepompen, zonnepanelen en je woningplan. Lees wat je kunt verwachten van de gratis energiescan aan huis."},
- "/over-gijs":{title:"Over Gijs | Iedereen kent wel een Gijs",description:"Iedereen kent wel iemand die luistert, normaal uitlegt en meedenkt. Lees over het idee achter Gijs, over Thom en over de mensen achter het advies."},
+ "/over-gijs":{title:"Over Gijs | Iedereen kent wel een Gijs",description:"Iedereen kent wel iemand die luistert, normaal uitlegt en meedenkt. Lees over het idee achter Gijs, over Thom en over de mensen achter Gijs."},
  "/regio":{title:"Isoleren en verduurzamen per regio | Gijs",description:"Kies je provincie en gemeente. Lees over isolatiemaatregelen, landelijke subsidies en hoe Gijs uitzoekt welke gemeentelijke regelingen mogelijk gelden."},
- "/woning":{title:"Vraag gratis advies aan voor je woning | Gijs",description:"Bevestig je woning, zie wat er mogelijk is en vraag een gratis en vrijblijvend adviesgesprek aan huis aan.",index:false},
+ "/woning":{title:"Ontdek wat er mogelijk is in je woning | Gijs",description:"Bevestig je woning, zie wat er mogelijk is en plan een gratis energiescan aan huis.",index:false},
  "/subsidiecheck":{title:"Subsidiecheck: alle subsidies voor jouw adres | Gijs",description:"Vul je postcode in en zie alle subsidies, leningen en regelingen van je gemeente, provincie en het Rijk voor isolatie, warmtepomp en zonnepanelen. Actueel via Milieu Centraal."},
  "/cookies":{title:"Cookiebeleid | Gijs",description:"Informatie over het cookiebeleid van Gijs.",index:false},
  "/disclaimer":{title:"Disclaimer | Gijs",description:"Informatie over de disclaimer van Gijs.",index:false},
