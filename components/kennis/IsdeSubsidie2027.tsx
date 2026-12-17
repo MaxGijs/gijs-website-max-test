@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
 import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
-import { ArtikelH2, Bron, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
+import { ArtikelH2, Bron, ExterneLink, Tabel as ArtikelTabel } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
 const RVO_WIJZIGINGEN = "https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027";
@@ -10,10 +10,8 @@ const RVO_ISOLATIE = "https://www.rvo.nl/subsidies-financiering/isde/woningeigen
 const RVO_MELDCODES = "https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten";
 const STAATSCOURANT = "https://www.officielebekendmakingen.nl/stcrt-2026-40906.html";
 
-function Tabel({ kop, rijen, rechts = [], minBreedte = 560 }: { kop: ReactNode[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number }) {
-  const uitlijning = (i: number) => rechts.includes(i) ? "text-right tabular-nums" : "text-left";
-  return <div className="-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06]"><table className="w-full border-collapse text-[15px] leading-[1.55]" style={{ minWidth: minBreedte }}><thead><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} className={`px-4 py-3 font-semibold ${uitlijning(i)}`}>{k}</th>)}</tr></thead><tbody>{rijen.map((rij, r) => <tr key={r} className={r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"}>{rij.map((cel, i) => <td key={i} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)}`}>{cel}</td>)}</tr>)}</tbody></table></div>;
-}
+// Gedeelde artikeltabel (stapelt op de telefoon); hier met een bredere minimale breedte vanaf `sm`.
+const Tabel = (p: ComponentProps<typeof ArtikelTabel>) => <ArtikelTabel minBreedte={560} {...p} />;
 
 function SubsidieBalken({ titel, waarden, max }: { titel: string; waarden: { label: string; bedrag: number; tekst: string; accent?: boolean }[]; max: number }) {
   return <figure className="my-7 rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-5 sm:p-7"><figcaption className="mb-5 font-semibold text-[var(--gijs-donkergroen)]">{titel}</figcaption><div className="space-y-4">{waarden.map(v => <div key={v.label} className="grid gap-1.5 sm:grid-cols-[210px_1fr_90px] sm:items-center"><span className="text-sm font-medium text-zinc-700">{v.label}</span><div className="h-7 overflow-hidden rounded-md bg-white"><div className={`h-full ${v.accent ? "bg-[var(--accent-700)]" : "bg-[var(--accent-300,#78c7ab)]"}`} style={{ width: `${v.bedrag / max * 100}%` }} /></div><span className="text-right text-sm font-semibold tabular-nums text-[var(--gijs-donkergroen)]">{v.tekst}</span></div>)}</div></figure>;
@@ -66,7 +64,7 @@ export function IsdeSubsidie2027({ slug }: { slug: string }) {
     <p>Wanneer je bijvoorbeeld nog een ongeïsoleerd dak of een koude vloer hebt, kan het financieel interessanter zijn om te investeren in HR++ glas en een aanvullende isolatiemaatregel dan om je volledige budget te besteden aan nieuwe kozijnen met triple glas. Zeker omdat je door het combineren van geschikte maatregelen mogelijk ook meer subsidie ontvangt.</p>
     <p>Heb je in 2026 al triple glas of vacuümglas inclusief nieuwe kozijnen aangeschaft, maar worden deze pas in 2027 geplaatst? Dan geldt er een overgangsregeling waarmee je onder voorwaarden nog in aanmerking komt voor het hogere subsidiebedrag van € 111 per vierkante meter. Je moet de aankoop uiterlijk op 31 december 2026 kunnen aantonen.</p>
 
-    <ArtikelCtaTussen slug={slug} titel="Wil je weten welke subsidie er voor jouw woning beschikbaar is?" regel="Tijdens een gratis en vrijblijvende energiescan kijken we naar de maatregelen, de investering en de beschikbare subsidies voor jouw woning." />
+    <ArtikelCtaTussen slug={slug} titel="Wil jij geen euro subsidie laten liggen?" regel="Tijdens een gratis en vrijblijvende energiescan kijken we naar de maatregelen, de investering en de beschikbare subsidies voor jouw woning." />
 
     <ArtikelH2 id="warmtepomp">Krijg je in 2027 minder subsidie voor een warmtepomp?</ArtikelH2>
     <p>Wil je minder gas verbruiken, maar twijfel je nog of het aanschaffen van een <Link href="/maatregelen/warmtepomp" className={TEKSTLINK}>warmtepomp</Link> financieel interessant is? Vanaf 2027 verandert de manier waarop de subsidie voor lucht-waterwarmtepompen wordt berekend. Waar je voorheen relatief veel extra subsidie ontving voor een warmtepomp met een hoger vermogen, worden energiezuinige en slim aanstuurbare warmtepompen vanaf volgend jaar extra gestimuleerd.</p>

@@ -288,7 +288,7 @@ export function KozijnenPage({ item }: { item: MeasurePageItem }) {
               <Icon name="chevron-down" size="sm" className="transition-transform group-open:rotate-180" />
             </summary>
             <div className="px-6 pb-6 flex flex-col gap-10">
-              <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
+              <div className="tabel-mobiel tabel-mobiel--naast overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
                 <table className="w-full text-left border-collapse min-w-[520px]">
                   <thead>
                     <tr className="border-b border-[var(--border-default)]">
@@ -301,8 +301,8 @@ export function KozijnenPage({ item }: { item: MeasurePageItem }) {
                     {HR_ISOFRAME_TIERS.map(tier => (
                       <tr key={tier.naam}>
                         <td className="px-6 py-4 font-bold text-[var(--gijs-donkergroen)] whitespace-nowrap">{tier.naam}</td>
-                        <td className="px-6 py-4 text-zinc-600 whitespace-nowrap">{tier.glas}</td>
-                        <td className="px-6 py-4 text-zinc-700 whitespace-nowrap">{tier.ugWaarde}</td>
+                        <td data-label="Glas" className="px-6 py-4 text-zinc-600 whitespace-nowrap">{tier.glas}</td>
+                        <td data-label="Ug-waarde" className="px-6 py-4 text-zinc-700 whitespace-nowrap">{tier.ugWaarde}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -330,7 +330,7 @@ export function KozijnenPage({ item }: { item: MeasurePageItem }) {
                   </div>
                 </div>
                 <p className="text-xs text-zinc-500 mb-6 max-w-2xl">Technische doorsnede ter illustratie van een geïsoleerd kunststofprofiel.</p>
-                <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
+                <div className="tabel-mobiel tabel-mobiel--naast overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
                   <table className="w-full text-left border-collapse min-w-[600px]">
                     <thead>
                       <tr className="bg-[var(--surface-muted)]">
@@ -345,10 +345,10 @@ export function KozijnenPage({ item }: { item: MeasurePageItem }) {
                       {KUNSTSTOF_PROFIELEN.map((profiel, i) => (
                         <tr key={profiel.breedte} className={i % 2 === 1 ? "bg-[var(--surface-muted)]/40" : undefined}>
                           <td className="px-5 py-4 font-bold text-[var(--gijs-donkergroen)] whitespace-nowrap">{profiel.breedte}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.kamers}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.afdichtingen}</td>
-                          <td className="px-5 py-4 text-zinc-700 whitespace-nowrap">{profiel.isolatiewaardeUf}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.maxGlasdikte}</td>
+                          <td data-label="Kamers" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.kamers}</td>
+                          <td data-label="Afdichtingen" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.afdichtingen}</td>
+                          <td data-label="Isolatiewaarde (Uf)" className="px-5 py-4 text-zinc-700 whitespace-nowrap">{profiel.isolatiewaardeUf}</td>
+                          <td data-label="Max. glasdikte" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.maxGlasdikte}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -368,7 +368,7 @@ export function KozijnenPage({ item }: { item: MeasurePageItem }) {
 
               <div>
                 <h4 className="font-bold text-lg text-[var(--gijs-donkergroen)] mb-4">Schuifpui-profielen</h4>
-                <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
+                <div className="tabel-mobiel tabel-mobiel--naast overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
                   <table className="w-full text-left border-collapse min-w-[520px]">
                     <thead>
                       <tr className="bg-[var(--surface-muted)]">
@@ -382,9 +382,9 @@ export function KozijnenPage({ item }: { item: MeasurePageItem }) {
                       {SCHUIFPUI_PROFIELEN.map((profiel, i) => (
                         <tr key={profiel.naam} className={i % 2 === 1 ? "bg-[var(--surface-muted)]/40" : undefined}>
                           <td className="px-5 py-4 font-bold text-[var(--gijs-donkergroen)] whitespace-nowrap">{profiel.naam}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.kozijnbreedte}</td>
-                          <td className="px-5 py-4 text-zinc-700 whitespace-nowrap">{profiel.isolatiewaardeUf}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.glastype}</td>
+                          <td data-label="Kozijnbreedte" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.kozijnbreedte}</td>
+                          <td data-label="Isolatiewaarde (Uf)" className="px-5 py-4 text-zinc-700 whitespace-nowrap">{profiel.isolatiewaardeUf}</td>
+                          <td data-label="Glastype" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{profiel.glastype}</td>
                         </tr>
                       ))}
                     </tbody>

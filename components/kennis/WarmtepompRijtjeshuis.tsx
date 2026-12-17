@@ -104,7 +104,7 @@ export function WarmtepompRijtjeshuis({ slug }: { slug: string }) {
         warmwatervat. Ook hiervoor bestaan compacte oplossingen.
       </p>
 
-      <ArtikelCtaTussen slug={slug} titel="Wil je weten waar een warmtepomp bij jouw rijtjeshuis kan staan?" />
+      <ArtikelCtaTussen slug={slug} titel="Wil jij een warmtepomp, maar heb je weinig ruimte?" />
 
       <ArtikelH2 id="geluidsoverlast">Hoe voorkom je geluidsoverlast bij je buren?</ArtikelH2>
       <p>

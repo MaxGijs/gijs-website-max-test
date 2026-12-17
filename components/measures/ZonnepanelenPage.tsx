@@ -495,7 +495,7 @@ export function ZonnepanelenPage({ item }: { item: MeasurePageItem }) {
         <TechnicalDetails id="technische-gegevens">
           <div className="flex flex-col gap-10">
             <div>
-              <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] mb-3">
+              <div className="tabel-mobiel tabel-mobiel--naast overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)] mb-3">
                 <table className="w-full text-left border-collapse min-w-[600px]">
                   <thead>
                     <tr className="bg-[var(--surface-muted)]">
@@ -511,10 +511,10 @@ export function ZonnepanelenPage({ item }: { item: MeasurePageItem }) {
                           <div className="font-bold text-[var(--gijs-donkergroen)]">{merk.merk}</div>
                           <div className="text-sm text-zinc-500">{merk.naam}</div>
                         </td>
-                        <td className="px-5 py-4 text-zinc-700 whitespace-nowrap">{merk.vermogen}</td>
-                        <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{merk.rendement}</td>
-                        <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{merk.afmetingen}</td>
-                        <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{merk.gewicht}</td>
+                        <td data-label="Vermogen" className="px-5 py-4 text-zinc-700 whitespace-nowrap">{merk.vermogen}</td>
+                        <td data-label="Module-efficiëntie" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{merk.rendement}</td>
+                        <td data-label="Afmetingen" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{merk.afmetingen}</td>
+                        <td data-label="Gewicht" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{merk.gewicht}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -533,7 +533,7 @@ export function ZonnepanelenPage({ item }: { item: MeasurePageItem }) {
                   {product.connector ? ` · Connector: ${product.connector}` : ""} · Max. systeemspanning:{" "}
                   {product.maxSysteemspanning} · Mechanische belasting: {product.mechanischeBelasting}
                 </p>
-                <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
+                <div className="tabel-mobiel tabel-mobiel--naast overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border-default)]">
                   <table className="w-full text-left border-collapse min-w-[640px]">
                     <thead>
                       <tr className="bg-[var(--surface-muted)]">
@@ -546,13 +546,13 @@ export function ZonnepanelenPage({ item }: { item: MeasurePageItem }) {
                       {product.varianten.map((variant, i) => (
                         <tr key={variant.type} className={i % 2 === 1 ? "bg-[var(--surface-muted)]/40" : undefined}>
                           <td className="px-5 py-4 font-bold text-[var(--gijs-donkergroen)] whitespace-nowrap">{variant.type}</td>
-                          <td className="px-5 py-4 text-zinc-700 whitespace-nowrap">{variant.pmaxStc}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.pmaxNoct}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.vocStc}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.vmpStc}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.iscStc}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.impStc}</td>
-                          <td className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.efficientie}</td>
+                          <td data-label="Pmax (STC)" className="px-5 py-4 text-zinc-700 whitespace-nowrap">{variant.pmaxStc}</td>
+                          <td data-label="Pmax (NOCT)" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.pmaxNoct}</td>
+                          <td data-label="Voc" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.vocStc}</td>
+                          <td data-label="Vmp" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.vmpStc}</td>
+                          <td data-label="Isc" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.iscStc}</td>
+                          <td data-label="Imp" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.impStc}</td>
+                          <td data-label="Rendement" className="px-5 py-4 text-zinc-600 whitespace-nowrap">{variant.efficientie}</td>
                         </tr>
                       ))}
                     </tbody>

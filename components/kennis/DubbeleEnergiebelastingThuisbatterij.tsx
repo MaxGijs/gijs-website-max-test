@@ -77,7 +77,7 @@ export function DubbeleEnergiebelastingThuisbatterij({ slug }: { slug: string })
 
     <ArtikelCtaTussen
       slug={slug}
-      titel="Twijfel je welke thuisbatterij bij jouw woning past?"
+      titel="Bang voor dubbele energiebelasting op je thuisbatterij?"
       regel="Tijdens een gratis en vrijblijvende energiescan kijken we samen welke installatie bij jouw stroomgebruik past."
       knopTekst="Ik wil mijn woning verduurzamen"
     />

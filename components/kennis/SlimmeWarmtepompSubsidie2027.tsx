@@ -133,7 +133,7 @@ export function SlimmeWarmtepompSubsidie2027({ slug }: { slug: string }) {
       </p>
 
       {/* Overgangsregeling (tekst van Max, 30-11-2026), gecontroleerd op RVO_ISDE_2027_URL. */}
-      <ArtikelCtaTussen slug={slug} titel="Benieuwd of een slimme warmtepomp bij jouw woning past?" />
+      <ArtikelCtaTussen slug={slug} titel="Wil jij straks de subsidiebonus voor een slimme warmtepomp?" />
 
       <ArtikelH2 id="kopen-2026-installeren-2027">Warmtepomp kopen in 2026 en installeren in 2027?</ArtikelH2>
       <p>

@@ -131,7 +131,7 @@ export function ZonnepanelenZonderSaldering({ slug }: { slug: string }) {
         <ExterneLink href={MILIEU_CENTRAAL}>Milieu Centraal – Kosten en opbrengst zonnepanelen</ExterneLink>.
       </Bron>
 
-      <ArtikelCtaTussen slug={slug} titel="Twijfel je of zonnepanelen voor jouw woning nog verstandig zijn?" />
+      <ArtikelCtaTussen slug={slug} titel="Lonen zonnepanelen zonder salderen nog op jouw dak?" />
 
       <ArtikelH2 id="meer-zelf-gebruiken">Zo gebruik je meer zonnestroom zelf</ArtikelH2>
       <p>

@@ -83,18 +83,31 @@ export function Bron({ children }: { children: ReactNode }) {
   return <p className="artikel-bron text-[15px] leading-[1.6] text-zinc-600">{children}</p>;
 }
 
-/** Tabel in dezelfde opmaak als de overige kennisartikelen, met kolomkoppen voor schermlezers. */
-export function Tabel({ bijschrift, kop, rijen, rechts = [], minBreedte = 360, breedtes }: { bijschrift: string; kop: string[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number; /** Optionele kolombreedtes, bijvoorbeeld ["34%", "30%", "36%"]. */ breedtes?: string[] }) {
+/**
+ * Tabel in dezelfde opmaak als de overige kennisartikelen, met kolomkoppen voor schermlezers.
+ * Op de telefoon hoeft niemand opzij te schuiven: een tabel met twee kolommen past gewoon in de breedte
+ * (de minimale breedte geldt pas vanaf `sm`) en een tabel met drie of meer kolommen wordt een stapel kaartjes,
+ * één per rij, met de kolomkop als label boven elke waarde. Bedragen (`rechts`) staan dan naast hun label.
+ */
+export function Tabel({ bijschrift, kop, rijen, rechts = [], minBreedte = 360, breedtes }: { bijschrift?: string; kop: ReactNode[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number; /** Optionele kolombreedtes, bijvoorbeeld ["34%", "30%", "36%"]. */ breedtes?: string[] }) {
+  const stapel = kop.length > 2;
   const uitlijning = (i: number) => rechts.includes(i) ? "text-right tabular-nums" : "text-left";
+  const label = (i: number) => typeof kop[i] === "string" ? kop[i] as string : undefined;
+  const mobielKaart = stapel ? "max-sm:block max-sm:space-y-3" : "";
+  const mobielCel = (i: number) => !stapel ? "" : i === 0
+    ? "max-sm:block max-sm:border-t-0 max-sm:bg-[var(--gijs-lichtgroen,#f0f5f0)] max-sm:font-semibold max-sm:text-left"
+    : rechts.includes(i)
+      ? "max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-4 max-sm:before:text-left max-sm:before:font-normal max-sm:before:text-zinc-600 max-sm:before:content-[attr(data-label)]"
+      : "max-sm:block max-sm:text-left max-sm:before:mb-0.5 max-sm:before:block max-sm:before:text-[13px] max-sm:before:font-medium max-sm:before:text-zinc-500 max-sm:before:content-[attr(data-label)]";
   return (
-    <div className="-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06]">
-      <table className="w-full border-collapse text-[15px] leading-[1.55]" style={{ minWidth: minBreedte }}>
-        <caption className="sr-only">{bijschrift}</caption>
+    <div className={`-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06] ${stapel ? "max-sm:mx-0 max-sm:overflow-visible max-sm:rounded-none max-sm:border-0" : ""}`}>
+      <table className={`w-full border-collapse text-[15px] leading-[1.55] max-sm:hyphens-auto sm:min-w-[var(--tabel-min)] ${stapel ? "max-sm:block" : ""}`} style={{ ["--tabel-min" as string]: `${minBreedte}px` }}>
+        {bijschrift && <caption className="sr-only">{bijschrift}</caption>}
         {breedtes && <colgroup>{breedtes.map((b, i) => <col key={i} style={{ width: b }} />)}</colgroup>}
-        <thead><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} scope="col" className={`px-4 py-3 font-semibold [text-wrap:balance] ${uitlijning(i)}`}>{k}</th>)}</tr></thead>
-        <tbody>{rijen.map((rij, r) => <tr key={r} className={r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"}>{rij.map((cel, i) => i === 0
-          ? <th key={i} scope="row" className={`border-t border-black/[0.06] px-4 py-3 align-top font-normal ${uitlijning(i)}`}>{cel}</th>
-          : <td key={i} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)}`}>{cel}</td>)}</tr>)}</tbody>
+        <thead className={stapel ? "max-sm:sr-only" : ""}><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} scope="col" className={`px-4 py-3 font-semibold [text-wrap:balance] ${uitlijning(i)}`}>{k}</th>)}</tr></thead>
+        <tbody className={mobielKaart}>{rijen.map((rij, r) => <tr key={r} className={`${r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"} ${stapel ? "max-sm:block max-sm:overflow-hidden max-sm:rounded-lg max-sm:border max-sm:border-black/[0.06] max-sm:bg-white" : ""}`}>{rij.map((cel, i) => i === 0
+          ? <th key={i} scope="row" className={`border-t border-black/[0.06] px-4 py-3 align-top font-normal ${uitlijning(i)} ${mobielCel(i)}`}>{cel}</th>
+          : <td key={i} data-label={label(i)} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)} ${mobielCel(i)}`}>{cel}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );

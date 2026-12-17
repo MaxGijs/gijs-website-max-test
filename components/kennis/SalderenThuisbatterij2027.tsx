@@ -133,7 +133,7 @@ export function SalderenThuisbatterij2027({ slug }: { slug: string }) {
         <ExterneLink href={MC_ZELF_VERBRUIKEN}>Milieu Centraal – Meer zonnestroom zelf verbruiken</ExterneLink>.
       </Bron>
 
-      <ArtikelCtaTussen slug={slug} titel="Wil je weten of een thuisbatterij bij jouw woning past?" />
+      <ArtikelCtaTussen slug={slug} titel="Salderen stopt in 2027. Is een thuisbatterij iets voor jou?" />
 
       <ArtikelH2 id="direct-gebruiken">Waarom zou je stroom opslaan als je die ook direct kunt gebruiken?</ArtikelH2>
       <p>

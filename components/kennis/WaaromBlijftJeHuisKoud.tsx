@@ -103,9 +103,9 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
         ervaart, krijg je een eerste indruk van wat er aan de hand is.
       </p>
 
-      {/* Responsieve tabel: scroll horizontaal op kleine schermen, leesbaar op alle */}
+      {/* Twee kolommen passen op de telefoon in de breedte: minimale breedte pas vanaf sm, niet opzij schuiven */}
       <div className="overflow-x-auto -mx-1 my-6">
-        <table className="w-full min-w-[480px] border-collapse text-[15px] leading-[1.55]">
+        <table className="w-full sm:min-w-[480px] border-collapse text-[15px] leading-[1.55] max-sm:hyphens-auto">
           <thead>
             <tr className="bg-[var(--gijs-donkergroen)] text-white">
               <th className="text-left font-semibold px-4 py-3 rounded-tl-lg">Herken je dit in jouw woning?</th>
@@ -196,7 +196,7 @@ export function WaaromBlijftJeHuisKoud({ slug }: { slug: string }) {
 
       <ArtikelCtaTussen
         slug={slug}
-        titel="Wil je weten wat isoleren in jouw woning oplevert?"
+        titel="Wil jij een huis dat gewoon warm blijft?"
         regel="Tijdens de gratis en vrijblijvende energiescan kijken we naar de investering, beschikbare subsidies en verwachte besparing voor jouw woning."
       />
 

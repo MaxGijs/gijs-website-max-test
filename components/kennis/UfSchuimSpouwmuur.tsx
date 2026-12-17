@@ -122,7 +122,7 @@ export function UfSchuimSpouwmuur({ slug }: { slug: string }) {
         isolatiemateriaal, niet op spouwmuurisolatie als geheel.
       </p>
 
-      <ArtikelCtaTussen slug={slug} titel="Wil je weten welke spouwmuurisolatie bij jouw woning past?" />
+      <ArtikelCtaTussen slug={slug} titel="Wil jij je spouwmuur isoleren zonder UF-schuim?" />
 
       <ArtikelH2 id="alternatieven">Welke spouwmuurisolatie kies je als alternatief voor UF-schuim?</ArtikelH2>
       <p>

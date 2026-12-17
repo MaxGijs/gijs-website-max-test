@@ -102,7 +102,7 @@ export function VochtigeKruipruimteIsoleren({ slug }: { slug: string }) {
         maak deze indien nodig schoon. Ook bij het aanbrengen van vloerisolatie moeten deze openingen vrij blijven.
       </p>
 
-      <ArtikelCtaTussen slug={slug} titel="Twijfel je of jouw kruipruimte geschikt is om te isoleren?" />
+      <ArtikelCtaTussen slug={slug} titel="Wil jij warme voeten, ook met een vochtige kruipruimte?" />
 
       <ArtikelH2 id="stap-4-bodemfolie">Stap 4: Beperk het vocht dat uit de bodem komt</ArtikelH2>
       <p>

@@ -153,7 +153,7 @@ export function ThuisbatterijOfStekkerbatterij({ slug }: { slug: string }) {
     <p>De Belastingdienst staat btw-teruggaaf alleen onder voorwaarden toe, onder meer bij handelen via een EMS en een dynamisch contract. Ook moet je rekening houden met btw-aangifte en privégebruik. Vergelijk daarom altijd de bruto consumentenprijs; een prijs &lsquo;na btw-teruggave&rsquo; geldt niet automatisch voor iedereen.</p>
     <Bron>Bron: <ExterneLink href={B.belastingdienst}>Belastingdienst, thuisbatterij en btw</ExterneLink>.</Bron>
 
-    <ArtikelCtaTussen slug={slug} titel="Twijfel je of een batterij bij jouw woning past?" />
+    <ArtikelCtaTussen slug={slug} titel="Thuisbatterij of stekkerbatterij: wat past bij jouw stroomgebruik?" />
 
     <ArtikelH2 id="hoeveel-batterij">3. Hoeveel batterij heb je nodig?</ArtikelH2>
     <ArtikelH3>Het verschil tussen kWh en kW uitgelegd met water</ArtikelH3>

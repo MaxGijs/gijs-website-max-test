@@ -53,7 +53,7 @@ export function EnergiemanagementsysteemEms({ slug }: { slug: string }) {
     <p>Wil je ondanks slimme aansturing toch elektriciteit opslaan voor een later moment? Kijk dan eerst eens naar de mogelijkheden van een <Link href="/kennis/thuisbatterij-of-stekkerbatterij" className={TEKSTLINK}>stekkerbatterij</Link> voordat je duizenden euro&apos;s investeert in een vaste thuisbatterij. Een stekkerbatterij heeft doorgaans een kleinere opslagcapaciteit, maar is ook goedkoper in aanschaf. Of deze investering interessant is, hangt af van hoeveel elektriciteit je daadwerkelijk overhoudt en op een later moment kunt gebruiken. Let daarbij ook op een veilige elektrische aansluiting.</p>
     <p>Lees ook: <Link href="/kennis/salderen-stopt-2027-thuisbatterij" className={TEKSTLINK}>Salderen stopt in 2027, dus een thuisbatterij kopen?</Link></p>
 
-    <ArtikelCtaTussen slug={slug} titel="Wil je weten welke slimme aansturing bij jouw woning past?" />
+    <ArtikelCtaTussen slug={slug} titel="Wil jij dat je zonnepanelen, warmtepomp en batterij samenwerken?" />
 
     <ArtikelH2 id="stroomnet">Een EMS is slim voor jou, maar ook voor het stroomnet</ArtikelH2>
     <p>We zijn met elkaar steeds meer elektriciteit gaan gebruiken. Waar we vroeger voornamelijk gas gebruikten om onze woningen te verwarmen en benzine of diesel nodig hadden om te rijden, doen we dit steeds vaker elektrisch. Tegelijkertijd wekken we met onze zonnepanelen op zonnige momenten grote hoeveelheden elektriciteit op. Het probleem is alleen dat het moment waarop we elektriciteit opwekken niet altijd overeenkomt met het moment waarop we het nodig hebben.</p>

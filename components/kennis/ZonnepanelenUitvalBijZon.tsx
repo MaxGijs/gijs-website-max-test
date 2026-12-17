@@ -82,7 +82,7 @@ export function ZonnepanelenUitvalBijZon({ slug }: { slug: string }) {
     <p>Blijven je zonnepanelen regelmatig uitvallen? Dan is het verstandig om eerst een installateur te laten kijken naar de aansluiting van je zonnepanelen. Zoals eerder benoemd, kan het probleem namelijk ook binnen je eigen woning ontstaan. Misschien is de kabel tussen je omvormer en meterkast niet geschikt of is de omvormer aangesloten op een fase waarop de spanning regelmatig te hoog wordt. Een technische aanpassing binnen je woning kan in dat geval mogelijk al voldoende zijn.</p>
     <p>Blijkt dat jouw installatie goed is aangesloten, maar de spanning op het openbare elektriciteitsnet te hoog wordt? Dan is het aan de netbeheerder om dit verder te onderzoeken. Pas in ieder geval nooit zelf de spanningsbeveiliging van je omvormer aan. Hoewel je zonnepanelen hierdoor mogelijk langer zouden blijven produceren, zit deze beveiliging er natuurlijk niet voor niets.</p>
 
-    <ArtikelCtaTussen slug={slug} titel="Wil je weten hoe je meer uit je zonnepanelen haalt?" />
+    <ArtikelCtaTussen slug={slug} titel="Vallen jouw zonnepanelen uit op de zonnigste dagen?" />
 
     <ArtikelH2 id="meer-uit-bestaande-zonnepanelen">Hoe kun je meer uit je bestaande zonnepanelen halen?</ArtikelH2>
     <p>Misschien heb je een aantal jaar geleden zonnepanelen laten installeren, maar verwarm je jouw woning nog volledig met gas. Overdag lever je regelmatig elektriciteit terug, terwijl je tegelijkertijd gas verbruikt om je woning te verwarmen of warm water te maken. Door verder te kijken dan alleen je zonnepanelen, kun je mogelijk meer voordeel halen uit de elektriciteit die je al opwekt.</p>

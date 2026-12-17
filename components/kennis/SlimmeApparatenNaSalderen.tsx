@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { TEKSTLINK } from "@/components/regio/regio-template-styles";
 import { ArtikelCta, ArtikelCtaTussen } from "@/components/kennis/ArtikelCta";
-import { ArtikelH2, Bron, ExterneLink } from "@/components/kennis/ArtikelOpmaak";
+import { ArtikelH2, Bron, ExterneLink, Tabel as ArtikelTabel } from "@/components/kennis/ArtikelOpmaak";
 import { FAQAccordion, type FAQItem } from "@/components/measures/FAQAccordion";
 
 const RIJKSOVERHEID = "https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling";
@@ -13,17 +13,8 @@ const MC_THERMOSTAAT = "https://www.milieucentraal.nl/energie-besparen/duurzaam-
 const RVO = "https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027";
 const CBS = "https://www.cbs.nl/nl-nl/cijfers/detail/85592NED";
 
-function Tabel({ kop, rijen, rechts = [], minBreedte = 520 }: { kop: ReactNode[]; rijen: ReactNode[][]; rechts?: number[]; minBreedte?: number }) {
-  const uitlijning = (i: number) => rechts.includes(i) ? "text-right tabular-nums" : "text-left";
-  return (
-    <div className="-mx-1 my-6 overflow-x-auto rounded-lg border border-black/[0.06]">
-      <table className="w-full border-collapse text-[15px] leading-[1.55]" style={{ minWidth: minBreedte }}>
-        <thead><tr className="bg-[var(--gijs-donkergroen)] text-white">{kop.map((k, i) => <th key={i} className={`px-4 py-3 font-semibold ${uitlijning(i)}`}>{k}</th>)}</tr></thead>
-        <tbody>{rijen.map((rij, r) => <tr key={r} className={r % 2 === 0 ? "bg-[var(--gijs-lichtgroen,#f0f5f0)]" : "bg-white"}>{rij.map((cel, i) => <td key={i} className={`border-t border-black/[0.06] px-4 py-3 align-top ${uitlijning(i)}`}>{cel}</td>)}</tr>)}</tbody>
-      </table>
-    </div>
-  );
-}
+// Gedeelde artikeltabel (stapelt op de telefoon); hier met een bredere minimale breedte vanaf `sm`.
+const Tabel = (p: ComponentProps<typeof ArtikelTabel>) => <ArtikelTabel minBreedte={520} {...p} />;
 
 function Balken({ titel, waarden, max, eenheid }: { titel: string; waarden: { label: string; waarde: number; tekst: string }[]; max: number; eenheid: string }) {
   return (
@@ -77,7 +68,7 @@ export function SlimmeApparatenNaSalderen({ slug }: { slug: string }) {
     <Balken titel="Illustratieve momentopname" max={4300} eenheid="Vermogen in watt; geen gemeten apparaatprofielen." waarden={[{ label: "Beschikbare zonnestroom", waarde: 3000, tekst: "3.000 W" }, { label: "Twee apparaten tegelijk", waarde: 4300, tekst: "4.300 W" }, { label: "Eén apparaat tegelijk", waarde: 2300, tekst: "2.300 W" }]} />
     <p>Een timer kan hierbij helpen, maar weet niet of het bewolkt is of dat je net begint te koken. Een systeem dat actuele metingen gebruikt, kan in geschikte situaties beter reageren op zulke veranderingen. Gebruik apparaten wel volgens de veiligheidsvoorschriften van de fabrikant; laat apparatuur niet automatisch onbeheerd draaien als dat niet veilig is.</p>
 
-    <ArtikelCtaTussen slug={slug} titel="Wil je weten hoe jouw woning meer eigen zonnestroom gebruikt?" />
+    <ArtikelCtaTussen slug={slug} titel="Wil jij je eigen zonnestroom slimmer gebruiken als salderen stopt?" />
 
     <ArtikelH2 id="wat-is-slim">Wat maakt een apparaat daadwerkelijk slim?</ArtikelH2>
     <p>Een apparaat dat je via je telefoon kunt bedienen, biedt vooral gemak. Je moet nog steeds zelf besluiten wanneer het aan of uit moet. Een apparaat met een tijdprogramma gaat een stap verder: het volgt een ingestelde planning. Pas wanneer een installatie ook kan reageren op actuele omstandigheden, zoals de productie van zonnepanelen, wordt automatisch aanpassen mogelijk. En wanneer meerdere apparaten gegevens kunnen uitwisselen, kun je ze gezamenlijk laten aansturen.</p>

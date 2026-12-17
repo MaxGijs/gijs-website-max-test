@@ -47,6 +47,16 @@ export const KENNIS_ARTIKELEN: KennisArtikel[] = [
     afbeelding: { path: "/images/kennis/energiebelasting/kwh-teller-stroommeter.jpg", alt: "Close-up van het telwerk van een stroommeter met de eenheid kWh", formaat: { breedte: 1280, hoogte: 724 } },
   },
   {
+    slug: "energielabel-verbeteren",
+    onderwerp: "isolatie",
+    titel: "Hoe verbeter je het energielabel van je woning?",
+    seoTitel: "Hoe verbeter je het energielabel van je woning? | Gijs",
+    beschrijving: "Van energielabel D naar A? Lees wat er op je huidige label staat, welke verbetering je eerst aanpakt, wat isoleren oplevert en hoe je een nieuw label krijgt.",
+    intro: "Kijk eerst wat er op je huidige label staat, wat er sinds die opname is verbeterd en waar je woning nog warmte verliest.",
+    gepubliceerd: "2026-12-04",
+    afbeelding: { path: "/images/kennis/energielabel/energielabel-d-naar-a.png", alt: "Twee getekende huizen met een pijl ertussen: links energielabel D, rechts energielabel A" },
+  },
+  {
     slug: "warmtenet-duurder-2027",
     onderwerp: "verwarming",
     titel: "Warmtenet wordt duurder in 2027: wat kun je doen tegen de hoge kosten?",

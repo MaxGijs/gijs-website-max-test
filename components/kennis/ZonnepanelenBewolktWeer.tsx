@@ -47,7 +47,7 @@ export function ZonnepanelenBewolktWeer({ slug }: { slug: string }) {
 
     <ArtikelCtaTussen
       slug={slug}
-      titel="Hoeveel stroom kan jouw dak opwekken?"
+      titel="Wil jij weten wat jouw dak opwekt, zon of geen zon?"
       regel="Tijdens een gratis en vrijblijvende energiescan brengen we samen de verwachte opbrengst en jouw energieverbruik in kaart."
       knopTekst="Ik wil zonnepanelen"
     />

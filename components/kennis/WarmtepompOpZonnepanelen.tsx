@@ -35,7 +35,7 @@ export function WarmtepompOpZonnepanelen({ slug }: { slug: string }) {
 
     <ArtikelCtaTussen
       slug={slug}
-      titel="Zonnepanelen en een warmtepomp combineren?"
+      titel="Wil jij je warmtepomp zoveel mogelijk op eigen zonnestroom laten draaien?"
       regel="Tijdens een gratis en vrijblijvende energiescan kijken we samen welke combinatie bij jouw woning past."
       knopTekst="Ik wil zonnepanelen en/of een warmtepomp"
     />

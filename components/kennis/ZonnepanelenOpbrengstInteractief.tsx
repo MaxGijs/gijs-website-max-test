@@ -336,24 +336,25 @@ export function ZonnepanelenRekenhulp({ artikel }: { artikel: string }) {
         </div>
 
         <p className="!mb-0 !mt-6 text-[14px] font-semibold text-zinc-500">Vergelijk met minder of meer panelen</p>
-        <div className="-mx-1 mt-2 overflow-x-auto rounded-lg border border-black/[0.06] bg-white">
-          <table className="w-full min-w-[520px] border-collapse text-[14px]">
+        <div className="-mx-1 mt-2 overflow-x-auto rounded-lg border border-black/[0.06] bg-white max-sm:mx-0 max-sm:overflow-visible max-sm:border-0 max-sm:bg-transparent">
+          {/* Op de telefoon een kaartje per optie (geen horizontaal schuiven), vanaf sm een gewone tabel. */}
+          <table className="w-full sm:min-w-[520px] border-collapse text-[14px] max-sm:block">
             <caption className="sr-only">Vergelijking van de gekozen installatie met twee panelen minder en twee panelen meer</caption>
-            <thead>
+            <thead className="max-sm:sr-only">
               <tr className="text-left text-zinc-600">
                 {["Panelen", "Opbrengst", "Zelf gebruikt", "Teruggeleverd", "Ingekocht"].map((k, i) => <th key={k} scope="col" className={"px-3 py-2.5 font-semibold " + (i ? "text-right" : "")}>{k}</th>)}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="max-sm:block max-sm:space-y-2">
               {vergelijk.map(v => {
                 const gekozen = v.aantal === w.aantal;
                 return (
-                  <tr key={v.aantal} className={"border-t border-black/[0.06] " + (gekozen ? "bg-[var(--accent-050)] font-semibold text-[var(--gijs-donkergroen)]" : "")}>
-                    <th scope="row" className="px-3 py-2.5 text-left font-[inherit]">{v.aantal}{gekozen ? " (jouw keuze)" : ""}</th>
-                    <td className="px-3 py-2.5 text-right tabular-nums">{kwh(v.opbrengst)}</td>
-                    <td className="px-3 py-2.5 text-right tabular-nums">{kwh(v.eigen)}</td>
-                    <td className="px-3 py-2.5 text-right tabular-nums">{kwh(v.terug)}</td>
-                    <td className="px-3 py-2.5 text-right tabular-nums">{kwh(v.inkoop)}</td>
+                  <tr key={v.aantal} className={"border-t border-black/[0.06] max-sm:block max-sm:rounded-lg max-sm:border max-sm:py-1 " + (gekozen ? "bg-[var(--accent-050)] font-semibold text-[var(--gijs-donkergroen)]" : "max-sm:bg-white")}>
+                    <th scope="row" className="px-3 py-2.5 text-left font-[inherit] max-sm:block max-sm:pb-1 max-sm:font-semibold">{v.aantal}<span className="sm:hidden"> panelen</span>{gekozen ? " (jouw keuze)" : ""}</th>
+                    <td data-label="Opbrengst" className="px-3 py-2.5 text-right tabular-nums max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:py-1 max-sm:before:font-normal max-sm:before:text-zinc-600 max-sm:before:content-[attr(data-label)]">{kwh(v.opbrengst)}</td>
+                    <td data-label="Zelf gebruikt" className="px-3 py-2.5 text-right tabular-nums max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:py-1 max-sm:before:font-normal max-sm:before:text-zinc-600 max-sm:before:content-[attr(data-label)]">{kwh(v.eigen)}</td>
+                    <td data-label="Teruggeleverd" className="px-3 py-2.5 text-right tabular-nums max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:py-1 max-sm:before:font-normal max-sm:before:text-zinc-600 max-sm:before:content-[attr(data-label)]">{kwh(v.terug)}</td>
+                    <td data-label="Ingekocht" className="px-3 py-2.5 text-right tabular-nums max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:py-1 max-sm:before:font-normal max-sm:before:text-zinc-600 max-sm:before:content-[attr(data-label)]">{kwh(v.inkoop)}</td>
                   </tr>
                 );
               })}

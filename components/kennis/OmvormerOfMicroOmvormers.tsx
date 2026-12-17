@@ -54,7 +54,7 @@ export function OmvormerOfMicroOmvormers({ slug }: { slug: string }) {
 
     <ArtikelCtaTussen
       slug={slug}
-      titel="Benieuwd welke omvormer bij jouw dak past?"
+      titel="Wil jij het meeste uit elk paneel op jouw dak halen?"
       regel="Tijdens een gratis en vrijblijvende energiescan kijken we samen welke oplossing bij jouw dak, wensen en budget past."
       knopTekst="Ik wil zonnepanelen"
     />
