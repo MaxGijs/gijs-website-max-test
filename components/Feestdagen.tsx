@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useRef, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ds/core/Icon";
@@ -120,19 +120,32 @@ export function FeestdagenKaart() {
 
 /** Blok met de feestdagenafbeelding bovenaan "Zo kom je in contact met Gijs" op /contact. */
 export function FeestdagenContactBlok() {
+  // Klik op de afbeelding: groot bekijken in een venster (native <dialog>, sluit met Esc,
+  // de sluitknop of een klik naast de afbeelding).
+  const venster = useRef<HTMLDialogElement>(null);
   return (
     <AlleenInPeriode id="feestdagen-blok">
       <div id="feestdagen" className="scroll-mt-52 mb-10 lg:mb-12 grid grid-cols-1 sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)] gap-6 sm:gap-10 items-center rounded-[var(--radius-xl)] bg-[var(--surface-tint)] p-5 sm:p-8">
-        {/* Gewone img: de afbeelding staat alleen een paar weken online, optimalisatie is niet nodig. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={FEESTDAGEN_AFBEELDING}
-          alt={FEESTDAGEN_ALT}
-          width={1200}
-          height={1200}
-          loading="lazy"
-          className="w-full max-w-[240px] h-auto rounded-[var(--radius-lg)]"
-        />
+        <button
+          type="button"
+          onClick={() => venster.current?.showModal()}
+          aria-label="Afbeelding over de feestdagen vergroten"
+          className="group relative block w-full max-w-[240px] cursor-zoom-in rounded-[var(--radius-lg)] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-700)]"
+        >
+          {/* Gewone img: de afbeelding staat alleen een paar weken online, optimalisatie is niet nodig. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={FEESTDAGEN_AFBEELDING}
+            alt={FEESTDAGEN_ALT}
+            width={1200}
+            height={1200}
+            loading="lazy"
+            className="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+          <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[var(--gijs-donkergroen)] shadow-[var(--shadow-1)]">
+            <Icon name="maximize-2" size="sm" />
+          </span>
+        </button>
         <div className="flex flex-col gap-3">
           <p className="text-[15px] font-semibold text-[var(--accent-700)]">Feestdagen</p>
           <h3 className="text-[clamp(20px,1.1rem+0.6vw,26px)] font-semibold leading-tight text-[var(--gijs-donkergroen)] [text-wrap:balance]">
@@ -144,6 +157,25 @@ export function FeestdagenContactBlok() {
           </p>
         </div>
       </div>
+      <dialog
+        ref={venster}
+        aria-label="Fijne feestdagen"
+        onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+        className="m-auto w-[min(92vw,640px)] max-h-[92vh] overflow-visible bg-transparent p-0 backdrop:bg-black/70"
+      >
+        <div className="relative">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={FEESTDAGEN_AFBEELDING} alt={FEESTDAGEN_ALT} width={1200} height={1200} className="w-full h-auto max-h-[92vh] object-contain rounded-[var(--radius-lg)]" />
+          <button
+            type="button"
+            onClick={() => venster.current?.close()}
+            aria-label="Sluiten"
+            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--gijs-donkergroen)] shadow-[var(--shadow-2)] cursor-pointer"
+          >
+            <Icon name="x" size="md" />
+          </button>
+        </div>
+      </dialog>
     </AlleenInPeriode>
   );
 }
